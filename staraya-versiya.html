@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мини-курс по ресторанному бизнесу — Это по любви групп</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#E8724A',
+            'epl-gold': '#C8A951',
+            'epl-dark': '#1C1C1C',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body class="font-sans text-gray-900 bg-white antialiased">
+
+  <!-- ===== HERO ===== -->
+  <section class="min-h-[90vh] flex items-center justify-center bg-gradient-to-br from-white via-orange-50 to-amber-50 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6 py-20 text-center">
+      <!-- Badge -->
+      <span class="inline-block bg-orange-100 text-primary font-semibold text-sm px-5 py-2 rounded-full mb-8">
+        🍽️ Мини-курс по ресторанному бизнесу
+      </span>
+
+      <!-- H1 -->
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+        Откройте ресторан,<br>
+        <span class="text-primary">который зарабатывает</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+        5 уроков от практиков индустрии — от идеи до прибыльного заведения.
+        Первый урок бесплатно. Без воды, только рабочие инструменты.
+      </p>
+
+      <!-- Stats -->
+      <div class="flex flex-wrap justify-center gap-6 sm:gap-10 text-sm sm:text-base text-gray-500 mb-10">
+        <span>⭐ <strong class="text-gray-800">4.9</strong> рейтинг</span>
+        <span>👥 <strong class="text-gray-800">1 240+</strong> учеников</span>
+        <span>🕐 <strong class="text-gray-800">2 часа 7 минут</strong> видео</span>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="course.html"
+           class="inline-block bg-primary hover:bg-orange-600 text-white font-semibold text-lg px-8 py-4 rounded-xl transition-colors shadow-lg shadow-primary/25">
+          Начать бесплатно
+        </a>
+        <a href="#program"
+           class="inline-block border-2 border-gray-300 hover:border-primary text-gray-700 hover:text-primary font-semibold text-lg px-8 py-4 rounded-xl transition-colors">
+          Программа курса
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT AUTHOR ===== -->
+  <section class="bg-epl-dark text-white py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- Tag -->
+      <p class="text-epl-gold font-semibold text-sm uppercase tracking-widest mb-12 text-center">Об авторе</p>
+
+      <div class="flex flex-col md:flex-row items-center md:items-start gap-12">
+        <!-- Photo -->
+        <div class="flex-shrink-0">
+          <img
+            src="https://static.tildacdn.com/tild6536-3061-4032-b235-323665663664/Anastasia_Anciferova.jpg"
+            alt="Анастасия Анциферова"
+            class="w-56 h-56 md:w-64 md:h-64 rounded-2xl object-cover grayscale"
+          >
+        </div>
+
+        <!-- Info -->
+        <div class="text-center md:text-left flex-1">
+          <h2 class="text-3xl sm:text-4xl font-bold mb-2">Анастасия Анциферова</h2>
+          <p class="text-epl-gold font-medium text-lg mb-4">Founder · «Это по любви групп»</p>
+          <p class="text-epl-gold italic text-lg mb-6">«Менять пространство вокруг через идеи и бизнес»</p>
+          <p class="text-gray-300 leading-relaxed mb-6 max-w-xl">
+            Анастасия — основатель ресторанной группы «Это по любви» (2018).
+            Более 20 лет в предпринимательстве. МВА Synergy University,
+            Sorbonne Université (Франция). Её цитата: «Бизнес — это не только
+            цифры, а образ жизни, творчество, искусство».
+          </p>
+
+          <!-- Social -->
+          <div class="flex gap-5 justify-center md:justify-start mb-10">
+            <a href="https://t.me/marpha_feeling_good" target="_blank"
+               class="text-epl-gold hover:text-yellow-400 transition-colors font-medium">
+              Telegram
+            </a>
+            <a href="https://vk.com/marpha_feeling_good" target="_blank"
+               class="text-epl-gold hover:text-yellow-400 transition-colors font-medium">
+              ВКонтакте
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-12 pt-10 border-t border-white/10">
+        <div class="text-center">
+          <p class="text-epl-gold text-3xl sm:text-4xl font-bold">20</p>
+          <p class="text-gray-400 text-sm mt-1">лет опыта</p>
+        </div>
+        <div class="text-center">
+          <p class="text-epl-gold text-3xl sm:text-4xl font-bold">7+</p>
+          <p class="text-gray-400 text-sm mt-1">проектов</p>
+        </div>
+        <div class="text-center">
+          <p class="text-epl-gold text-3xl sm:text-4xl font-bold">2009</p>
+          <p class="text-gray-400 text-sm mt-1">год старта</p>
+        </div>
+        <div class="text-center">
+          <p class="text-epl-gold text-3xl sm:text-4xl font-bold">9</p>
+          <p class="text-gray-400 text-sm mt-1">регионов</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO ===== -->
+  <section class="bg-gray-50 py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center mb-3">Проекты группы «Это по любви»</h2>
+      <p class="text-gray-500 text-center text-lg mb-12 max-w-2xl mx-auto">
+        7 ресторанных концепций с нуля — от идеи до работающего бизнеса
+      </p>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-3xl mb-3">🥢</div>
+          <h3 class="font-bold text-lg mb-1">Вася из Гуанчжоу <span class="text-gray-400 font-normal text-sm">(2018)</span></h3>
+          <p class="text-gray-500 text-sm mb-3">Кафе русско-китайской кухни — первый проект группы</p>
+          <p class="text-xs text-gray-400">📍 Йошкар-Ола</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-3xl mb-3">🍷</div>
+          <h3 class="font-bold text-lg mb-1">Shavi bistro <span class="text-gray-400 font-normal text-sm">(2019)</span></h3>
+          <p class="text-gray-500 text-sm mb-3">Грузинское бистро — успешный франшизный формат</p>
+          <p class="text-xs text-gray-400">📍 Йошкар-Ола</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-3xl mb-3">🥐</div>
+          <h3 class="font-bold text-lg mb-1">Мука и Фартук <span class="text-gray-400 font-normal text-sm">(2021)</span></h3>
+          <p class="text-gray-500 text-sm mb-3">Кафе-пекарня, участник BreakFest 2025</p>
+          <p class="text-xs text-gray-400">📍 Йошкар-Ола</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-3xl mb-3">🍕</div>
+          <h3 class="font-bold text-lg mb-1">Dito Italiano <span class="text-gray-400 font-normal text-sm">(2022)</span></h3>
+          <p class="text-gray-500 text-sm mb-3">Траттория fast casual, фестиваль равиоли</p>
+          <p class="text-xs text-gray-400">📍 Йошкар-Ола</p>
+        </div>
+        <!-- Card 5 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-3xl mb-3">🚀</div>
+          <h3 class="font-bold text-lg mb-1">Dark Kitchen <span class="text-gray-400 font-normal text-sm">(2023)</span></h3>
+          <p class="text-gray-500 text-sm mb-3">Дарк-китчен + кейтеринг всей группы</p>
+          <p class="text-xs text-gray-400">📍 Йошкар-Ола</p>
+        </div>
+        <!-- Card 6 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-3xl mb-3">🍜</div>
+          <h3 class="font-bold text-lg mb-1">PlayPlaces <span class="text-gray-400 font-normal text-sm">(2024)</span></h3>
+          <p class="text-gray-500 text-sm mb-3">Паназиатский гастробар</p>
+          <p class="text-xs text-gray-400">📍 Йошкар-Ола</p>
+        </div>
+        <!-- Card 7 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-3xl mb-3">☕</div>
+          <h3 class="font-bold text-lg mb-1">Мечта <span class="text-gray-400 font-normal text-sm">(2024)</span></h3>
+          <p class="text-gray-500 text-sm mb-3">ТОП-100 новых концепций 2024, «Пальмовая ветвь»</p>
+          <p class="text-xs text-gray-400">📍 Йошкар-Ола</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT YOU'LL LEARN ===== -->
+  <section class="bg-white py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">Что вы узнаете</h2>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-orange-50 rounded-2xl p-6 border border-orange-100">
+          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-2xl mb-4">📋</div>
+          <h3 class="font-bold text-lg mb-2">Концепция и меню</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Как найти нишу, создать меню, которое продаёт, и выделиться среди конкурентов.</p>
+        </div>
+        <div class="bg-orange-50 rounded-2xl p-6 border border-orange-100">
+          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-2xl mb-4">👥</div>
+          <h3 class="font-bold text-lg mb-2">Персонал и команда</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Найм, обучение и мотивация сотрудников — команда, которая работает без вас.</p>
+        </div>
+        <div class="bg-orange-50 rounded-2xl p-6 border border-orange-100">
+          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-2xl mb-4">💰</div>
+          <h3 class="font-bold text-lg mb-2">Финансы и юнит-экономика</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">P&L ресторана, food cost, точка безубыточности и финансовое планирование.</p>
+        </div>
+        <div class="bg-orange-50 rounded-2xl p-6 border border-orange-100">
+          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-2xl mb-4">📢</div>
+          <h3 class="font-bold text-lg mb-2">Маркетинг и гости</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Как привлекать и удерживать гостей через digital-каналы и программы лояльности.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOR WHOM ===== -->
+  <section class="bg-gray-50 py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">Для кого этот курс</h2>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+          <div class="text-4xl mb-4">👨‍🍳</div>
+          <h3 class="font-bold text-xl mb-3">Начинающим рестораторам</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-5">
+            Вы мечтаете открыть своё заведение, но не знаете, с чего начать. Курс даст пошаговый план от идеи до запуска.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-orange-50 text-primary px-3 py-1 rounded-full font-medium">С нуля</span>
+            <span class="text-xs bg-orange-50 text-primary px-3 py-1 rounded-full font-medium">Пошаговый план</span>
+            <span class="text-xs bg-orange-50 text-primary px-3 py-1 rounded-full font-medium">Без опыта</span>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+          <div class="text-4xl mb-4">🏪</div>
+          <h3 class="font-bold text-xl mb-3">Действующим владельцам</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-5">
+            Ресторан работает, но не приносит ожидаемой прибыли. Узнайте, как оптимизировать процессы и увеличить выручку.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-orange-50 text-primary px-3 py-1 rounded-full font-medium">Оптимизация</span>
+            <span class="text-xs bg-orange-50 text-primary px-3 py-1 rounded-full font-medium">Прибыльность</span>
+            <span class="text-xs bg-orange-50 text-primary px-3 py-1 rounded-full font-medium">Рост выручки</span>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+          <div class="text-4xl mb-4">💼</div>
+          <h3 class="font-bold text-xl mb-3">Управляющим и менеджерам</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-5">
+            Хотите перейти от наёмной работы к собственному делу или стать партнёром в ресторанном бизнесе.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-orange-50 text-primary px-3 py-1 rounded-full font-medium">Карьера</span>
+            <span class="text-xs bg-orange-50 text-primary px-3 py-1 rounded-full font-medium">Партнёрство</span>
+            <span class="text-xs bg-orange-50 text-primary px-3 py-1 rounded-full font-medium">Экспертиза</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROGRAM ===== -->
+  <section id="program" class="bg-white py-20">
+    <div class="max-w-3xl mx-auto px-6">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">Программа курса</h2>
+
+      <div class="space-y-4">
+        <!-- Lesson 1 -->
+        <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-xs font-bold text-white bg-primary px-3 py-1 rounded-full">Урок 1</span>
+                <span class="text-xs font-semibold text-green-700 bg-green-100 px-3 py-1 rounded-full">Бесплатно</span>
+              </div>
+              <h3 class="font-bold text-lg">Введение: Что такое успешный ресторан</h3>
+            </div>
+            <span class="text-sm text-gray-400 whitespace-nowrap mt-1">18 мин</span>
+          </div>
+        </div>
+
+        <!-- Lesson 2 -->
+        <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-xs font-bold text-white bg-primary px-3 py-1 rounded-full">Урок 2</span>
+                <span class="text-xs font-semibold text-gray-500 bg-gray-200 px-3 py-1 rounded-full">Платно</span>
+              </div>
+              <h3 class="font-bold text-lg">Концепция и меню: Как выделиться среди конкурентов</h3>
+            </div>
+            <span class="text-sm text-gray-400 whitespace-nowrap mt-1">24 мин</span>
+          </div>
+        </div>
+
+        <!-- Lesson 3 -->
+        <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-xs font-bold text-white bg-primary px-3 py-1 rounded-full">Урок 3</span>
+                <span class="text-xs font-semibold text-gray-500 bg-gray-200 px-3 py-1 rounded-full">Платно</span>
+              </div>
+              <h3 class="font-bold text-lg">Персонал: Найм, обучение и мотивация команды</h3>
+            </div>
+            <span class="text-sm text-gray-400 whitespace-nowrap mt-1">31 мин</span>
+          </div>
+        </div>
+
+        <!-- Lesson 4 -->
+        <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-xs font-bold text-white bg-primary px-3 py-1 rounded-full">Урок 4</span>
+                <span class="text-xs font-semibold text-gray-500 bg-gray-200 px-3 py-1 rounded-full">Платно</span>
+              </div>
+              <h3 class="font-bold text-lg">Финансы и юнит-экономика ресторана</h3>
+            </div>
+            <span class="text-sm text-gray-400 whitespace-nowrap mt-1">28 мин</span>
+          </div>
+        </div>
+
+        <!-- Lesson 5 -->
+        <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-xs font-bold text-white bg-primary px-3 py-1 rounded-full">Урок 5</span>
+                <span class="text-xs font-semibold text-gray-500 bg-gray-200 px-3 py-1 rounded-full">Платно</span>
+              </div>
+              <h3 class="font-bold text-lg">Маркетинг и привлечение гостей</h3>
+            </div>
+            <span class="text-sm text-gray-400 whitespace-nowrap mt-1">26 мин</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA / PRICING ===== -->
+  <section class="bg-gradient-to-br from-orange-50 via-white to-amber-50 py-20">
+    <div class="max-w-2xl mx-auto px-6 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4">Начните прямо сейчас</h2>
+
+      <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-lg border border-gray-100 mt-8">
+        <!-- Price -->
+        <div class="mb-6">
+          <span class="text-gray-400 line-through text-lg mr-3">9 800 &#8381;</span>
+          <span class="text-4xl sm:text-5xl font-extrabold text-epl-dark">4 900 &#8381;</span>
+        </div>
+        <p class="text-gray-400 text-sm mb-8">единовременный платёж · пожизненный доступ</p>
+
+        <!-- Checklist -->
+        <ul class="text-left max-w-sm mx-auto space-y-3 mb-10">
+          <li class="flex items-start gap-3 text-sm text-gray-700">
+            <span class="text-primary mt-0.5">&#10003;</span> 5 видео-уроков
+          </li>
+          <li class="flex items-start gap-3 text-sm text-gray-700">
+            <span class="text-primary mt-0.5">&#10003;</span> Текстовые конспекты
+          </li>
+          <li class="flex items-start gap-3 text-sm text-gray-700">
+            <span class="text-primary mt-0.5">&#10003;</span> Шаблоны: P&L / меню-инженерия / KPI
+          </li>
+          <li class="flex items-start gap-3 text-sm text-gray-700">
+            <span class="text-primary mt-0.5">&#10003;</span> Пожизненный доступ
+          </li>
+          <li class="flex items-start gap-3 text-sm text-gray-700">
+            <span class="text-primary mt-0.5">&#10003;</span> Обновления бесплатно
+          </li>
+        </ul>
+
+        <!-- Button -->
+        <a href="course.html"
+           class="inline-block w-full sm:w-auto bg-primary hover:bg-orange-600 text-white font-semibold text-lg px-10 py-4 rounded-xl transition-colors shadow-lg shadow-primary/25">
+          Купить полный курс
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-epl-dark text-gray-400 py-12">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        <!-- Brand -->
+        <div class="text-center md:text-left">
+          <p class="text-white font-semibold text-lg mb-1">🍽️ Это по любви групп</p>
+          <p class="text-sm">EPL Group · Йошкар-Ола</p>
+        </div>
+
+        <!-- Links -->
+        <div class="flex flex-wrap justify-center gap-6 text-sm">
+          <a href="#" class="hover:text-white transition-colors">Политика конфиденциальности</a>
+          <a href="#" class="hover:text-white transition-colors">Договор оферты</a>
+          <a href="mailto:anastasia.ants@eplgroup.ru" class="hover:text-white transition-colors">Контакты</a>
+        </div>
+
+        <!-- Social -->
+        <div class="flex gap-5">
+          <a href="https://t.me/marpha_feeling_good" target="_blank"
+             class="text-epl-gold hover:text-yellow-400 transition-colors font-medium text-sm">
+            Telegram
+          </a>
+          <a href="https://vk.com/marpha_feeling_good" target="_blank"
+             class="text-epl-gold hover:text-yellow-400 transition-colors font-medium text-sm">
+            ВКонтакте
+          </a>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 mt-8 pt-6 text-center text-xs text-gray-500">
+        &copy; 2025 Это по любви групп. Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
