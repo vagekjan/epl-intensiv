@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ваш путь в ресторанном бизнесе</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --o:#E8571A;--od:#C44A14;--ol:#FEF0E8;--ob:#FBD5BC;
+  --bg:#F7F5F2;--w:#FFFFFF;
+  --t:#111111;--t2:#4A4A4A;--t3:#9A9A9A;
+  --b:#E2DDD7;--b2:#C8C2BB;
+  --r:12px;--rs:8px;--rp:100px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
+  --shadow-hover:0 2px 8px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.06);
+}
+html{-webkit-font-smoothing:antialiased}
+body{
+  font-family:'Inter',-apple-system,sans-serif;
+  background:var(--bg);color:var(--t);
+  min-height:100vh;display:flex;
+  align-items:flex-start;justify-content:center;
+  padding:3rem 1.25rem 6rem;
+}
+.wrap{width:100%;max-width:560px}
+
+/* ── HEADER ── */
+.header{margin-bottom:2.5rem;text-align:center}
+.htag{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:600;color:var(--o);
+  letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.htag-dot{width:5px;height:5px;border-radius:50%;background:var(--o);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.htitle{font-size:27px;font-weight:700;line-height:1.25;color:var(--t);margin-bottom:.625rem;letter-spacing:-.3px}
+.hsub{font-size:14px;color:var(--t3);line-height:1.65;max-width:380px;margin:0 auto}
+
+/* ── PROGRESS ── */
+.pwrap{margin-bottom:2.5rem}
+.pbar{height:4px;background:var(--b);border-radius:4px;overflow:hidden}
+.pfill{height:100%;background:var(--o);border-radius:4px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.pmeta{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.plbl{font-size:12px;color:var(--t3);font-weight:500;letter-spacing:.02em}
+.ppct{font-size:12px;color:var(--o);font-weight:600}
+
+/* ── STEP ── */
+.step{display:none}
+.step.active{display:block}
+.step.enter{animation:sIn .32s cubic-bezier(.4,0,.2,1)}
+.step.exit{animation:sOut .22s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.step.enter-back{animation:sInB .32s cubic-bezier(.4,0,.2,1)}
+@keyframes sIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes sOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-24px)}}
+@keyframes sInB{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+
+.qtag{
+  font-size:11px;font-weight:600;color:var(--o);
+  letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:.625rem;display:block;
+}
+.qtext{
+  font-size:20px;font-weight:700;color:var(--t);
+  margin-bottom:.5rem;line-height:1.3;letter-spacing:-.2px;
+}
+.qhint{
+  font-size:12px;color:var(--t3);line-height:1.6;
+  margin-bottom:1.5rem;
+  padding:10px 14px;
+  background:var(--ol);border-radius:var(--rs);
+  border-left:2.5px solid var(--o);
+  font-style:italic;
+}
+
+/* ── OPTIONS ── */
+.options{display:flex;flex-direction:column;gap:9px;margin-bottom:1.5rem}
+.opt{
+  display:flex;align-items:center;gap:14px;
+  padding:15px 18px;
+  border:1.5px solid var(--b);border-radius:var(--r);
+  cursor:pointer;background:var(--w);
+  box-shadow:var(--shadow);
+  transition:border-color .18s,background .18s,box-shadow .18s,transform .15s;
+  text-align:left;font-family:inherit;
+}
+.opt:hover{
+  border-color:var(--o);background:var(--ol);
+  box-shadow:var(--shadow-hover);
+  transform:translateY(-1px) translateX(2px);
+}
+.opt.selected{
+  border-color:var(--o);background:var(--ol);
+  box-shadow:0 0 0 3px rgba(232,87,26,.1),var(--shadow);
+  border-width:2px;
+}
+.opt.selecting{animation:pop .25s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.015)}100%{transform:scale(1)}}
+
+.oicon{
+  width:36px;height:36px;border-radius:9px;
+  background:var(--bg);border:1.5px solid var(--b);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .18s;
+}
+.oicon svg{
+  width:17px;height:17px;
+  stroke:var(--t3);stroke-width:1.75;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;
+  transition:stroke .18s;
+}
+.opt:hover .oicon,.opt.selected .oicon{
+  background:var(--ob);border-color:var(--ob);
+}
+.opt:hover .oicon svg,.opt.selected .oicon svg{stroke:var(--o)}
+
+.omain{flex:1}
+.otext{font-size:14px;color:var(--t);line-height:1.4;display:block;font-weight:500;letter-spacing:-.1px}
+.osub{font-size:12px;color:var(--t3);line-height:1.4;margin-top:3px;display:block;transition:color .18s}
+.opt:hover .osub,.opt.selected .osub{color:var(--o);opacity:.8}
+
+.ocheck{
+  width:20px;height:20px;border-radius:50%;
+  border:1.5px solid var(--b);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .2s;
+}
+.opt.selected .ocheck{background:var(--o);border-color:var(--o)}
+.opt.selected .ocheck::after{
+  content:'';width:6px;height:6px;border-radius:50%;background:#fff;
+}
+
+/* ── NAV ── */
+.nav{display:flex;justify-content:space-between;align-items:center}
+.bbk{
+  font-size:13px;color:var(--t3);background:none;border:none;
+  cursor:pointer;padding:10px 0;font-family:inherit;font-weight:500;
+  transition:color .15s;display:flex;align-items:center;gap:5px;
+}
+.bbk:hover{color:var(--t2)}
+.bnx{
+  padding:11px 26px;background:var(--o);color:#fff;
+  border:none;border-radius:var(--rs);font-size:14px;
+  cursor:pointer;font-family:inherit;font-weight:600;
+  opacity:.28;pointer-events:none;
+  transition:opacity .2s,background .15s,transform .12s,box-shadow .15s;
+  letter-spacing:-.1px;
+}
+.bnx.ready{opacity:1;pointer-events:all;box-shadow:0 2px 12px rgba(232,87,26,.3)}
+.bnx:hover{background:var(--od);box-shadow:0 4px 16px rgba(232,87,26,.35)}
+.bnx:active{transform:scale(.97)}
+
+.auto-hint{
+  font-size:11px;color:var(--t3);text-align:center;
+  margin-top:.875rem;height:16px;
+  transition:opacity .3s;opacity:0;letter-spacing:.02em;
+}
+.auto-hint.show{opacity:1}
+
+/* ── RESULT ── */
+.result{display:none}
+.result.active{display:block;animation:sIn .4s cubic-bezier(.4,0,.2,1)}
+
+/* Hero */
+.rhero{
+  background:var(--w);
+  border:1.5px solid var(--b);
+  border-radius:16px;
+  padding:1.75rem 1.75rem 1.5rem;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.rhero::after{
+  content:'';position:absolute;
+  top:0;right:0;width:180px;height:180px;
+  background:radial-gradient(circle at top right,var(--ol) 0%,transparent 70%);
+  pointer-events:none;
+}
+.rhero-icon-wrap{margin-bottom:1.125rem}
+.rhero-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--ol);border:1.5px solid var(--ob);
+  display:flex;align-items:center;justify-content:center;
+}
+.rhero-icon svg{
+  width:24px;height:24px;
+  stroke:var(--o);stroke-width:1.75;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;
+}
+.rbadge{
+  display:inline-block;font-size:11px;font-weight:600;
+  padding:3px 11px;border-radius:var(--rp);
+  margin-bottom:.625rem;letter-spacing:.04em;
+}
+.rtitle{
+  font-size:22px;font-weight:700;color:var(--t);
+  line-height:1.25;margin-bottom:.75rem;
+  letter-spacing:-.3px;
+}
+.rdesc{font-size:14px;color:var(--t2);line-height:1.7}
+
+/* Insight */
+.rinsight{
+  background:var(--w);
+  border:2px solid var(--o);
+  border-radius:var(--r);
+  padding:1rem 1.25rem;margin-bottom:12px;
+  display:flex;gap:12px;align-items:flex-start;
+  box-shadow:0 0 0 4px rgba(232,87,26,.06);
+}
+.rinsight-icon{
+  width:28px;height:28px;border-radius:7px;
+  background:var(--ol);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.rinsight-icon svg{
+  width:14px;height:14px;stroke:var(--o);
+  stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round;
+}
+.rinsight-text{font-size:13px;color:var(--t);line-height:1.7}
+.rinsight-text strong{color:var(--o);font-weight:600}
+
+/* Social proof */
+.sproof{
+  background:var(--bg);
+  border:1.5px solid var(--b);
+  border-radius:var(--r);
+  padding:1rem 1.25rem;margin-bottom:12px;
+  display:flex;gap:0;
+}
+.snum{
+  text-align:center;flex:1;
+  padding:0 8px;
+  border-right:1px solid var(--b);
+}
+.snum:last-child{border-right:none}
+.snum-val{font-size:20px;font-weight:700;color:var(--o);display:block;line-height:1.15;letter-spacing:-.5px}
+.snum-lbl{font-size:11px;color:var(--t3);line-height:1.4;display:block;margin-top:3px}
+
+/* Cards */
+.rcard{
+  background:var(--w);border:1.5px solid var(--b);
+  border-radius:var(--r);padding:1.125rem 1.375rem;
+  margin-bottom:10px;box-shadow:var(--shadow);
+}
+.rcard-title{
+  font-size:10px;font-weight:700;color:var(--t3);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:.875rem;
+}
+.rlist{list-style:none;display:flex;flex-direction:column;gap:8px}
+.rlist li{
+  font-size:13px;color:var(--t);line-height:1.55;
+  display:flex;align-items:flex-start;gap:10px;
+}
+.rlist li::before{
+  content:'';display:block;width:5px;height:5px;border-radius:50%;
+  background:var(--o);margin-top:7px;flex-shrink:0;
+}
+.rtext{font-size:13px;color:var(--t2);line-height:1.7}
+.prow{
+  display:flex;justify-content:space-between;
+  align-items:baseline;padding:8px 0;
+  border-bottom:1px solid var(--b);
+}
+.prow:last-child{border-bottom:none}
+.plb{font-size:13px;color:var(--t2)}
+.pvl{font-size:13px;font-weight:600;color:var(--t)}
+
+/* Conflict */
+.conflict{
+  background:#FFFBEB;border:1.5px solid #F0D060;
+  border-radius:var(--r);padding:1rem 1.25rem;
+  margin-bottom:12px;display:flex;gap:12px;align-items:flex-start;
+}
+.conflict-icon svg{
+  width:18px;height:18px;stroke:#9A7000;
+  stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round;
+}
+.conflict-text{font-size:13px;color:#7A5A00;line-height:1.65}
+
+.div{height:1px;background:var(--b);margin:1.375rem 0}
+
+/* CTAs */
+.cta{
+  display:block;width:100%;padding:14px;
+  text-align:center;border-radius:var(--rs);
+  font-size:14px;font-weight:600;cursor:pointer;
+  border:none;margin-top:9px;font-family:inherit;
+  transition:background .15s,transform .12s,box-shadow .15s,opacity .2s;
+  letter-spacing:-.1px;
+}
+.cta:active{transform:scale(.99)}
+.cta-p{
+  background:var(--o);color:#fff;
+  box-shadow:0 2px 12px rgba(232,87,26,.25);
+}
+.cta-p:hover{background:var(--od);box-shadow:0 4px 20px rgba(232,87,26,.35)}
+.cta-s{
+  background:var(--w);color:var(--t);
+  border:1.5px solid var(--b);box-shadow:var(--shadow);
+}
+.cta-s:hover{background:var(--bg);border-color:var(--b2);box-shadow:var(--shadow-hover)}
+.cta.sent{background:#1A7A2E!important;color:#fff!important;pointer-events:none;box-shadow:none!important}
+
+/* Success */
+.success-msg{
+  display:none;padding:1.125rem 1.25rem;
+  background:#EBF7EE;border:1.5px solid #A8D8B0;
+  border-radius:var(--r);margin-top:10px;
+}
+.success-msg.show{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.success-msg p{font-size:13px;color:#1A5C2A;line-height:1.65}
+.success-msg strong{font-weight:600}
+
+.note{font-size:12px;color:var(--t3);text-align:center;margin-top:.875rem;line-height:1.65;padding:0 .5rem}
+.restart{
+  display:block;width:100%;font-size:12px;color:var(--t3);
+  text-align:center;margin-top:1.5rem;cursor:pointer;
+  background:none;border:none;font-family:inherit;transition:color .15s;
+}
+.restart:hover{color:var(--t2)}
+
+/* Badge colors */
+.bo{background:var(--ol);color:var(--o)}
+.bb{background:#EBF2FD;color:#1A5BAE}
+.bg{background:#EBF5EE;color:#287A1D}
+.bgr{background:#F0EDE8;color:#777}
+.ba{background:#FEF3DC;color:#9A6800}
+</style>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+<div class="wrap">
+
+<!-- SVG defs -->
+<svg style="display:none">
+  <symbol id="ic-money" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M6 6V4M18 6V4"/></symbol>
+  <symbol id="ic-idea" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26A7 7 0 0 1 12 2z"/><path d="M9 21h6M10 17.5h4"/></symbol>
+  <symbol id="ic-social" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="19" cy="11" r="2"/><path d="M23 21v-1a2 2 0 0 0-2-2h-1"/></symbol>
+  <symbol id="ic-invest" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 16 4-4 4 4 4-4"/></symbol>
+  <symbol id="ic-sprout" viewBox="0 0 24 24"><path d="M7 20h10M12 20v-8"/><path d="M12 12C12 8 9 5 5 5c0 4 3 7 7 7z"/><path d="M12 12c0-4 3-7 7-7-1 4-4 7-7 7z"/></symbol>
+  <symbol id="ic-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M8 12h8"/></symbol>
+  <symbol id="ic-fork" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></symbol>
+  <symbol id="ic-run" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.5"/><path d="M7.5 17.5 10 14l2.5 2L15 9l3 5"/><path d="M4 21.5 8 19l2.5 1L14 18l4 3"/></symbol>
+  <symbol id="ic-balance" viewBox="0 0 24 24"><path d="M12 3v18M5 6l7 3 7-3M5 18l7-3 7 3"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="ic-puzzle" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1"/></symbol>
+  <symbol id="ic-brush" viewBox="0 0 24 24"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1 1 2.48 1.02 3.5 1.02 2.76 0 5-2.26 5-5.02v-.02"/></symbol>
+  <symbol id="ic-fire" viewBox="0 0 24 24"><path d="M12 2c0 6-6 6-6 12a6 6 0 0 0 12 0c0-4-2-6-2-6s0 4-4 4c0-3-2-6 0-10z"/></symbol>
+  <symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ic-handshake" viewBox="0 0 24 24"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/></symbol>
+  <symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="ic-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+  <symbol id="ic-warn" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="ic-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="ic-telescope" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></symbol>
+</svg>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="htag"><span class="htag-dot"></span>После интенсива</div>
+  <h1 class="htitle">Какой путь подходит именно вам?</h1>
+  <p class="hsub">6 вопросов — честная картина и конкретный следующий шаг в вашей ситуации.</p>
+</div>
+
+<!-- PROGRESS -->
+<div class="pwrap">
+  <div class="pbar"><div class="pfill" id="prog" style="width:0%"></div></div>
+  <div class="pmeta">
+    <span class="plbl" id="plbl">Вопрос 1 из 6</span>
+    <span class="ppct" id="ppct">0%</span>
+  </div>
+</div>
+
+<!-- Q1 -->
+<div class="step active" data-q="0">
+  <span class="qtag">Про вас</span>
+  <p class="qtext">Почему вы хотите открыть ресторан?</p>
+  <div class="qhint">Вспомните первый урок — мы разбирали три ключевые мотивации. Выберите ту, что ближе к вашей.</div>
+  <div class="options">
+    <button class="opt" data-val="money">
+      <div class="oicon"><svg><use href="#ic-money"/></svg></div>
+      <div class="omain"><span class="otext">Хочу стабильный бизнес, который зарабатывает</span><span class="osub">Прагматичный подход — считаю, смотрю на цифры</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="idea">
+      <div class="oicon"><svg><use href="#ic-idea"/></svg></div>
+      <div class="omain"><span class="otext">Есть идея или концепция, которую хочу реализовать</span><span class="osub">Чувствую, что знаю как сделать лучше</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="social">
+      <div class="oicon"><svg><use href="#ic-social"/></svg></div>
+      <div class="omain"><span class="otext">Хочу создать место — для общения, сообщества, бренда</span><span class="osub">Ресторан как точка притяжения и личный капитал</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="invest">
+      <div class="oicon"><svg><use href="#ic-invest"/></svg></div>
+      <div class="omain"><span class="otext">Рассматриваю как инвестицию</span><span class="osub">Вложить капитал и получать доход — управлять буду не сам</span></div>
+      <span class="ocheck"></span>
+    </button>
+  </div>
+  <div class="nav"><span></span><button class="bnx" id="next0">Далее →</button></div>
+  <p class="auto-hint" id="hint0">Переходим дальше...</p>
+</div>
+
+<!-- Q2 -->
+<div class="step" data-q="1">
+  <span class="qtag">Опыт</span>
+  <p class="qtext">Какой у вас опыт в ресторанном бизнесе или управлении?</p>
+  <div class="qhint">Честный ответ поможет подобрать реалистичный путь — без лишних рисков.</div>
+  <div class="options">
+    <button class="opt" data-val="0">
+      <div class="oicon"><svg><use href="#ic-sprout"/></svg></div>
+      <div class="omain"><span class="otext">Никакого — я новичок в этой сфере</span><span class="osub">Ресторанный бизнес — новая территория</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="1">
+      <div class="oicon"><svg><use href="#ic-briefcase"/></svg></div>
+      <div class="omain"><span class="otext">Есть опыт в другом бизнесе, но не в ресторанах</span><span class="osub">Умею управлять, считать, выстраивать процессы</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="2">
+      <div class="oicon"><svg><use href="#ic-fork"/></svg></div>
+      <div class="omain"><span class="otext">Работал в horeca или уже открывал заведения</span><span class="osub">Знаю индустрию изнутри</span></div>
+      <span class="ocheck"></span>
+    </button>
+  </div>
+  <div class="nav"><button class="bbk" onclick="goBack(1)">← Назад</button><button class="bnx" id="next1">Далее →</button></div>
+  <p class="auto-hint" id="hint1">Переходим дальше...</p>
+</div>
+
+<!-- Q3 -->
+<div class="step" data-q="2">
+  <span class="qtag">Ресурсы</span>
+  <p class="qtext">Какая сумма стартовых вложений реалистична для вас прямо сейчас?</p>
+  <div class="qhint">Из урока по экономике: кофейня — от 3 млн, кафе — от 5–20 млн, полноценный ресторан — от 15 млн.</div>
+  <div class="options">
+    <button class="opt" data-val="0">
+      <div class="oicon"><svg><use href="#ic-sprout"/></svg></div>
+      <div class="omain"><span class="otext">До 3 млн рублей</span><span class="osub">Подходит для кофейни, корнера или pop-up</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="1">
+      <div class="oicon"><svg><use href="#ic-money"/></svg></div>
+      <div class="omain"><span class="otext">3–10 млн рублей</span><span class="osub">Небольшое кафе, бистро или франшиза</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="2">
+      <div class="oicon"><svg><use href="#ic-invest"/></svg></div>
+      <div class="omain"><span class="otext">10–30 млн рублей</span><span class="osub">Полноценный ресторан или авторский проект</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="3">
+      <div class="oicon"><svg><use href="#ic-chart"/></svg></div>
+      <div class="omain"><span class="otext">30+ млн рублей</span><span class="osub">Амбициозный проект или портфель заведений</span></div>
+      <span class="ocheck"></span>
+    </button>
+  </div>
+  <div class="nav"><button class="bbk" onclick="goBack(2)">← Назад</button><button class="bnx" id="next2">Далее →</button></div>
+  <p class="auto-hint" id="hint2">Переходим дальше...</p>
+</div>
+
+<!-- Q4 -->
+<div class="step" data-q="3">
+  <span class="qtag">Вовлечённость</span>
+  <p class="qtext">Насколько готовы лично погружаться в операционку?</p>
+  <div class="qhint">Из урока про команду: ресторан требует постоянного внимания — особенно в первые месяцы.</div>
+  <div class="options">
+    <button class="opt" data-val="0">
+      <div class="oicon"><svg><use href="#ic-run"/></svg></div>
+      <div class="omain"><span class="otext">Полностью — это мой основной проект</span><span class="osub">Готов быть в ресторане каждый день</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="1">
+      <div class="oicon"><svg><use href="#ic-balance"/></svg></div>
+      <div class="omain"><span class="otext">Частично — есть другие дела, но буду активно участвовать</span><span class="osub">Несколько дней в неделю — мой потолок</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="2">
+      <div class="oicon"><svg><use href="#ic-target"/></svg></div>
+      <div class="omain"><span class="otext">Стратегически — операционкой займётся команда</span><span class="osub">Хочу роль собственника, а не управляющего</span></div>
+      <span class="ocheck"></span>
+    </button>
+  </div>
+  <div class="nav"><button class="bbk" onclick="goBack(3)">← Назад</button><button class="bnx" id="next3">Далее →</button></div>
+  <p class="auto-hint" id="hint3">Переходим дальше...</p>
+</div>
+
+<!-- Q5 -->
+<div class="step" data-q="4">
+  <span class="qtag">Концепция</span>
+  <p class="qtext">Как относитесь к работе по готовой проверенной модели?</p>
+  <div class="qhint">Мы разбирали плюсы и минусы обоих путей — авторского проекта и франшизы.</div>
+  <div class="options">
+    <button class="opt" data-val="0">
+      <div class="oicon"><svg><use href="#ic-check"/></svg></div>
+      <div class="omain"><span class="otext">Отлично — хочу готовую систему, которая работает</span><span class="osub">Меньше рисков, быстрее старт — это важнее</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="1">
+      <div class="oicon"><svg><use href="#ic-puzzle"/></svg></div>
+      <div class="omain"><span class="otext">Не против, если концепция мне близка по духу</span><span class="osub">Могу работать в рамках, если они совпадают с ценностями</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="2">
+      <div class="oicon"><svg><use href="#ic-brush"/></svg></div>
+      <div class="omain"><span class="otext">Хочу своё — название, концепция и меню должны быть моими</span><span class="osub">Авторский проект — это принципиально важно</span></div>
+      <span class="ocheck"></span>
+    </button>
+  </div>
+  <div class="nav"><button class="bbk" onclick="goBack(4)">← Назад</button><button class="bnx" id="next4">Далее →</button></div>
+  <p class="auto-hint" id="hint4">Переходим дальше...</p>
+</div>
+
+<!-- Q6 -->
+<div class="step" data-q="5">
+  <span class="qtag">Готовность</span>
+  <p class="qtext">Когда планируете сделать первый реальный шаг?</p>
+  <div class="qhint">Из урока по маркетингу: Time to Market не должен превышать 6 месяцев — иначе идея так и останется идеей.</div>
+  <div class="options">
+    <button class="opt" data-val="now">
+      <div class="oicon"><svg><use href="#ic-fire"/></svg></div>
+      <div class="omain"><span class="otext">Прямо сейчас — готов действовать</span><span class="osub">Ресурсы есть, решение принято или почти принято</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="soon">
+      <div class="oicon"><svg><use href="#ic-calendar"/></svg></div>
+      <div class="omain"><span class="otext">В течение 3–6 месяцев — собираю ресурсы</span><span class="osub">Готовлюсь, изучаю, формирую базу</span></div>
+      <span class="ocheck"></span>
+    </button>
+    <button class="opt" data-val="later">
+      <div class="oicon"><svg><use href="#ic-eye"/></svg></div>
+      <div class="omain"><span class="otext">Пока присматриваюсь — до конкретных шагов далеко</span><span class="osub">Интересно, но конкретных планов нет</span></div>
+      <span class="ocheck"></span>
+    </button>
+  </div>
+  <div class="nav"><button class="bbk" onclick="goBack(5)">← Назад</button><button class="bnx" id="next5">Узнать мой путь →</button></div>
+</div>
+
+<!-- R1: Франшиза -->
+<div class="result" id="res-franchise">
+  <div class="rhero">
+    <div class="rhero-icon-wrap"><div class="rhero-icon"><svg><use href="#ic-handshake"/></svg></div></div>
+    <span class="rbadge bo">Ваш путь</span>
+    <h2 class="rtitle">Франшиза «Это по любви»</h2>
+    <p class="rdesc">Проверенная система, поддержка на каждом этапе и открытие в 2 раза быстрее, чем с нуля.</p>
+  </div>
+  <div class="rinsight">
+    <div class="rinsight-icon"><svg><use href="#ic-msg"/></svg></div>
+    <p class="rinsight-text" id="ins-franchise-text"></p>
+  </div>
+  <div class="sproof">
+    <div class="snum"><span class="snum-val">7</span><span class="snum-lbl">ресторанов открыто по системе</span></div>
+    <div class="snum"><span class="snum-val">90%</span><span class="snum-lbl">команды работает 7+ лет</span></div>
+    <div class="snum"><span class="snum-val">300 млн</span><span class="snum-lbl">годовая выручка группы</span></div>
+  </div>
+  <div class="rcard">
+    <p class="rcard-title">Что вы получаете</p>
+    <ul class="rlist">
+      <li>Готовую концепцию и меню — не нужно придумывать с нуля</li>
+      <li>Финансовую модель под ваш город и формат</li>
+      <li>Стандарты, чек-листы, обучение команды</li>
+      <li>Поддержку на этапе открытия и после</li>
+      <li>Маркетинговые материалы и стратегию запуска</li>
+    </ul>
+  </div>
+  <div class="rcard">
+    <p class="rcard-title">Условия</p>
+    <div class="prow"><span class="plb">Паушальный взнос</span><span class="pvl">от 1,5 млн ₽</span></div>
+    <div class="prow"><span class="plb">Роялти</span><span class="pvl">4% от выручки</span></div>
+    <div class="prow"><span class="plb">Срок до открытия</span><span class="pvl">4–6 месяцев</span></div>
+  </div>
+  <div class="div"></div>
+  <button class="cta cta-p" onclick="handleCTA(this,'franchise')">Оставить заявку на франшизу</button>
+  <button class="cta cta-s" onclick="handleCTA(this,'consult')">Сначала — бесплатная консультация</button>
+  <div class="success-msg" id="success-franchise"><p>✓ <strong>Заявка принята.</strong> Настя или её команда свяжется с вами в течение 1 рабочего дня. На звонке честно разберём, подходит ли этот формат именно вам.</p></div>
+  <button class="restart" onclick="restart()">← Пройти заново</button>
+</div>
+
+<!-- R2: Консалтинг -->
+<div class="result" id="res-consult">
+  <div class="rhero">
+    <div class="rhero-icon-wrap"><div class="rhero-icon"><svg><use href="#ic-compass"/></svg></div></div>
+    <span class="rbadge bb">Ваш путь</span>
+    <h2 class="rtitle">Открываем вместе — консалтинг</h2>
+    <p class="rdesc">Вы принимаете все решения, рядом эксперт с опытом 7 успешных проектов и 20 лет в бизнесе.</p>
+  </div>
+  <div class="rinsight">
+    <div class="rinsight-icon"><svg><use href="#ic-msg"/></svg></div>
+    <p class="rinsight-text" id="ins-consult-text"></p>
+  </div>
+  <div class="sproof">
+    <div class="snum"><span class="snum-val">20 лет</span><span class="snum-lbl">в предпринимательстве</span></div>
+    <div class="snum"><span class="snum-val">1 млрд+</span><span class="snum-lbl">суммарная выручка</span></div>
+    <div class="snum"><span class="snum-val">9 регионов</span><span class="snum-lbl">присутствие группы</span></div>
+  </div>
+  <div class="rcard">
+    <p class="rcard-title">Полное сопровождение включает</p>
+    <ul class="rlist">
+      <li>Помощь в выборе локации и анализ помещения</li>
+      <li>Разработка концепции и меню под вашу идею</li>
+      <li>Финансовая модель и бюджет открытия</li>
+      <li>Подбор и обучение ключевой команды</li>
+      <li>Маркетинговый план запуска</li>
+      <li>Поддержка в первые месяцы работы</li>
+    </ul>
+  </div>
+  <div class="rcard">
+    <p class="rcard-title">Условия</p>
+    <div class="prow"><span class="plb">Полное сопровождение</span><span class="pvl">от 2,5 млн ₽</span></div>
+    <div class="prow"><span class="plb">Аудит концепции</span><span class="pvl">по запросу</span></div>
+    <div class="prow"><span class="plb">Разовые консультации</span><span class="pvl">по блокам</span></div>
+  </div>
+  <div class="div"></div>
+  <button class="cta cta-p" onclick="handleCTA(this,'consult-main')">Обсудить мой проект</button>
+  <button class="cta cta-s" onclick="handleCTA(this,'consult-free')">Начать с бесплатной консультации</button>
+  <div class="success-msg" id="success-consult"><p>✓ <strong>Отлично.</strong> Ждите звонка в течение 1 рабочего дня. На встрече разберём вашу ситуацию и поймём, какой формат работы подойдёт.</p></div>
+  <button class="restart" onclick="restart()">← Пройти заново</button>
+</div>
+
+<!-- R3: Авторский -->
+<div class="result" id="res-author">
+  <div class="rhero">
+    <div class="rhero-icon-wrap"><div class="rhero-icon"><svg><use href="#ic-star"/></svg></div></div>
+    <span class="rbadge bg">Ваш путь</span>
+    <h2 class="rtitle">Авторский проект — ваша концепция, наша экспертиза</h2>
+    <p class="rdesc">Авторский ресторан с уникальной концепцией — мощный бизнес и личный бренд. Главное — проверить гипотезы до вложения денег.</p>
+  </div>
+  <div class="rinsight">
+    <div class="rinsight-icon"><svg><use href="#ic-msg"/></svg></div>
+    <p class="rinsight-text" id="ins-author-text"></p>
+  </div>
+  <div class="rcard">
+    <p class="rcard-title">Рекомендуем начать с аудита концепции</p>
+    <ul class="rlist">
+      <li>Проверим вашу идею на жизнеспособность</li>
+      <li>Разберём финансовую модель под ваш формат</li>
+      <li>Проанализируем локацию и конкурентов</li>
+      <li>Выявим слабые места до вложения денег</li>
+      <li>Дадим конкретный план следующих шагов</li>
+    </ul>
+  </div>
+  <div class="rcard">
+    <p class="rcard-title">Форматы работы</p>
+    <p class="rtext">Аудит концепции · Полное сопровождение запуска · Консультации по отдельным блокам</p>
+  </div>
+  <div class="div"></div>
+  <button class="cta cta-p" onclick="handleCTA(this,'author')">Записаться на аудит концепции</button>
+  <button class="cta cta-s" onclick="handleCTA(this,'consult')">Узнать подробнее про консалтинг</button>
+  <div class="success-msg" id="success-author"><p>✓ <strong>Записали вас на аудит.</strong> Свяжемся в течение 1 рабочего дня. Подготовьте краткое описание вашей идеи — это ускорит разговор.</p></div>
+  <button class="restart" onclick="restart()">← Пройти заново</button>
+</div>
+
+<!-- R4: Не готов финансово -->
+<div class="result" id="res-not-ready-money">
+  <div class="rhero">
+    <div class="rhero-icon-wrap"><div class="rhero-icon"><svg><use href="#ic-sprout"/></svg></div></div>
+    <span class="rbadge bgr">Честная картина</span>
+    <h2 class="rtitle">Вы на правильном пути — нужно подготовиться</h2>
+    <p class="rdesc">Вы уже думаете правильно. Но сейчас не хватает финансовой базы для уверенного старта.</p>
+  </div>
+  <div class="conflict">
+    <div class="conflict-icon"><svg><use href="#ic-warn"/></svg></div>
+    <p class="conflict-text">Ваш текущий бюджет пока не покрывает минимальный порог входа в большинство форматов. Это не проблема — это точка отсчёта. Ниже — конкретные шаги что делать дальше.</p>
+  </div>
+  <div class="rcard">
+    <p class="rcard-title">Что делать прямо сейчас</p>
+    <ul class="rlist">
+      <li>Рассмотрите форматы с меньшим порогом входа — кофейня, корнер, pop-up</li>
+      <li>Изучите возможность привлечь инвестора — вы с идеей, он с деньгами</li>
+      <li>Проработайте финансовую модель под реальный бюджет</li>
+      <li>Используйте это время чтобы глубже изучить индустрию</li>
+    </ul>
+  </div>
+  <div class="div"></div>
+  <button class="cta cta-p" onclick="handleCTA(this,'nomoney')">Записаться на бесплатную консультацию</button>
+  <div class="success-msg" id="success-not-ready-money"><p>✓ <strong>Записали.</strong> Мы не будем предлагать то, что вам сейчас не подходит. Просто честно разберём ситуацию и скажем с чего начать.</p></div>
+  <button class="restart" onclick="restart()">← Пройти заново</button>
+</div>
+
+<!-- R5: Пока присматривается -->
+<div class="result" id="res-not-ready-mind">
+  <div class="rhero">
+    <div class="rhero-icon-wrap"><div class="rhero-icon"><svg><use href="#ic-telescope"/></svg></div></div>
+    <span class="rbadge bgr">Честная картина</span>
+    <h2 class="rtitle">Вы в правильном направлении — дайте себе время</h2>
+    <p class="rdesc">То, что вы прошли интенсив — уже большой шаг. Принять решение осознанно лучше, чем торопиться.</p>
+  </div>
+  <div class="rcard">
+    <p class="rcard-title">Что поможет двигаться дальше</p>
+    <ul class="rlist">
+      <li>Ответьте себе честно: зачем вам ресторан? Вернитесь к вопросу о мотивации</li>
+      <li>Наблюдайте за заведениями глазами ресторатора — теперь вы знаете как</li>
+      <li>Составьте список ресурсов, которые есть у вас прямо сейчас</li>
+      <li>Подпишитесь на Настю в соцсетях — оставайтесь в теме</li>
+    </ul>
+  </div>
+  <div class="div"></div>
+  <button class="cta cta-s" onclick="handleCTA(this,'nomind')">Записаться на консультацию когда буду готов</button>
+  <button class="cta cta-s">Подписаться на Настю в Telegram</button>
+  <div class="success-msg" id="success-not-ready-mind"><p>✓ <strong>Записали.</strong> Когда будете готовы — мы здесь. Напомним о себе в нужный момент.</p></div>
+  <button class="restart" onclick="restart()">← Пройти заново</button>
+</div>
+
+<!-- R6: Уже есть ресторан -->
+<div class="result" id="res-existing">
+  <div class="rhero">
+    <div class="rhero-icon-wrap"><div class="rhero-icon"><svg><use href="#ic-chart"/></svg></div></div>
+    <span class="rbadge ba">Ваш путь</span>
+    <h2 class="rtitle">Аудит действующего бизнеса</h2>
+    <p class="rdesc">У вас уже есть заведение. Вы прошли интенсив и теперь видите где именно течёт прибыль — давайте разберём это вместе.</p>
+  </div>
+  <div class="rinsight">
+    <div class="rinsight-icon"><svg><use href="#ic-msg"/></svg></div>
+    <p class="rinsight-text" id="ins-existing-text"></p>
+  </div>
+  <div class="rcard">
+    <p class="rcard-title">Что даёт аудит</p>
+    <ul class="rlist">
+      <li>Честный разбор экономики — food cost, ФОТ, аренда в процентах</li>
+      <li>Анализ слабых мест в операционке и команде</li>
+      <li>Конкретные точки роста выручки и прибыли</li>
+      <li>Рекомендации по маркетингу и удержанию гостей</li>
+    </ul>
+  </div>
+  <div class="rcard">
+    <p class="rcard-title">Форматы работы</p>
+    <p class="rtext">Разовый аудит · Сопровождение по конкретному блоку · Полное операционное консультирование</p>
+  </div>
+  <div class="div"></div>
+  <button class="cta cta-p" onclick="handleCTA(this,'existing')">Записаться на аудит ресторана</button>
+  <button class="cta cta-s" onclick="handleCTA(this,'consult')">Обсудить формат работы</button>
+  <div class="success-msg" id="success-existing"><p>✓ <strong>Записали вас на аудит.</strong> Подготовьте базовые цифры: выручка за месяц, аренда, ФОТ — это сделает разговор конкретнее.</p></div>
+  <button class="restart" onclick="restart()">← Пройти заново</button>
+</div>
+
+</div>
+<script>
+const ans={motivation:null,experience:null,budget:null,time:null,concept:null,readiness:null};
+const keys=['motivation','experience','budget','time','concept','readiness'];
+const steps=document.querySelectorAll('.step');
+const total=6;
+let autoTimer=null;
+
+function upProg(q){
+  const pct=Math.round((q/total)*100);
+  document.getElementById('prog').style.width=pct+'%';
+  document.getElementById('plbl').textContent=q<total?'Вопрос '+(q+1)+' из '+total:'Готово';
+  document.getElementById('ppct').textContent=pct+'%';
+}
+
+function advanceTo(qi){
+  if(qi<total-1){
+    const cur=steps[qi],nxt=steps[qi+1];
+    cur.classList.add('exit');
+    setTimeout(()=>{
+      cur.classList.remove('active','exit');
+      nxt.classList.add('active','enter');
+      setTimeout(()=>nxt.classList.remove('enter'),320);
+      upProg(qi+1);
+      window.scrollTo({top:0,behavior:'smooth'});
+    },220);
+  }else{showResult();}
+}
+
+steps.forEach((step,qi)=>{
+  const opts=step.querySelectorAll('.opt');
+  const nb=document.getElementById('next'+qi);
+  const hint=document.getElementById('hint'+qi);
+  opts.forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(autoTimer)clearTimeout(autoTimer);
+      opts.forEach(o=>o.classList.remove('selected'));
+      opt.classList.add('selected','selecting');
+      setTimeout(()=>opt.classList.remove('selecting'),250);
+      ans[keys[qi]]=opt.dataset.val;
+      if(nb)nb.classList.add('ready');
+      if(hint)hint.classList.add('show');
+      autoTimer=setTimeout(()=>{
+        if(hint)hint.classList.remove('show');
+        advanceTo(qi);
+      },750);
+    });
+  });
+  if(nb){
+    nb.addEventListener('click',()=>{
+      if(!ans[keys[qi]])return;
+      if(autoTimer)clearTimeout(autoTimer);
+      if(hint)hint.classList.remove('show');
+      advanceTo(qi);
+    });
+  }
+});
+
+function goBack(qi){
+  if(autoTimer)clearTimeout(autoTimer);
+  const cur=steps[qi],prv=steps[qi-1];
+  cur.classList.add('exit');
+  setTimeout(()=>{
+    cur.classList.remove('active','exit');
+    prv.classList.add('active','enter-back');
+    setTimeout(()=>prv.classList.remove('enter-back'),320);
+    upProg(qi-1);
+    window.scrollTo({top:0,behavior:'smooth'});
+  },220);
+}
+
+function calcResult(){
+  const{motivation,experience,budget,time,concept,readiness}=ans;
+  const s={franchise:0,consult:0,author:0,noMoney:0,noMind:0,existing:0};
+  if(readiness==='later'){s.noMind+=5;return getTop(s);}
+  if(budget==='0'&&motivation!=='invest'){s.noMoney+=5;return getTop(s);}
+  if(budget==='1')s.franchise+=3;
+  if(budget==='2'){s.consult+=2;s.author+=1;}
+  if(budget==='3'){s.consult+=2;s.existing+=2;}
+  if(experience==='0')s.franchise+=3;
+  if(experience==='1')s.consult+=3;
+  if(experience==='2'){s.author+=2;s.existing+=3;s.consult+=1;}
+  if(motivation==='money'){s.franchise+=1;s.consult+=1;}
+  if(motivation==='idea'){s.author+=3;s.consult+=1;}
+  if(motivation==='social')s.franchise+=2;
+  if(motivation==='invest'){s.franchise+=3;if(time==='2')s.franchise+=2;}
+  if(time==='0'){s.consult+=1;s.author+=1;}
+  if(time==='1'){s.franchise+=1;s.consult+=1;}
+  if(time==='2')s.franchise+=2;
+  if(concept==='0')s.franchise+=4;
+  if(concept==='1'){s.consult+=2;s.franchise+=1;}
+  if(concept==='2')s.author+=5;
+  if(readiness==='now'){s.franchise+=1;s.consult+=1;}
+  return getTop(s);
+}
+
+function getTop(s){return Object.entries(s).sort((a,b)=>b[1]-a[1])[0][0];}
+
+function buildInsight(res){
+  const{motivation,experience,budget,concept,time}=ans;
+  const motMap={money:'стабильный доход',idea:'реализацию своей идеи',social:'создание места для людей',invest:'инвестиционный доход'};
+  const mot=motMap[motivation]||'свою цель';
+  const expMap={0:'новичок в индустрии',1:'предприниматель из другой сферы',2:'человек с опытом в horeca'};
+  const exp=expMap[experience]||'';
+  if(res==='franchise'){
+    const bNote=budget==='1'?'С бюджетом до 10 млн франшиза — самый рациональный вход.':'Франшиза даст вам систему быстрее, чем вы её построите сами.';
+    const tNote=time==='2'?' При стратегической роли вам нужен сильный управляющий — франшиза помогает с этим.':'';
+    return `Судя по ответам, вы — <strong>${exp}</strong>, нацеленный на <strong>${mot}</strong>. ${bNote}${tNote}`;
+  }
+  if(res==='consult'){
+    const bNote=budget==='2'||budget==='3'?' С вашим бюджетом есть пространство сделать это правильно.':'';
+    return `Вы <strong>${exp}</strong> с целью — <strong>${mot}</strong>.${bNote} Консалтинг — это не про то чтобы кто-то сделал за вас. Это про то, чтобы вы не заплатили за ошибки, которые мы уже совершили.`;
+  }
+  if(res==='author'){
+    const bWarn=budget==='0'||budget==='1'?' <strong>Важно:</strong> с бюджетом до 10 млн нужно очень точно выбрать формат. Аудит концепции поможет не ошибиться.':'';
+    return `Вы хотите <strong>своё</strong> — и это честная позиция. Авторский проект требует больше, но даёт то, что франшиза никогда не даст.${bWarn}`;
+  }
+  if(res==='existing'){
+    return `Вы уже в игре — это другой разговор. Интенсив дал вам язык для анализа. Теперь важно посмотреть на цифры свежим взглядом и найти, <strong>где именно утекает прибыль</strong>.`;
+  }
+  return '';
+}
+
+function showResult(){
+  steps[total-1].classList.add('exit');
+  setTimeout(()=>{
+    steps[total-1].classList.remove('active','exit');
+    upProg(total);
+    const resKey=calcResult();
+    const resMap={franchise:'res-franchise',consult:'res-consult',author:'res-author',noMoney:'res-not-ready-money',noMind:'res-not-ready-mind',existing:'res-existing'};
+    const insMap={franchise:'ins-franchise-text',consult:'ins-consult-text',author:'ins-author-text',existing:'ins-existing-text'};
+    const resId=resMap[resKey];
+    if(insMap[resKey]){
+      const el=document.getElementById(insMap[resKey]);
+      const txt=buildInsight(resKey);
+      if(el&&txt)el.innerHTML=txt;
+      else if(el){const p=el.closest('.rinsight');if(p)p.style.display='none';}
+    }
+    document.getElementById(resId).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  },220);
+}
+
+function handleCTA(btn,type){
+  btn.classList.add('sent');
+  btn.textContent='✓ Заявка отправлена';
+  const resultEl=btn.closest('.result');
+  const sid='success-'+resultEl.id.replace('res-','');
+  const sel=document.getElementById(sid);
+  if(sel)sel.classList.add('show');
+  resultEl.querySelectorAll('.cta').forEach(b=>{
+    if(b!==btn){b.style.opacity='.3';b.style.pointerEvents='none';}
+  });
+}
+
+function restart(){
+  if(autoTimer)clearTimeout(autoTimer);
+  Object.keys(ans).forEach(k=>ans[k]=null);
+  document.querySelectorAll('.result').forEach(r=>r.classList.remove('active'));
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  document.querySelectorAll('.bnx').forEach(b=>b.classList.remove('ready'));
+  document.querySelectorAll('.auto-hint').forEach(h=>h.classList.remove('show'));
+  document.querySelectorAll('.cta').forEach(b=>{
+    b.classList.remove('sent');b.style.opacity='';b.style.pointerEvents='';
+  });
+  document.querySelectorAll('.success-msg').forEach(m=>m.classList.remove('show'));
+  steps.forEach(s=>s.classList.remove('active','enter','exit','enter-back'));
+  steps[0].classList.add('active');
+  upProg(0);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

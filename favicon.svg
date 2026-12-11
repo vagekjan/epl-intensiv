@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <mask id="chip">
+    <rect width="64" height="64" fill="#fff"/>
+    <path d="M38 3 H54 V21 H38 Z" fill="#000"/>
+  </mask>
+  <path d="M26.5 56 C26.5 56 3 39 3 21.5 C3 12.8 9.8 6.5 17 6.5 C21.8 6.5 25.6 9.4 26.5 12.8 C27.4 9.4 31.2 6.5 36 6.5 C43.2 6.5 50 12.8 50 21.5 C50 39 26.5 56 26.5 56 Z"
+        fill="#F01F22" mask="url(#chip)"/>
+  <path d="M50 19 L50 4 A15 15 0 0 1 62 16 Z" fill="#F01F22" transform="translate(2,-2)"/>
+</svg>

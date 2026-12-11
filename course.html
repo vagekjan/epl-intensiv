@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Курс — Формула прибыльного ресторана</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#E8724A',
+            'epl-gold': '#C8A951',
+            'epl-dark': '#1C1C1C',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .lesson-btn.active { background: #FFF7ED; border-color: #E8724A; }
+    .lesson-btn.completed .check-icon { display: flex; }
+    .lesson-btn .check-icon { display: none; }
+    .tab-btn.active { color: #E8724A; border-color: #E8724A; }
+    .tab-btn { color: #6B7280; border-color: transparent; }
+    .sidebar-open { transform: translateX(0); }
+    .sidebar-closed { transform: translateX(-100%); }
+    @media (min-width: 1024px) {
+      .sidebar-closed { transform: translateX(0); }
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    /* ===== Lesson conspect — short editorial summary ===== */
+    .lesson-conspect { max-width: 660px; margin: 0 auto; font-family: 'Source Serif 4', Georgia, serif; animation: artIn .4s cubic-bezier(.4,0,.2,1); }
+    .con-intro { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.5rem; color: #1a1714; line-height: 1.35; margin: 0 0 1.6rem; padding-bottom: 1.4rem; border-bottom: 1px solid #e7e1d8; }
+    .con-points { list-style: none; counter-reset: k; margin: 0; padding: 0; }
+    .con-points li { counter-increment: k; position: relative; padding: 1rem 0 1rem 2.6rem; border-bottom: 1px solid #f0ebe2; font-size: 1.12rem; line-height: 1.55; color: #3a3430; }
+    .con-points li:last-child { border-bottom: none; }
+    .con-points li::before { content: counter(k); position: absolute; left: 0; top: 1rem; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 1.3rem; color: #D9531E; line-height: 1; }
+    .con-points b { color: #1a1714; font-weight: 600; }
+    .con-tag { margin: 1.6rem 0 0; padding: 1.1rem 1.4rem; background: #f7f2ea; border-radius: 4px; font-style: italic; font-size: 1.05rem; color: #1a1714; line-height: 1.5; }
+
+    /* ===== Lesson article — EDITORIAL (Variant A) ===== */
+    main { background: #fdfcfa; }
+    #lessonContainer h1 { font-family: 'Playfair Display', serif; letter-spacing: -.01em; }
+
+
+    /* ===== ВЫБОР ФОРМАТА ===== */
+    .fmt-label { font-family: 'Inter', sans-serif; font-size: .78rem; font-weight: 600; color: #9a9089; margin: 0 0 .7rem; }
+    .fmt-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+    .fmt-btn { display: flex; align-items: center; gap: .7rem; padding: .85rem 1rem; background: #fff; border: 1px solid #e5e1da; border-radius: 12px; cursor: pointer; text-align: left; transition: border-color .18s, box-shadow .18s, transform .18s; font-family: 'Inter', sans-serif; }
+    .fmt-btn:hover { border-color: #c9c2b8; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(30,20,10,.06); }
+    .fmt-btn.on { border-color: #1a1714; background: #fff; box-shadow: 0 0 0 1px #1a1714 inset; }
+    .fmt-btn:focus-visible { outline: 2px solid #D9531E; outline-offset: 2px; }
+    .fmt-ico { flex-shrink: 0; width: 34px; height: 34px; border-radius: 9px; background: #f5f2ec; display: flex; align-items: center; justify-content: center; transition: background .18s; }
+    .fmt-btn.on .fmt-ico { background: #1a1714; }
+    .fmt-ico svg { width: 17px; height: 17px; fill: none; stroke: #6e675f; stroke-width: 1.9; transition: stroke .18s; }
+    .fmt-btn.on .fmt-ico svg { stroke: #fff; }
+    .fmt-txt { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+    .fmt-txt b { font-size: .93rem; font-weight: 600; color: #1a1714; }
+    .fmt-txt i { font-style: normal; font-size: .78rem; color: #9a9089; margin-top: 1px; }
+    .fmt-btn.on .fmt-txt i { color: #6e675f; }
+    .fmt-chev { width: 15px; height: 15px; margin-left: auto; flex-shrink: 0; fill: none; stroke: #b9b2a8; stroke-width: 2.2; transition: transform .25s cubic-bezier(.3,1,.4,1), stroke .18s; }
+    .fmt-btn.on .fmt-chev { stroke: #1a1714; transform: rotate(180deg); }
+    .video-note { margin-top: 1rem; font-family: 'Inter', sans-serif; font-size: .85rem; color: #9a9089; text-align: center; }
+    @media (max-width: 560px) { .fmt-row { grid-template-columns: 1fr; } }
+    /* ===== ОГЛАВЛЕНИЕ УРОКА ===== */
+    .art-toc { display: none; margin: 0 0 3rem; padding: 1.6rem 1.8rem; background: #faf7f2; border: 1px solid #ece5da; border-radius: 6px; }
+    .toc-title { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #D9531E; margin: 0 0 .9rem; }
+    .art-toc ol { list-style: none; counter-reset: toc; margin: 0; padding: 0; }
+    .art-toc li { counter-increment: toc; margin: 0; }
+    .art-toc a { display: flex; gap: .8rem; padding: .5rem 0; font-family: 'Inter', sans-serif; font-size: .95rem; line-height: 1.4; color: #3a3430; text-decoration: none; border-bottom: 1px solid #f0ebe2; transition: color .15s; }
+    .art-toc li:last-child a { border-bottom: none; }
+    .art-toc a::before { content: counter(toc, decimal-leading-zero); font-family: 'Playfair Display', serif; font-weight: 700; color: #c9bfb2; flex-shrink: 0; transition: color .15s; }
+    .art-toc a:hover { color: #D9531E; }
+    .art-toc a:hover::before { color: #D9531E; }
+
+    /* ===== ПОДЗАГОЛОВКИ ВНУТРИ ===== */
+    .sub-head { margin: 2.6rem 0 .9rem; font-family: 'Playfair Display', serif; font-size: 1.32rem; font-weight: 700; color: #1a1714; line-height: 1.25; }
+    .mini-head { margin: 1.8rem 0 .6rem; font-family: 'Inter', sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a7f72; }
+    .lesson-article .ldot { list-style: none; margin: 0 0 1.4rem; padding: 0; }
+    .lesson-article .ldot li { position: relative; padding: .45rem 0 .45rem 1.5rem; font-size: 1.02rem; line-height: 1.6; color: #3a3430; }
+    .lesson-article .ldot li::before { content: ''; position: absolute; left: .25rem; top: 1.1rem; width: 5px; height: 5px; border-radius: 50%; background: #D9531E; }
+    .lsep { border: none; border-top: 1px solid #e7e1d8; margin: 2.6rem 0; }
+
+
+    /* ===== ПЛАВАЮЩЕЕ ОГЛАВЛЕНИЕ ===== */
+    #tocFab { position: fixed; right: 26px; bottom: 26px; z-index: 115; display: flex; max-width: 300px; align-items: center; gap: 8px; background: #1a1714; color: #fff; border: none; border-radius: 100px; padding: 12px 18px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 8px 26px rgba(26,23,20,.28); transition: transform .18s, background .18s; }
+    #tocFab.hide { display: none !important; }
+    #tocFab:hover { transform: translateY(-2px); background: #D9531E; }
+    #tocFab svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2.2; fill: none; flex-shrink: 0; }
+    #tocFab span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #tocPanel { position: fixed; right: 26px; bottom: 84px; z-index: 116; width: 320px; max-height: 62vh; overflow-y: auto; background: #fff; border: 1px solid #e7e1d8; border-radius: 10px; box-shadow: 0 18px 50px rgba(26,23,20,.2); padding: 18px 20px; display: none; }
+    #tocPanel.open { display: block; animation: tocIn .22s cubic-bezier(.3,1,.4,1); }
+    @keyframes tocIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    #tocPanel .toc-title { margin-bottom: .8rem; }
+    #tocPanel ol { list-style: none; counter-reset: ft; margin: 0; padding: 0; }
+    #tocPanel li { counter-increment: ft; }
+    #tocPanel a { display: flex; gap: .7rem; padding: .5rem 0; font-family: 'Inter', sans-serif; font-size: .88rem; line-height: 1.35; color: #3a3430; text-decoration: none; border-bottom: 1px solid #f0ebe2; transition: color .15s; }
+    #tocPanel li:last-child a { border-bottom: none; }
+    #tocPanel a::before { content: counter(ft, decimal-leading-zero); font-family: 'Playfair Display', serif; font-weight: 700; color: #c9bfb2; flex-shrink: 0; }
+    #tocPanel a:hover { color: #D9531E; }
+    #tocPanel a.cur { color: #D9531E; font-weight: 600; }
+    #tocPanel a.cur::before { color: #D9531E; }
+    @media (max-width: 640px) { #tocPanel { width: calc(100vw - 40px); right: 20px; } #tocFab { right: 20px; bottom: 20px; } }
+    /* ===== ПРОГРЕСС ЧТЕНИЯ ===== */
+    #readBar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: #D9531E; z-index: 120; transition: width .1s linear; }
+    .lesson-article { max-width: 660px; margin: 0 auto; color: #3a3430; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 1.75; animation: artIn .45s cubic-bezier(.4,0,.2,1); }
+    @keyframes artIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .lesson-article > p { margin: 0 0 1.4rem; }
+    .lesson-article strong { color: #1a1714; font-weight: 600; }
+    .lesson-article .lead { font-size: 1.35rem; line-height: 1.5; color: #1a1714; font-weight: 400; margin-bottom: 1.4rem; }
+    .lesson-article .lead::first-letter { initial-letter: 2; -webkit-initial-letter: 2; color: #D9531E; font-family: 'Playfair Display', serif; font-weight: 800; margin-right: .6rem; }
+
+    /* Intro — quiet meta strip */
+    .lesson-intro { margin: 0 0 2.2rem; padding: 0 0 1.4rem; border-bottom: 1px solid #e7e1d8; }
+    .intro-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem; font-family: 'Inter', sans-serif; }
+    .intro-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 600; color: #D9531E; background: #FBEFE6; padding: 4px 11px; border-radius: 100px; }
+    .intro-chip-soft { color: #8a807a; background: #f1ece4; }
+    .intro-sum { margin: 0; font-size: 1.05rem; color: #8a807a; line-height: 1.6; font-style: italic; }
+    .intro-sum strong { color: #3a3430; font-weight: 600; font-style: normal; }
+
+    /* Eyebrow + Playfair headings */
+    .eyebrow { display: flex; align-items: center; gap: 0.6rem; margin: 3.8rem 0 0.6rem; font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #D9531E; }
+    .eyebrow::before { content: ''; width: 26px; height: 1px; background: #D9531E; flex-shrink: 0; }
+    .lesson-article h2.sec-head { margin-top: 4.5rem; padding-top: 2.2rem; border-top: 1px solid #e7e1d8; }
+    .lesson-article h2.sec-head:first-of-type { margin-top: 1rem; padding-top: 0; border-top: none; }
+    .sec-head { margin: 0 0 1.2rem; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: #1a1714; line-height: 1.2; letter-spacing: -.01em; scroll-margin-top: 5rem; }
+
+    /* Pull-quote — centered Playfair */
+    .pull { margin: 2.4rem 0; padding: 0 1rem; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.7rem; line-height: 1.35; color: #1a1714; text-align: center; }
+
+    /* Doubts — light left rule */
+    .doubts { margin: 0 0 1.6rem; padding: 0 0 0 1.6rem; border-left: 2px solid #e7e1d8; }
+    .doubts p { margin: 0 0 0.5rem; color: #8a807a; font-style: italic; font-size: 1.05rem; }
+    .doubts p:last-child { margin-bottom: 0; }
+
+    /* Reasons — serif rows, no icons */
+    .reasons { margin: 0.6rem 0 1.4rem; }
+    .reason { padding: 1.4rem 0; border-top: 1px solid #e7e1d8; }
+    .reason:first-child { border-top: none; }
+    .reason-icon { display: none; }
+    .reason-title { font-family: 'Playfair Display', serif; font-weight: 700; color: #1a1714; margin-bottom: 0.35rem; font-size: 1.3rem; }
+    .reason-body p { margin: 0; font-size: 1.05rem; color: #3a3430; line-height: 1.65; }
+
+    /* Stats — bordered editorial grid */
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin: 1rem 0 1.6rem; border: 1px solid #e7e1d8; }
+    @media (max-width: 600px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box { padding: 1.4rem; border-right: 1px solid #e7e1d8; border-bottom: 1px solid #e7e1d8; text-align: left; }
+    .stat-box:nth-child(2n) { border-right: none; }
+    .stat-box:nth-child(n+3) { border-bottom: none; }
+    .stat-num { display: block; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 800; color: #D9531E; line-height: 1; letter-spacing: -.01em; }
+    .stat-cap { display: block; font-family: 'Inter', sans-serif; font-size: 0.78rem; color: #8a807a; margin-top: 0.5rem; line-height: 1.4; }
+
+    /* Nastya note — warm aside */
+    .nastya-note { margin: 0 0 0.5rem; padding: 1.4rem 1.6rem; background: #f7f2ea; border-radius: 4px; }
+    .note-label { display: inline-flex; align-items: center; gap: 7px; font-family: 'Inter', sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a8862f; margin-bottom: 0.5rem; }
+    .note-label::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #B89234; }
+    .nastya-note p { margin: 0; font-style: italic; color: #1a1714; font-size: 1.08rem; line-height: 1.65; }
+
+    /* Resources — serif two-column list */
+    .res-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; margin: 0.6rem 0 1.4rem; }
+    @media (max-width: 560px) { .res-list { grid-template-columns: 1fr; } }
+    .res-item { display: flex; gap: 0.9rem; align-items: baseline; padding: 0.85rem 0; border-bottom: 1px solid #e7e1d8; }
+    .res-n { flex-shrink: 0; font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: #D9531E; }
+    .res-item > div { display: flex; flex-direction: column; }
+    .res-item strong { color: #1a1714; font-size: 1.05rem; font-weight: 600; }
+    .res-item span { color: #8a807a; font-size: 0.9rem; line-height: 1.4; font-family: 'Inter', sans-serif; }
+
+    /* Portraits — serif definition list */
+    .portraits { margin: 0.6rem 0 1.4rem; }
+    .portraits .portrait { padding: 1rem 0; border-bottom: 1px solid #e7e1d8; }
+    .portraits .portrait:last-child { border-bottom: none; }
+    .portraits dt { font-family: 'Playfair Display', serif; font-weight: 700; color: #1a1714; font-size: 1.2rem; margin-bottom: 0.2rem; }
+    .portraits dd { margin: 0; color: #3a3430; font-size: 1.02rem; line-height: 1.6; }
+
+    /* Paths — serif numbered */
+    .paths { list-style: none; margin: 0.6rem 0 1.3rem; padding: 0; }
+    .paths li { display: flex; gap: 1.1rem; align-items: flex-start; padding: 1rem 0; border-top: 1px solid #e7e1d8; }
+    .paths li:first-child { border-top: none; }
+    .path-n { flex-shrink: 0; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 1.5rem; color: #D9531E; line-height: 1; width: auto; height: auto; background: none; border-radius: 0; }
+    .paths li > div { color: #3a3430; font-size: 1.05rem; line-height: 1.55; }
+    .paths strong { color: #1a1714; }
+
+    /* Program — serif list */
+    .program { list-style: none; margin: 0.6rem 0 0; padding: 0; counter-reset: c; }
+    .program li { counter-increment: c; display: flex; align-items: baseline; gap: 1rem; padding: 0.95rem 0; border-top: 1px solid #e7e1d8; font-family: 'Playfair Display', serif; font-weight: 700; color: #1a1714; font-size: 1.3rem; }
+    .program li:first-child { border-top: none; }
+    .program li::before { content: counter(c); font-family: 'Inter', sans-serif; color: #D9531E; font-weight: 700; font-size: 1rem; }
+    .prog-n { display: none; }
+
+    /* Closing — bordered editorial finish */
+    .closing { margin-top: 2.8rem; padding: 2.4rem; border: 1px solid #1a1714; border-radius: 4px; text-align: center; background: transparent; }
+    .closing p { margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.4rem; color: #1a1714; line-height: 1.4; }
+    .closing strong { color: #1a1714; }
+    .closing-go { font-style: normal !important; font-weight: 800 !important; color: #D9531E !important; margin-top: 0.6rem !important; font-size: 1.6rem !important; }
+
+    /* ===== Quiz CTA — bright offer block ===== */
+    .quiz-cta { position: relative; overflow: hidden; margin-top: 1.4rem; padding: 2rem 2.2rem 1.8rem; border-radius: 20px; background: linear-gradient(150deg, #E8724A 0%, #D9531E 100%); box-shadow: 0 12px 36px rgba(217,83,30,.22); text-align: center; }
+    .quiz-cta::before { content: ''; position: absolute; top: -90px; right: -70px; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,.06); pointer-events: none; }
+    .quiz-badge { position: relative; display: inline-flex; align-items: center; gap: 7px; font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.95); background: rgba(255,255,255,.16); padding: 5px 13px; border-radius: 100px; margin-bottom: .9rem; }
+    .quiz-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: qpulse 1.8s ease-in-out infinite; }
+    @keyframes qpulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+    .quiz-title { position: relative; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.7rem; line-height: 1.2; color: #fff; margin: 0 0 .7rem; letter-spacing: -.01em; }
+    .quiz-sub { position: relative; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.04rem; line-height: 1.55; color: rgba(255,255,255,.9); max-width: 440px; margin: 0 auto 1.4rem; }
+    .quiz-gets { position: relative; display: inline-flex; flex-direction: column; gap: .55rem; margin: 0 auto 1.5rem; text-align: left; }
+    .quiz-get { display: flex; align-items: flex-start; gap: .6rem; font-family: 'Inter', sans-serif; font-size: .92rem; line-height: 1.4; color: rgba(255,255,255,.96); }
+    .quiz-get svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; color: rgba(255,255,255,.9); }
+    .quiz-btn { position: relative; display: inline-flex; align-items: center; gap: .6rem; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1.02rem; color: #C0410F; background: #fff; padding: .9rem 2rem; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.14); transition: transform .15s, box-shadow .15s; }
+    .quiz-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.2); }
+    .quiz-note { position: relative; margin: .85rem 0 0; font-family: 'Inter', sans-serif; font-size: .78rem; color: rgba(255,255,255,.72); }
+    @media (max-width: 600px) { .quiz-cta { padding: 1.7rem 1.3rem; } .quiz-title { font-size: 1.45rem; } }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .lesson-article { font-size: 18px; }
+      .lesson-article .lead { font-size: 1.22rem; }
+      .sec-head { font-size: 1.6rem; }
+      .eyebrow { margin-top: 3rem; }
+      .pull { font-size: 1.35rem; }
+      .res-list { grid-template-columns: 1fr; }
+      .stat-num { font-size: 1.7rem; }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #aaa; }
+  </style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body class="font-sans text-gray-900 bg-gray-50 antialiased">
+
+  <!-- ===== HEADER ===== -->
+  <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+    <div class="flex items-center justify-between px-4 lg:px-6 h-16">
+      <!-- Left: Back + Logo -->
+      <div class="flex items-center gap-3">
+        <!-- Mobile hamburger -->
+        <button id="menuToggle" class="lg:hidden p-2 -ml-2 text-gray-600 hover:text-primary transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="index.html" class="flex items-center gap-2 text-gray-500 hover:text-primary transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+          <span class="hidden sm:inline text-sm font-medium">Назад</span>
+        </a>
+        <div class="h-6 w-px bg-gray-200 hidden sm:block"></div>
+        <span class="text-lg font-bold text-epl-dark hidden sm:inline">&#127869; РесторанПро</span>
+      </div>
+
+      <!-- Center: Current lesson info -->
+      <div class="flex-1 text-center px-4">
+        <p id="headerTitle" class="text-sm font-semibold text-gray-800 truncate">Введение: Что такое успешный ресторан</p>
+        <p id="headerCounter" class="text-xs text-gray-400">Урок 1 из 5</p>
+      </div>
+
+      <!-- Right: Progress bar -->
+      <div class="hidden sm:flex items-center gap-3 min-w-[160px]">
+        <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div id="headerProgress" class="h-full bg-primary rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <span id="headerPercent" class="text-xs font-semibold text-gray-500 whitespace-nowrap">0%</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="readBar"></div>
+
+  <button id="tocFab" onclick="toggleToc(event)">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>
+    <span>Разделы</span>
+  </button>
+  <div id="tocPanel"></div>
+
+  <!-- PAYMENT MODAL -->
+  <div id="payModal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closePayModal()"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full p-8 relative shadow-2xl animate-[fadeUp_0.3s_ease]">
+        <button onclick="closePayModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div class="text-center mb-6">
+          <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Этот урок доступен в полной версии</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Получите доступ ко всем 5 урокам, конспектам и шаблонам.</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-5 mb-6 border border-gray-100">
+          <div class="flex items-baseline justify-center gap-2 mb-1">
+            <span class="text-3xl font-bold text-gray-900">4 900 ₽</span>
+            <span class="text-lg text-gray-400 line-through">9 800 ₽</span>
+          </div>
+          <p class="text-xs text-gray-400 text-center">единовременный платёж · пожизненный доступ</p>
+        </div>
+        <ul class="space-y-2.5 mb-6">
+          <li class="flex items-center gap-2.5 text-sm text-gray-700"><svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>5 видео-уроков от практиков</li>
+          <li class="flex items-center gap-2.5 text-sm text-gray-700"><svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Текстовые конспекты к каждому уроку</li>
+          <li class="flex items-center gap-2.5 text-sm text-gray-700"><svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Шаблоны: P&L, меню-инженерия, KPI</li>
+          <li class="flex items-center gap-2.5 text-sm text-gray-700"><svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Пожизненный доступ к материалам</li>
+        </ul>
+        <button onclick="unlockCourse()" class="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3.5 rounded-xl transition-colors text-base shadow-lg">
+          Купить полный курс
+        </button>
+        <p class="text-xs text-gray-400 text-center mt-3">🔒 Безопасная оплата · Возврат в течение 7 дней</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex min-h-[calc(100vh-4rem)]">
+
+    <!-- ===== SIDEBAR OVERLAY (mobile) ===== -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-40 w-72 h-[calc(100vh-4rem)] bg-white border-r border-gray-200 flex flex-col transition-transform duration-300 sidebar-closed lg:transform-none overflow-hidden flex-shrink-0">
+
+      <!-- Progress section -->
+      <div class="p-5 border-b border-gray-100">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-semibold text-gray-700">Прогресс курса</span>
+          <span id="sidebarPercent" class="text-sm font-bold text-gray-900">0%</span>
+        </div>
+        <div class="h-2 bg-gray-200 rounded-full overflow-hidden mb-2">
+          <div id="sidebarProgress" class="h-full bg-primary rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p id="sidebarCounter" class="text-xs text-gray-400">0 из 5 уроков завершено</p>
+      </div>
+
+      <!-- Lesson list -->
+      <div class="flex-1 p-4 overflow-y-auto min-h-0">
+        <p class="text-[10px] font-bold text-gray-400 tracking-widest uppercase mb-3 px-1">Программа курса</p>
+        <nav id="lessonNav" class="space-y-1.5">
+          <!-- Lesson buttons injected by JS -->
+        </nav>
+      </div>
+
+      <!-- Franchise banner -->
+      <div class="p-4 border-t border-gray-100 flex-shrink-0 bg-white">
+        <a href="https://love.eplgroup.ru/franchise" target="_blank" rel="noopener"
+           class="block p-4 rounded-xl bg-gradient-to-br from-amber-50 to-yellow-50 border border-epl-gold/30 hover:border-epl-gold/60 transition-colors group">
+          <p class="text-xs font-bold text-epl-gold uppercase tracking-wider mb-1">Партнёрам</p>
+          <p class="text-sm font-semibold text-epl-dark leading-snug mb-2">Франшиза &laquo;Это по любви&raquo;</p>
+          <span class="text-xs font-semibold text-epl-gold group-hover:underline">Узнать подробнее &rarr;</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="flex-1 min-w-0">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Lesson containers injected by JS -->
+        <div id="lessonContainer"></div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // ===== DATA =====
+    const lessons = [
+      {
+        id: 1,
+        title: 'Вводный урок: формула прибыльного ресторана',
+        duration: '40 мин', readMin: '29 мин', videoMin: '40 мин', conMin: '3 мин',
+        free: true,
+        description: 'Разбираем мотивацию, цифры рынка, ресурсы для старта и определяем ваш путь в ресторанном бизнесе.',
+        conspect: `<p class="con-intro">Главное из урока — если нет времени на полную статью.</p>
+          <ol class="con-points">
+            <li><b>Три мотивации открыть ресторан</b> — креатив, коммуникация, деньги. Ни одна не «правильнее»: поймите свою, потому что на ней строятся все решения дальше.</li>
+            <li><b>Входить не поздно.</b> Рынок ~32 млрд&nbsp;$ и растёт ~8% в год, а 60%+ регионов всё ещё ненасыщены — в небольших городах места часто больше, чем в Москве.</li>
+            <li><b>Нужны не только деньги.</b> Это миф №1. Ресурсов шесть: деньги (от 3–5 млн), экспертиза, концепция, опыт, время и связи. Чего-то нет — не приговор, а карта, что добрать.</li>
+            <li><b>Пять портретов рестораторов</b> — идейный без денег, идейный с деньгами, коммуникатор, инвестор, действующий владелец. Найдите свой: он задаёт стратегию.</li>
+            <li><b>Четыре пути после интенсива</b> — «не моя история», авторский проект, франшиза или консалтинг. Какой ваш — подскажет квиз в конце курса.</li>
+          </ol>
+          <p class="con-tag">Запомнить: нет идеального времени — выигрывает не тот, кто выжидает, а тот, кто действует.</p>`,
+        article: `
+          <div class="lesson-article">
+<nav class="art-toc"><p class="toc-title">Содержание урока</p><ol><li><a href="#sec1">Почему идея открыть ресторан может стать поворотным моментом?</a></li><li><a href="#sec2">Цифры и факты: ресторан в 2025, это не только романтика, а еще прагматичная экономика</a></li><li><a href="#sec3">Кому подойдет ресторанный бизнес и  какие ресурсы для этого нужны?</a></li><li><a href="#sec4">Краткий пошаговый план открытия</a></li><li><a href="#sec5">Итоги вводного урока</a></li><li><a href="#sec6">Какие есть модели развития в ресторанном бизнесе</a></li><li><a href="#sec7">Презентация интенсива «Формула прибыльного ресторана»</a></li><li><a href="#sec8">Программа интенсива</a></li><li><a href="#sec9">Подведем итог :</a></li><li><a href="#sec10">Чем мы можем помочь?</a></li></ol></nav>
+<p class="lead">Друзья, привет!</p>
+<p>Я очень рада видеть вас на нулевом уроке нашего интенсива «Формула прибыльного ресторана»</p>
+<p>Если вы здесь, значит, мы с вами на одной волне и в какой-то степени родственные души. Потому что, если вы тут, тот скорее всего  в какой-то момент ловили себя на мысли:</p>
+<p>«А может… открыть свой ресторан? Или кофейню? Маленькое атмосферное место, куда приходят друзья, где пахнет кофе и звучит музыка…»</p>
+<p>Знакомо?</p>
+<p>Но почти сразу в голове включается внутренний критик:</p>
+<p>— «Это же безумно сложно!»</p>
+<p>— «Ресторан — это риск, куча расходов и низкая маржа!»</p>
+<p>— «Да кому я нужен на этом рынке?»</p>
+<p>А если эти сомнения не остановили, то дальше появляется рой вопросов, от которых просто не знаешь, с чего начать:</p>
+<ul class="ldot">
+<li>Как выбрать формат, чтобы он реально сработал именно в моём городе</li>
+<li>Сколько реально стоит открыть ресторан  не по слухам, а по факту?</li>
+<li>Кого и в каком порядке нужно нанимать?</li>
+<li>Как не влететь в аренду или ремонт, который съест весь бюджет?</li>
+<li>Какая там реально плановая маржа?</li>
+<li>Лучше свой ресторан или франшизу?</li>
+<li>и еще десятки или даже сотни вопросов</li>
+</ul>
+<p>Этот интенсив для тех, кто хочет повысить уровень осознанности в ресторанной теме:</p>
+<p>понять, как реально устроен бизнес изнутри, какие есть форматы и пути развития, какие ресурсы нужны на старте и какие шаги вас ждут.</p>
+<p>После этого вы сможете принимать решение не на эмоциях, а более осознанно  с пониманием рисков и возможностей</p>
+<p>Меня зовут Настя Анциферова.</p>
+<p>Я серийный предприниматель с опытом в бизнесе более 15 лет: от промышленно клинига и бьюти до ресторанной индустрии.</p>
+<p>Расскажу немного про свой опыт, чтобы понимали «Я не теоретик.</p>
+<p>Я каждый день вижу, как ресторан зарабатывает или теряет деньги — и точно знаю, где спрятаны грабли.»</p>
+<p>Так вот сегодня я управляю ресторанной группой «Это по любви». Это семь проектов, включая собственную фабрику-кухню.</p>
+<p>Каждый день к нам приходит более двух тысяч гостей, а годовая выручка компании превышает 300 миллионов рублей.</p>
+<p>за плечами:</p>
+<ul class="ldot">
+<li>обучение в «Сколково»</li>
+<li>выступления на профильных конференциях</li>
+<li>запуск и масштабирование проектов с суммарной выручкой свыше 1 миллиарда рублей</li>
+<li>членство в ассоциации «Женщины бизнеса»</li>
+</ul>
+<p>В 2019 году мы с моим партнером, бренд-шефом Женей Дружковым, открыли наш первый ресторан.</p>
+<p>С тех пор мы каждый год запускали по одному или двум проектам и прошли через все кризисы последних пяти лет.</p>
+<p>Наш успех не был случайностью.</p>
+<p>Его держала система, основанная на смыслах, ценностях и четких управленческих принципах.</p>
+<p>Именно эту систему я передаю своей команде. И частичку этой системы я передам вам здесь, в этом интенсиве.</p>
+<p class="eyebrow">Мотивация</p>
+<h2 class="sec-head" id="sec1">1.  Почему идея открыть ресторан может стать поворотным моментом?</h2>
+<p>Почему люди вообще думают об открытии ресторана, какая у них мотивация?</p>
+<p>Знаете, я периодически слышу такой вопрос: «Зачем вообще люди открывают рестораны?» И этот вопрос абсолютно честный.</p>
+<p>Его задают предприниматели, привыкшие к 40–60% марже и недоумевающие, зачем соглашаться на 15–20% маржи.</p>
+<p>Его задают и те, кто не хочет всей этой суеты: команда, кухня, поставки, гости, тысячи деталей.</p>
+<p>И ответы всегда разные, в зависимости от того кто задает вопрос — но все они сводятся к трём ключевым мотивациям.</p>
+<h3 class="sub-head">1. Креатив и реализация</h3>
+<p>Есть люди, у которых идеи просто не помещаются в голове.</p>
+<p>Они замечают детали: как подана паста в Риме, как пахнет кофе в Барселоне, как звучит музыка в маленьком бистро в Тбилиси.</p>
+<p>И в какой-то момент думают: «Почему у нас так не делают? Я бы сделал по-другому».</p>
+<p>Для них ресторан — это не просто место, где кормят.</p>
+<p>Это способ выразить себя, объединить эстетику, вкус и атмосферу в одном пространстве.</p>
+<p>Это как холст, только вместо красок :  меню, команда и эмоции гостей.</p>
+<p>Такие люди создают концепции, которые становятся точками притяжения.</p>
+<p>Они не только  про еду, они про идею.</p>
+<p>«Если вы чувствуете, что внутри уже есть концепция, которая просится наружу -  это сигнал. Возможно, путь в ресторанной индустрии для вас.»</p>
+<h3 class="sub-head">2. Коммуникация и влияние</h3>
+<p>Ресторан — это социальный клей.</p>
+<p>Это место, где встречаются друзья, партнёры, семьи, где рождаются идеи и проекты.</p>
+<p>И если вы человек, которому важно быть в центре событий, влиять, объединять</p>
+<p>ресторан становится площадкой для личного бренда.</p>
+<p>В небольшом городе - это  узнаваемость и статус,</p>
+<p>А большом, - расширение круга общения и партнёрств.</p>
+<p>Ресторан превращается в социальный капитал и  в твою личную визитную карточку.</p>
+<h3 class="sub-head">3. Деньги и устойчивость</h3>
+<p>И конечно, деньги.</p>
+<p>Ресторан может быть прибыльным бизнесом, если грамотно подобранна концепция и всё выстроено системно.</p>
+<p>Хороший ресторан окупается в среднем за 2–3 года и может дальше приносить прибыль</p>
+<p>Прибыль здесь идёт не из «волшебства кухни», а из точных расчётов, системных процессов и управленческой дисциплины.</p>
+<p>Когда всё работает как часы, ресторан превращается в устойчивый актив.</p>
+<p>Он зарабатывает каждый день, растет бренд и растет стоимость самого ресторана как актива</p>
+<p>Раньше рестораны часто открывали интуитивно, на вдохновении, а сейчас у этой идеи есть конкретные рациональные основания, и в ближайшие годы ресторанный рынок останется одной из самых устойчивых и перспективных ниш для бизнеса, инвестиций и развития и вот почему :</p>
+<p class="eyebrow">Рынок</p>
+<h2 class="sec-head" id="sec2">Цифры и факты: ресторан в 2025, это не только романтика, а еще прагматичная экономика</h2>
+<p>1. По данным аналитиков, в 2025 году объём российского рынка ресторанов и кафе составляет около 32 миллиардов долларов, и к 2030 году он может вырасти почти до 48 миллиардов.</p>
+<p>Средний рост — примерно 8 процентов в год, и это при всей экономической турбулентности.</p>
+<p>Люди продолжают есть вне дома, и эта привычка становится частью повседневности, независимо от внешних факторов.</p>
+<p>Но один из самых мощных драйверов — это внутренний туризм.</p>
+<p>Люди больше путешествуют по стране, и это меняет карту спроса на рестораны.</p>
+<p>В 2024 году россияне совершили около 96 миллионов поездок по стране, что примерно на четверть больше, чем годом раньше.</p>
+<p>А уже к 2030 году планируется  140 млн поездок в год</p>
+<p>Причём туризм становится круглогодичным: едут не только летом и не только в Сочи.</p>
+<p>Популярность растёт у регионов вроде Байкала, Калининграда, Алтая, Дальнего Востока, Карелии</p>
+<p>Под эти направления уже запущен федеральный проект «Пять морей и озеро Байкал».</p>
+<p>Это масштабная программа развития курортов и туристической инфраструктуры по всей России с общим финансированием более 100 миллиардов рублей до 2030 года.</p>
+<p>Туда входят побережья Балтийского, Азовского, Каспийского, Японского и Чёрного морей, плюс Байкал как отдельная точка притяжения.</p>
+<p>Уже утверждены 10 из 11 дорожных карт, строительство инфраструктуры идёт или скоробудет запузено, и по прогнозам, после запуска эти регионы смогут принимать более 10 миллионов туристов в год.</p>
+<p>А это значит, что вместе с гостиницами, дорогами и жильём там появятся новые рестораны, кафе, кофейни — всё, что делает место живым и привлекательным.</p>
+<p>Следующий фактор:</p>
+<p>Города внутри страны тоже растут, причём не только вверх</p>
+<p>В Москве, например, идёт масштабная программа комплексного развития территорий, называется КРТ</p>
+<p>В рамках, которой идет комплексная застройка бывших промзон : жильё, офисы, парки, инфраструктура, магазины, рестораны.</p>
+<p>На сегодняшний день реализуется, уже 131 проект КРТ</p>
+<p>В планах до 2035 года — построить около 19 миллионов квадратных метров только коммерческой недвижимости.</p>
+<p>По сути, это десятки новых районов и сотни тысяч жителей, которые захотят нормальные места рядом с домом: кафе, рестораны, пекарни, кофейни.</p>
+<p>Если вы сейчас хотите мне возразить, ну в Москве, то понятно…</p>
+<p>Смотрите, то, что началось в Москве, становится федеральной моделью развития городской среды и эта логика сейчас переносится в другие крупные города: Казань, Екатеринбург, Новосибирск, Красноярск, Нижний Новгород, Пермь, Самара, Краснодар и уже в  73 регионах РФ уже реализуется или готовятся проекты  КРТ</p>
+<p>Люди тратят на еду и рестораны даже в кризис</p>
+<p>Даже когда кризис рестораны не пустеют.  Да, средний чек может немного снижаться, но поток гостей не исчезает.</p>
+<p>Потому что еда -  это не просто потребность, это способ снять стресс, порадовать себя и почувствовать жизнь.</p>
+<p>Я на личном опыте прошла несколько кризисов и поняла, что это очень стабильная индустрия: люди могут отложить покупку одежды, ремонта или техники,</p>
+<p>но чашку кофе или обед в любимом месте они оставляют в бюджете всегда.</p>
+<p>Поэтому ресторанный бизнес называют «вечным рынком». Он всегда быстро адаптируется,  меняются форматы, концепции, но сам спрос на вкус, атмосферу и эмоцию остаётся неизменным.</p>
+<p>3. Рынок в регионах не перенасыщен нишевыми проектами</p>
+<p>В большинстве городов с населением от 100 до 500 тысяч человек нет даже базового разнообразия.</p>
+<p>Чаще всего работают сетевые заведения или простые кафе.</p>
+<p>А нишевых концепций вроде гастробаров, кофеен с продуктом, семейных бистро и проектов формата farm-to-table там практически нет.</p>
+<p>По данным аналитиков, более 60 процентов региональных рынков Horeca остаются еще ненасыщенными</p>
+<p>И теперь, если всё это соединить, мы видим рынок, который остаётся твёрдым и надёжным. Он консервативный, но при этом стабильно растёт и имеет все предпосылки расти дальше. Это одна из самых устойчивых к кризисам сфер, где в большинстве регионов по-прежнему низкая конкуренция.</p>
+<p>Растёт внутренний туризм, активно развивается инфраструктура, появляются новые центры притяжения. Люди продолжают тратить на еду, потому что это часть их привычного образа жизни.</p>
+<p>Рынок пока не перегрет, особенно за пределами Москвы и Петербурга.</p>
+<p>Так что 2026 и ближайшее время - это не просто  подходящий момент, чтоб открыть ресторан</p>
+<p>Это тот редкий период, когда рынок, государственные программы и привычки людей совпали в одной точке.</p>
+<p>И для предпринимателя это сигнал:  можно и даже нужно входить!</p>
+<p class="eyebrow">Ресурсы</p>
+<h2 class="sec-head" id="sec3">2. Кому подойдет ресторанный бизнес и  какие ресурсы для этого нужны?</h2>
+<p>Итак давайте разбираться кому подойдет ресторанный бизнес и какие ресурсы для этого нужны.</p>
+<p>Ресторанный бизнес точно не для всех, но и не только для избранных.</p>
+<p>Чтобы понять, насколько он подходит именно вам, нужно разобраться не в еде, не в рецептах и не в декоре,</p>
+<p>а в ресурсах, на которых строится этот бизнес.</p>
+<h3 class="sub-head">1. Деньги</h3>
+<p>Это самое очевидно и да, без стартового капитала не обойтись.</p>
+<p>На небольшой проект нужно примерно от 3 до 5 миллионов рублей,</p>
+<p>на полноценное кафе  от 10 миллионов и до бесконечности:)</p>
+<p>Но деньги сами по себе не решают.</p>
+<p>Они дают возможность начать, но не гарантируют успех.</p>
+<h3 class="sub-head">2. Экспертиза в индустрии</h3>
+<p>Опыт управляющего, бариста, шефа, маркетолога или даже поставщика - это огромный плюс. Вы уже знаете, как устроена кухня, где искать персонал и какие ошибки стоят денег.</p>
+<p>Даже несколько лет работы в хореке экономят месяцы и миллионы.</p>
+<h3 class="sub-head">3.  Концепция и идея</h3>
+<p>Это то, с чего всё начинается.</p>
+<p>Видение, вкус, насмотренность, понимание аудитории и атмосферы.</p>
+<p>Если вы умеете придумывать смыслы и собирать их в единую историю,</p>
+<p>вы уже на шаг впереди.</p>
+<p>Потому что гости приходят не только поесть,</p>
+<p>они приходят за эмоцией и настроением, которое создаёт концепция.</p>
+<h3 class="sub-head">4. Опыт в бизнесе</h3>
+<p>Если вы уже запускали проекты в других сферах,</p>
+<p>у вас есть очень много :  умение считать, управлять и держать фокус на результате.</p>
+<p>Многие ошибки, которые допускают новички, опытные предприниматели просто обходят.</p>
+<h3 class="sub-head">5. Время</h3>
+<p>Следующий вид ресурса — это Время. Этот ресурс часто недооценивают. У кого-то есть деньги, но нет свободных часов, чтобы заниматься рестораном. Как правило, такие люди предпочитают инвестировать в совместный проект с партнёром, у которого есть желание и возможность посвятить себя этому бизнесу.</p>
+<p>И наоборот — бывают ситуации, когда у человека нет миллионов на счету, но есть свободное время и готовность погружаться в процесс на 100%</p>
+<p>В ресторанном бизнесе время = внимание к деталям.</p>
+<h3 class="sub-head">6. Знакомства</h3>
+<p>Ну и, конечно, люди.</p>
+<p>Помните пословицу: «Не имей 100 рублей, а имей 100 друзей»?</p>
+<p>В ресторанном бизнесе она работает буквально.</p>
+<p>Правильные контакты, партнёры, поставщики, подрядчики, инвесторы — всё это экономит месяцы и спасает бюджеты.</p>
+<p>Иногда именно благодаря знакомству рождаются проекты.</p>
+<p class="eyebrow">План действий</p>
+<h2 class="sec-head" id="sec4">3. Краткий пошаговый план открытия</h2>
+<h3 class="sub-head">Шаг 1. Концепция и стратегия</h3>
+<h4 class="mini-head">Суть: упаковываем мечту в понятный формат «кто/что/зачем/за сколько».</h4>
+<ul class="ldot">
+<li>Формулируем позиционирование в 1–2 фразах: для кого, какую потребность закрываем, чем отличаемся.</li>
+<li>Определяем формат и диапазон среднего чека (обед/вечер), частоту визитов и основные daypart’ы.</li>
+<li>Собираем ядро меню (10–15 позиций), проверяем совместимость с локацией и кухней.</li>
+<li>Делаем быстрый сравнительный анализ 5 конкурентов: цены, чек, заполнение, «фишки».</li>
+<li>Тестируем спрос: pop-up/ужин по записи/опрос соседей и офисов.</li>
+</ul>
+<h4 class="mini-head">Ошибки и подводные камни</h4>
+<ul class="ldot">
+<li>«Для всех и обо всём» → нет фокуса, маркетинг дорогой и пустой. Решение: чёткий аватар гостя и ситуация потребления.</li>
+<li>Средний чек не бьётся с районом → пустой зал. Решение: ориентиры по конкурентам + «типовой заказ» из меню.</li>
+<li>Сложное меню и технология → узкие горлышки на кухне. Решение: ядро блюд с короткой картой технологий.</li>
+<li>Копипаст чужого бренда → нет лояльности. Решение: 1–2 уникальные причинy прийти (ритуал, сет-меню, сервисный стандарт).</li>
+</ul>
+<h4 class="mini-head">Ошибки:</h4>
+<ul class="ldot">
+<li>Делать ресторан «для себя», а не для рынка и гостей.</li>
+<li>Нет чёткой концепции: «всё и для всех» → в итоге ничем не выделяется.</li>
+<li>Считать, что интерьер = концепция (а кухня, сервис и экономика вторичны).</li>
+<li>Неправильно определённый средний чек: завышен или занижен для целевой аудитории.</li>
+</ul>
+<h4 class="mini-head">Подводные камни:</h4>
+<ul class="ldot">
+<li>Слишком идеализировать гостей («все будут ходить, потому что вкусно»).</li>
+<li>Выбрать формат, который не поддерживает твои ресурсы (например, fine dining с маленьким бюджетом).</li>
+</ul>
+<h3 class="sub-head">Шаг 2. Бизнес-модель и планирование</h3>
+<h4 class="mini-head">Суть:  Это «земля» под ногами, т.е. превращаем идею в цифры и маршрут открытия.</h4>
+<h4 class="mini-head">Что делаем:</h4>
+<ul class="ldot">
+<li>Считаем стартовые вложения — ремонт, кухня, бар, мебель, техника (CapEx). Обязательно добавляем +20% резерв на непредвиденные расходы.</li>
+<li>Планируем ежемесячные траты (OPEX) и держим «потолки»:</li>
+<li>стоимость продуктов (food cost) — 25–35% от цены блюда,</li>
+<li>стоимость напитков (beverage cost) — 20–30%,</li>
+<li>зарплаты (ФОТ) — 22–30% от выручки,</li>
+<li>аренду — не больше 10–15% от выручки.</li>
+<li>Считаем три сценария — минимум, реальность, оптимизм (M/R/O). Определяем, когда выйдем хотя бы в ноль (точка безубыточности): делим постоянные расходы на среднюю наценку с блюд и напитков (валовая маржа).</li>
+<li>Строим пошаговый план (road map): проектируем дизайн → делаем ремонт → закупаем и ставим оборудование → набираем и обучаем персонал → проводим тестовый запуск (soft opening).</li>
+<li>Проверяем помещение: читаем договор аренды (важны каникулы или возможность выкупа), оцениваем мощности (электричество, газ), вытяжку и делим пространство правильно — зал и кухня примерно 65:35.</li>
+</ul>
+<h4 class="mini-head">Ошибки и подводные камни</h4>
+<ul class="ldot">
+<li>Аренда «не лезет» в экономику ( &gt;15% выручки). Решение: пересбор формата/метража или локации.</li>
+<li>Нет резерва по срокам/бюджету → кассовый разрыв. Решение: +20% к бюджету и таймлайн с буферами.</li>
+<li>Игнор налогов/лицензий (алкоголь). Решение: юр-аудит ДО ремонта.</li>
+<li>Закупки/поставки опаздывают на недели. Решение: двойные поставщики, ранний заказ длинных позиций (вытяжка, печи).</li>
+</ul>
+<p>MVP  -  текст гипотезы формата ( это Лайфхак)</p>
+<p>⸻</p>
+<h3 class="sub-head">Шаг 3. Команда</h3>
+<h4 class="mini-head">Суть: команда делаем концепт “живым” ресторан, а не только стены и меню.</h4>
+<p>Здесь Настя может акцентировать: команда — это то, что делаетЧто делаем</p>
+<ul class="ldot">
+<li>Роли и ответственность (управляющий, шеф/су-шеф, бар-менеджер, админы, сервис): матрица RACI.</li>
+<li>SOP: чек-листы открытия/закрытия, техкарты и выходы, стандарты сервиса, санитария.</li>
+<li>Обучение до старта: дегустации, прогон меню, «тайный гость», отработка скриптов.</li>
+<li>Мотивация: фикс + KPI (NPS/оценки, апселлы, скорость, списания, food cost).</li>
+</ul>
+<h4 class="mini-head">Ошибки и подводные камни</h4>
+<ul class="ldot">
+<li>«Звёздный шеф» без систем → хаос, зависимость. Решение: шеф = носитель стандартов, а не «магия».</li>
+<li>Нет стажировки и вводного курса → брак, порча, конфликты. Решение: 2 недели pre-opening training.</li>
+<li>Текучка 90 дней. Решение: прозрачные графики, обучение, быстрые победы (премии за стандарты/отзывы).</li>
+<li>Родственники в управлении без компетенций. Решение: роли по навыкам, не по близости.</li>
+</ul>
+<h4 class="mini-head">Ошибки:</h4>
+<ul class="ldot">
+<li>Экономить на шеф-поваре и управляющем.</li>
+<li>Набирать «по знакомству» без чётких критериев.</li>
+<li>Отсутствие системы обучения и стандартов.</li>
+</ul>
+<h4 class="mini-head">Подводные камни:</h4>
+<ul class="ldot">
+<li>Текучка персонала (особенно официанты и повара).</li>
+<li>Конфликты в команде → падает сервис.</li>
+<li>«Звёздный шеф» может уйти, унеся с собой половину концепции.</li>
+</ul>
+<p>⸻</p>
+<h3 class="sub-head">Шаг 4. Маркетинг и привлечение гостей</h3>
+<h4 class="mini-head">Суть: зал заполняем до открытия, а не после.</h4>
+<p>Тут можно дать связку: маркетинг начинается до открытия, а не после.</p>
+<h4 class="mini-head">Что делаем</h4>
+<ul class="ldot">
+<li>Бренд и айдентика: чёткое обещание, тон, фотостиль блюд/людей.</li>
+<li>Карточки: Google/Yandex/Maps, сайт/меню/онлайн-бронирование.</li>
+<li>Контент и PR: контент-план, микроинфлюенсеры, спецпредложения для квартала.</li>
+<li>Pre-opening: friends&amp;family, soft opening по приглашениям (−20–30%) с честной обратной связью.</li>
+<li>Партнёрства: офисы/коворкинги (ланчи), фитнес/отели, локальные комьюнити.</li>
+</ul>
+<h4 class="mini-head">Ошибки и подводные камни</h4>
+<ul class="ldot">
+<li>Маркетинг запускают после открытия. Решение: собирать базу и брони за 2–4 недели.</li>
+<li>Только скидки → маржа умирает. Решение: офферы с ценностью (сет-меню, дегустации, «шеф за столом»).</li>
+<li>Нет UGC и отзывов. Решение: механики для фото/отзывов, быстрые ответы на негатív.</li>
+<li>CAC &gt; валовой маржи первого визита. Решение: фокус на ретеншн (программа лояльности, поводы вернуться).</li>
+</ul>
+<h4 class="mini-head">Ошибки:</h4>
+<ul class="ldot">
+<li>Думать, что сарафанного радио хватит.</li>
+<li>Запускать рекламу только после открытия.</li>
+<li>Не выстраивать бренд (логотип, айдентика, соцсети) → ресторан теряется на фоне других.</li>
+</ul>
+<h4 class="mini-head">Подводные камни:</h4>
+<ul class="ldot">
+<li>Плохие отзывы в первый месяц → репутация портится надолго.</li>
+<li>Слишком дорогой маркетинг без анализа → «сжирает» прибыль.</li>
+<li>Неправильный канал продвижения: тратить деньги там, где нет твоей аудитории.</li>
+</ul>
+<p class="eyebrow">Итоги</p>
+<h2 class="sec-head" id="sec5">Итоги вводного урока</h2>
+<p>Сегодня мы с вами разобрали основу ресторанного бизнеса</p>
+<p>1. Почему люди хотят открывать ресторанный бизнес.</p>
+<p>Что ресторан это еще  про самореализацию, влияние, сообщество и устойчивый доход при грамотной системе.</p>
+<p>2. Почему сейчас и в ближайшее время это не только романтика, а одна из самых твёрдых и привлекательных ниш.</p>
+<p>Даже в текущей экономической реальности рынок растет, индустрия  адаптируется и остаётся перспективной.</p>
+<p>3. Какие ресурсы нужны для открытия.</p>
+<p>Деньги, время, экспертиза, идея/концепция, управленческий опыт, связи — каждый заходит со своим набором.</p>
+<p>4. Тезисго разобрали шаги по открытию ресторона</p>
+<p>Крупными мазками: концепция и стратегия → экономика и планирование → команда и стандарты → маркетинг и запуск.</p>
+<p>Это — вводный урок. Мы сознательно прошлись по верхам. Под каждым пунктом — нюансы, подводные камни, решения и цифры. Их мы разбираем в основном интенсиве, где каждого шагу будет посвящен отдельный урок с детальным разбором и практическими примерами. Об этом чуть позже расскажу</p>
+<p>переход</p>
+<p>если вы поняли что</p>
+<p class="eyebrow">Развилка</p>
+<h2 class="sec-head" id="sec6">2. Какие есть модели развития в ресторанном бизнесе</h2>
+<p>Дальше — развилка из 3-х  путей</p>
+<h3 class="sub-head">Путь 1. «Понял(а), что это не моя история»</h3>
+<p>Это нормально и честно. Если это не ваша история - лучше принять решение сейчас и отпустить</p>
+<p>Если при этом осталась искра, рекомендую не выключаться полностью из  инфополя:</p>
+<p>подпишитесь, на меня в соцсетях, если ещё не подписаны и оставь дверь открытой и возможно позже снова захотите вернуться к теме и наблюдайте</p>
+<p>Иногда идея возвращается, когда под неё подрастает база и контекст.</p>
+<h3 class="sub-head">Путь 2. Идти со своей авторской концепцией</h3>
+<p>К этому моменту у вас должно сложиться первичное понимание, что такое разработка авторской концепции.</p>
+<h4 class="mini-head">Плюсы:</h4>
+<ul class="ldot">
+<li>Максимальная свобода и самореализация. Реализуете любую задумку — вкус, атмосфера, формат, всё ваше.</li>
+<li>Идентичность и контроль. Вы строите бренд под себя и отвечаете за каждую деталь.</li>
+</ul>
+<h4 class="mini-head">Минусы/риски (честно):</h4>
+<ul class="ldot">
+<li>Больше инвестиций, чем во франшизу. Почти всегда.</li>
+<li>Выше риски. Каждая ошибка на ранних этапах стоит дорого.</li>
+<li>Большая подготовительная работа. Аналитика, концепция, брендинг, меню, технологические карты, стандарты, процессы — это всё нужно строить самостоятельно</li>
+</ul>
+<h4 class="mini-head">Что это означает на практике:</h4>
+<ul class="ldot">
+<li>Нужна матчасть: теория + разбор цифр.</li>
+<li>Вариант А — консалтинг/сопровождение (сокращает ошибки).</li>
+<li>Вариант Б — обучение (школы, курсы, интенсивы).</li>
+<li>«Бесплатный интернет-микс» — можно, но: информация часто неактуальная/неполная/неструктурная, и вы платите временем плюс риском ошибок. скзаать пор джпт</li>
+</ul>
+<p>Моя позиция: если бы я начинала с нуля сейчас, одна этот путь не тащила бы. Ошибки в авторском запуске обходятся дороже, чем качественный консалтинг или обучение.</p>
+<h3 class="sub-head">Путь 3. Взять франшизу</h3>
+<p>Здесь многое из подготовительной рутины уже сделано за вас: аналитика, концепция, меню, брендинг, стандарты, бизнес-процессы.</p>
+<h4 class="mini-head">Минусы/ограничения:</h4>
+<ul class="ldot">
+<li>Правила сети. Придётся работать в рамках стандартов — свободы меньше, чем в авторском проекте.</li>
+<li>Платежи. Роялти/паушальный взнос — как правило, есть.</li>
+<li>Критически важно правильно выбрать партнёра. Вы покупаете не только модель, вы выбираете людей, с которыми будете жить этот бизнес.</li>
+</ul>
+<h4 class="mini-head">Плюсы:</h4>
+<ul class="ldot">
+<li>Проще и легче старт. Из коробки есть модель.</li>
+<li>Быстрее  От идеи до открытия — короткая дистанция.</li>
+<li>Дешевле за многие вещи платить не нужно</li>
+<li>Есть «второй мозг» в системе и поддержка.  У хороших франшиз есть команда, которая не просто продаёт, а заинтересована в вашем успехе и поддерживает. Т.к. на кону стоит их репутация</li>
+</ul>
+<h4 class="mini-head">Ключ к выбору франшизы:</h4>
+<ul class="ldot">
+<li>Совпадение по ценностям — это ваш ежедневный диалог.</li>
+<li>Понимание экономики и ключевых метрик и процессво — чтобы отличить сильную модель от «красивой презентации».</li>
+</ul>
+<p>Еще раз резюмирую : если  вы решили открыть ресторан, то глобально, есть 2  пути как вы можете двигаться</p>
+<p>1. Своя концепция</p>
+<p>2. Франшиз</p>
+<p>Мы разобрали плюсы и минусы  то и то имеет место быть, но нужно четко для себя понять почему вы выбираете одно а не другое</p>
+<p>Как в этом разобраться?</p>
+<p>У нас есть у ресторанный группы «ЭПЛ» тоже есть  франшиза, и консалтинг.</p>
+<p>Но мы предлагаем их не «с порога», а только после того, как у человека есть базовое понимание как это все работает, чтобы мы говорили на одном языке и для нас тоже оченьо большие репутационые риски при продаже франшизы, поэтому важно найти своих людей</p>
+<p>Почему? Потому что мы видели сотни ошибок: люди берут франшизу, не понимая, как считать food cost или аренду, и через год закрываются.</p>
+<p>Или идут в консалтинг, не имея элементарных знаний, и половину советов  не могут применить</p>
+<p>Поэтому мы сделали интенсив, на вводном уроке которого вы находитесь. Он дает ту самую базу, про которую я вам рассказала.</p>
+<p>Итак, что из себя представляет интенсив, для кого он, что в нем будет и т.д.</p>
+<p class="eyebrow">Интенсив</p>
+<h2 class="sec-head" id="sec7">Презентация интенсива «Формула прибыльного ресторана»</h2>
+<p>Интенсив — это, на мой взгляд, самый безопасный и разумный первый шаг.</p>
+<p>Он стоит символических денег, дешевле любой ошибки, которую можно совершить на старте, и открывает тебе дверь в осознанный выбор:</p>
+<p>1.  делать свой концепт,</p>
+<p>2. или все-таки сделать выбор в пользу франшизу.</p>
+<h3 class="sub-head">Что даёт интенсив?</h3>
+<p>После него ты понимаешь:</p>
+<p>Где ресторан зарабатывает, а где теряет</p>
+<p>На чём строится прибыль и где чаще всего «течёт» экономика.</p>
+<p>Ты начинаешь видеть, из чего реально складывается успех,</p>
+<p>а не полагаться на догадки и чужие истории.</p>
+<p>Цифры, без которых нельзя управлять</p>
+<p>Food cost, ФОТ, аренда, маржинальность — не в теории, а с конкретными ориентирами и формулами.</p>
+<p>Ты перестаёшь бояться цифр и начинаешь управлять ими, а не наоборот.</p>
+<p>Как выстроена система изнутри</p>
+<p>Команда, маркетинг, операционка — как всё взаимосвязано и на чём держится стабильность.</p>
+<p>Ты увидишь не фрагменты, а целостную картину устойчивого ресторана.</p>
+<h3 class="sub-head">Что ты сможешь делать с этой базой?</h3>
+<p>Осознанно выбирать франшизу</p>
+<p>Понимать, на что обращать внимание, какие вопросы задавать</p>
+<p>и как отличить сильную модель от красивой презентации.</p>
+<p>Приходить в консалтинг подготовленным</p>
+<p>Знать, какие вопросы задавать при открытии, какие метрики контролировать</p>
+<p>и как внедрять советы так, чтобы они реально работали.</p>
+<p>Это экономит время, деньги и делает любое сопровождение эффективным.</p>
+<p>Двигаться в обучение следующего уровня</p>
+<p>С базой ты сможешь фильтровать информацию, понимать, что применимо именно к твоей ситуации,</p>
+<p>и выбирать инструменты, которые действительно дают результат.</p>
+<h3 class="sub-head">Почему интенсив — это точка входа в ресторанный бизнес</h3>
+<p>Он даёт фундамент, без которого любой следующий шаг превращается в гадание.</p>
+<p>Ты начинаешь видеть бизнес как систему:</p>
+<p>понимаешь, из чего складывается прибыль, где риски</p>
+<p>и как выстраивать процессы так, чтобы ресторан приносил деньги и удовольствие.</p>
+<p>Если ты планируешь свой проект — интенсив покажет,</p>
+<p>как добрать экспертизу и что важно знать до старта.</p>
+<p>Если рассматриваешь франшизу — научит,</p>
+<p>как выбрать правильно и оценивать модель по сути, а не по упаковке.</p>
+<h3 class="sub-head">Что будет на интенсиве и кому и чем он может помочь?</h3>
+<p class="eyebrow">Программа</p>
+<h2 class="sec-head" id="sec8">Программа интенсива</h2>
+<h3 class="sub-head">Урок 1. Концепция и стратегия</h3>
+<p>Как превратить идею в понятный формат: кто ваш гость, чем вы отличаетесь, как определить средний чек и не промахнуться с концепцией.</p>
+<p>Разбираем, как сформулировать позиционирование и протестировать спрос ещё до открытия.</p>
+<h3 class="sub-head">Урок 2. Экономика и бизнес-модель</h3>
+<p>Считаем реальную экономику ресторана:</p>
+<p>сколько нужно вложить, какие потолки расходов допустимы, где ресторан зарабатывает, а где теряет.</p>
+<p>Разбираем food cost, ФОТ, аренду, маржинальность и точку безубыточности.</p>
+<h3 class="sub-head">Урок 3. Команда и операционка</h3>
+<p>Как собрать сильных людей и выстроить систему, которая работает без хаоса.</p>
+<p>Роли, стандарты, обучение, мотивация, контроль и атмосфера — из чего складывается стабильный ресторанный день.</p>
+<h3 class="sub-head">Урок 4. Маркетинг и запуск</h3>
+<p>Как заполнять зал ещё до открытия.</p>
+<p>Разбираем позиционирование бренда, работу с локальным сообществом, контент, отзывы и программы лояльности.</p>
+<p>Создаём план запуска, который сразу приносит гостей.</p>
+<h3 class="sub-head">Как обладателям разных ресурсов интенсив помогает собрать недостающие ресурсы?</h3>
+<p>Ресторанный бизнес похож на оркестр.</p>
+<p>Каждый ресурс важен, но музыка появляется только тогда, когда все звучат вместе.</p>
+<p>У кого-то есть идея, у кого-то — деньги, у кого-то — опыт, время или связи.</p>
+<p>Но чтобы из этого сложился устойчивый проект, нужно, чтобы ресурсы совпали.</p>
+<p>Интенсив «Формула прибыльного ресторана» как раз и помогает —</p>
+<p>добрать то, чего не хватает именно вам, чтобы всё заработало как система.</p>
+<h4 class="mini-head">связки</h4>
+<p>1. Идейный без денег. Если пройдет интенсив, шанс что он найдет инвестора повышается. Особенно если работал в индустрии.</p>
+<p>2. Инвестор, не хочет управлять. Базово поймёт сферу, чтобы не давать деньги кому попало. И могут познакомиться с идейными без денег. Кто-то с деньгами, кто-то готов херачить, нашли друг друга в чате и купили франшизу. Инвестор ради денег нам не подходит, всегда эмоция.</p>
+<p>3. Идейный с деньгами, креативный, творческий. Идейное продуктовое мышление. Насмотренность, все не то не так, я бы сделал по-другому.</p>
+<h3 class="sub-head">4. Коммуникаторы, ресторан -  это соц.клей, соединяет людей, нетворкинг, признание, популярность, сообщество, личный бренд. Локальная звезда. В большом городе знают на районе. Соц.статус, владелец ресторана. Какое классное место ты сделал.</h3>
+<p>5. Владелец ресторана. Удовлетворены потребности с деньгами, идеями и социалкой. Но им надо улучшиться, поднять экономику.</p>
+<p>и финальрый призыв</p>
+<p>что делать и сколько стотти призыв</p>
+<hr class="lsep">
+<p>Знаете, кто-то из вас сейчас думает:</p>
+<p>«У меня есть мечта и идея, но нет денег. Я верю, что могу создать крутой проект, мне только нужен партнёр, который поверит и вложится».</p>
+<p>Вы — созидатели. Хотите открыть ресторан и вкладывать энергию в его развитие, заниматься операционной деятельностью.  Вам нужен инвестор. После прохождения интенсива вы повысите свои шансы найти инвестора или в общем чате, или самостоятельно. Будете глубже разбираться в ресторанном бизнесе и сможете аргументировать свои идеи потенциальному партнеру.</p>
+<p>Другие из вас думают:</p>
+<p>«У меня есть деньги, и я хочу вложить их в сильную команду. Управление оставлю тем, кто горит процессом, а сам иногда буду участвовать стратегически».</p>
+<p>Это позиция Покровителя — человека, который усиливает других своим капиталом и опытом. На нашем разборе вы поймёте внутреннюю механику ресторанного бизнеса: где логика, а где эмоции. Эти знания помогут избежать типичных ошибок инвестора — не потерять ресурс на неподходящих партнёров, а наоборот, выбрать сильных. Вы сможете свободно разговаривать на языке индустрии, оценивать компетенции и видеть, кто перед вами — мечтатель или профессионал с системой.</p>
+<p>Есть те, кто узнает себя в этом:</p>
+<p>«У меня есть и ресурсы, насмотренность, и своё видение. Я столько всего видел, что теперь хочу сделать по-своему. Чтобы было моё имя, мой вкус, моя реализация».</p>
+<p>Вы — Визионер. Креативный, смелый, с живым продуктовыми мышлением и амбициями творца. У вас есть энергия и капитал, чтобы запустить проект, но именно система превращает идеи в устойчивый бизнес. На интенсиве вы сможете проверить свои гипотезы, увидеть подводные камни заранее, отточить концепцию и превратить «хочу» в стратегию.</p>
+<p>Есть и те, для кого ресторан — это гораздо больше, чем еда:</p>
+<p>«Я хочу место, куда будут приходить люди. Где можно общаться, знакомиться, создавать сообщество. Мне важно быть в центре событий».</p>
+<p>Вы — Маэстро общения или Социальный архитектор. Для вас ресторан — это не просто бизнес, а площадка влияния. Это социальный клей, точка притяжения, где рождаются отношения, идеи и новые проекты. Это способ быть в центре жизни города и формировать его атмосферу.</p>
+<p>Интенсив даст вам инструменты, чтобы из этой идеи вырос устойчивый бизнес: с системой, понятной экономикой и командой, которая работает на вас. В результате ресторан будет усиливать ваш личный бренд, статус и социальный капитал.</p>
+<p>И наконец, есть те, кто уже в игре:</p>
+<p>«У меня есть ресторан, но я хочу, чтобы он работал лучше. Чтобы система была прозрачной, команда — сильной, а экономика — предсказуемой. Я хочу, чтобы проект приносил не только эмоции, но и уверенную прибыль».</p>
+<p>Вы — Игрок Лиги. Вы уже сделали первый шаг, у вас есть опыт и свой ресторан. Но сейчас стоит задача перейти на следующий уровень. Интенсив поможет вам провести честный аудит: увидеть слабые зоны, подтянуть процессы, улучшить экономику. Вы откроете для себя новые инструменты и свежим взглядом посмотрите на свой бизнес.</p>
+<p class="eyebrow">Резюме</p>
+<h2 class="sec-head" id="sec9">Подведем итог :</h2>
+<p>Мы с вами разобрали, что путь к открытому ресторану начинается не с кухни, а с мечты и концепции — кто наш гость, чем мы отличаемся и за какой чек он готов платить.</p>
+<p>Потом мы спустили эту мечту «на землю» — в цифры и бизнес-модель: сколько нужно вложить, какие потолки расходов допустимы, как рассчитать точку безубыточности и спланировать весь маршрут до открытия.</p>
+<p>Дальше мы посмотрели на команду — людей, которые превращают проект в живой опыт: от четких ролей и чек-листов до обучения и мотивации, без которых любая идея рассыпается.</p>
+<p>И наконец мы разобрали маркетинг, который начинается ещё до открытия: как создать бренд, собрать первых гостей, превратить запуск в событие и не наступить на типовые грабли вроде «скидок ради скидок».</p>
+<p class="eyebrow">Дальше</p>
+<h2 class="sec-head" id="sec10">Чем мы можем помочь?</h2>
+<p>После этого урока у тебя есть несколько путей:</p>
+<p>1. Сказать «ну его нафиг» — признать, что ресторанный бизнес не так прост, и отказаться от идеи. Это честный вариант, но мечта так и остаётся мечтой.</p>
+<p>2. Собирать информацию по интернету и форумам. Плюс — бесплатно. Минус хаотично, без структуры, а ошибки на практике всё равно будут стоить денег. И если я бы сейчас начинала я бы точно так не делала</p>
+<p>3. Купить франшизу. На первый взгляд — быстрый старт. Но если у тебя нет базы понимания цифр и процессов, легко попасть на красивую вывеску и маркетинг, а потом обнаружить, что экономика не сходится. Поэтому важно знать основы, чтобы выбрать франшизу правильно.</p>
+<p>4. Взять консалтинг или дорогое обучение. Это уже серьёзные вложения. Хороший консультант помогает, но если у тебя нет базовых знаний, ты не сможешь задать правильные вопросы, отфильтровать советы и понять, окупятся ли эти вложения.</p>
+<hr class="lsep">
+<h3 class="sub-head">1. Создатель идеи</h3>
+<p>Ваш главный ресурс — вкус и видение.</p>
+<p>Вы чувствуете, как должно быть: свет, музыка, запах кофе, настроение гостей.</p>
+<p>Но идея без структуры — это просто вдохновение.</p>
+<p>Интенсив даёт именно структуру.</p>
+<p>После него вы:</p>
+<p>начинаете понимать, как упаковать идею в понятную концепцию;</p>
+<ul class="ldot">
+<li>видите, сколько реально стоит запуск и какие этапы нужно пройти;</li>
+<li>умеете аргументированно говорить с инвесторами и партнёрами — на языке цифр, а не эмоций.</li>
+</ul>
+<p>По сути, интенсив превращает ваше «хочу ресторан» в чёткий план с экономикой, стратегией и системностью.</p>
+<h3 class="sub-head">2. Прагматичный инвестор</h3>
+<p>Ваш ресурс — деньги и аналитика.</p>
+<p>Вы привыкли считать, сравнивать и искать устойчивые модели.</p>
+<p>Но в ресторанной индустрии есть своя логика, свои коэффициенты и свои подводные камни.</p>
+<p>Интенсив даёт эту базу.</p>
+<p>После него вы сможете:</p>
+<ul class="ldot">
+<li>разбираться в экономике ресторанного бизнеса без «воды»;</li>
+<li>отличать проект, в который стоит вкладываться, от проекта, который обречён;</li>
+<li>понимать, какие вопросы задавать партнёрам и как проверять цифры;</li>
+<li>не зависеть от чужих обещаний и видеть, где маркетинг, а где реальная модель.</li>
+</ul>
+<p>Вы начинаете говорить с рестораторами на одном языке, а не «вслепую».</p>
+<h3 class="sub-head">3. Профессионал из индустрии</h3>
+<p>Ваш ресурс — опыт и экспертиза.</p>
+<p>Вы знаете, как работает кухня, бар или зал,</p>
+<p>но сейчас хотите создать своё — с собственным вкусом, атмосферой и стандартами.</p>
+<p>Интенсив помогает собрать систему вокруг вашего опыта.</p>
+<p>Вы:</p>
+<ul class="ldot">
+<li>перестаёте действовать интуитивно и начинаете считать экономику;</li>
+<li>видите, где ваши сильные стороны как практика, а где нужно усилиться как управленцу;</li>
+<li>понимаете, как структурировать меню, команду и процессы так, чтобы бизнес держался не на вас, а на системе.</li>
+</ul>
+<p>По сути, интенсив превращает вас из профессионала в системного ресторатора.</p>
+<h3 class="sub-head">4. Опытный предприниматель</h3>
+<p>Ваш ресурс — управленческая сила и стратегическое мышление.</p>
+<p>Вы уже запускали бизнесы, умеете считать и управлять командами.</p>
+<p>Теперь хочется создать проект, где будет не только прибыль, но и эмоция, вкус, красота.</p>
+<p>Интенсив помогает «войти» в ресторанную индустрию быстро и без хаоса.</p>
+<p>Вы:</p>
+<ul class="ldot">
+<li>понимаете, как здесь устроена экономика и где точки контроля;</li>
+<li>видите, как ваши управленческие принципы ложатся на ресторанную модель;</li>
+<li>учитесь говорить с командой рестораторов на одном языке.</li>
+</ul>
+<p>После интенсива ресторан перестаёт быть «новой вселенной» — вы просто видите, как туда встроить свои бизнес-навыки.</p>
+<h3 class="sub-head">5. Человек времени</h3>
+<p>Ваш ресурс — вовлеченность и внимание.</p>
+<p>Может быть, у вас нет нескольких миллинов , но есть энергия и желание быть в процессе, погрузиться и стать сердцем проекта.</p>
+<p>Интенсив показывает механику, чтобы ваши усилия приносили результат.</p>
+<p>Вы:</p>
+<ul class="ldot">
+<li>понимаете, как устроена операционка, чтобы не «гореть» впустую;</li>
+<li>видите, как вы можете быть полезны в команде — в управлении, сервисе, развитии;</li>
+<li>учитесь работать системно, а не «на энтузиазме».</li>
+</ul>
+<p>После интенсива вы уже не просто помощник или энтузиаст,</p>
+<p>а человек, который понимает, как работает весь механизм.</p>
+<h3 class="sub-head">6. Коммуникатор</h3>
+<p>Ваш ресурс — связи, харизма и умение объединять людей.</p>
+<p>Вы чувствуете атмосферу, умеете знакомить, собирать вокруг себя сообщество.</p>
+<p>Для вас ресторан — это не просто бизнес, а место общения, энергии и смыслов,</p>
+<p>площадка, где рождаются идеи, отношения и новые проекты.</p>
+<p>Интенсив помогает направить эту энергию в систему.</p>
+<p>Вы:</p>
+<ul class="ldot">
+<li>начинаете понимать, как работает ресторанная экономика — где логика, где цифры, где эмоция;</li>
+<li>видите, как ваша способность объединять людей можно направить в русло ресторанного бизнеса</li>
+</ul>
+<p>*</p>
+<ul class="ldot">
+<li>учитесь превращать социальный капитал в понятную стратегию развития — с концепцией, цифрами и шагами.</li>
+</ul>
+<p>После интенсива вы уже не просто человек, у которого «много знакомых» —</p>
+<p>вы становитесь тем, кто понимает, как на этой энергии построить устойчивый проект,</p>
+<p>который действительно живёт и зарабатывает.</p>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        title: 'Концепция и меню',
+        duration: '24 мин',
+        free: false,
+        description: 'От мечты к работающей концепции: форматы, кухни, 5 шагов разработки и выбор между франшизой и авторским проектом.',
+        conspect: `<p class="con-intro">Главное из урока — путь от мечты к работающей концепции.</p>
+          <ol class="con-points">
+            <li><b>Всё начинается с мечты</b> — внутренней причины «зачем», а не с меню или денег. Именно она держит проект в сложные моменты.</li>
+            <li><b>Восемь форматов</b> — от fine dining до pop-up. Формат определяет бюджет, аудиторию и сложность запуска: кофейня — самый понятный старт, ресторан полного цикла — самый сложный.</li>
+            <li><b>Кухня решает.</b> Рабочая классика (грузинская, итальянская, паназия) надёжнее, чем рискованные направления вроде перуанской или скандинавской.</li>
+            <li><b>Пять шагов к концепции</b> — рынок, культурный код региона, аудитория, тренды, аудит своих ресурсов. Результат честно видно минимум через 3 месяца.</li>
+            <li><b>Франшиза или авторский проект</b> — свобода против скорости и безопасности. Time to Market в любом случае не больше 6 месяцев.</li>
+          </ol>
+          <p class="con-tag">Запомнить: концепция — это не «что вкусного приготовить», а «зачем, для кого и почему именно вы».</p>`,
+        article: `<div class="lesson-article">
+          <div class="lesson-intro">
+            <div class="intro-meta">
+              <span class="intro-chip"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ~6 мин чтения</span>
+              <span class="intro-chip intro-chip-soft">Урок 2 из 5</span>
+            </div>
+            <p class="intro-sum"><strong>В этом уроке:</strong> как из мечты рождается концепция, какие есть форматы и кухни, пять шагов к работающей идее и чем франшиза отличается от авторского проекта.</p>
+          </div>
+          <p class="lead">С чего начинается ресторан? Не с меню, не с инвестиций и даже не с аренды помещения. Всё начинается с мечты.</p>
+          <p>И это не про пони и единорогов. Мечта — это про то, что вами движет. Про ту внутреннюю причину, ради которой вы готовы проходить через сложные этапы, рисковать и создавать своё. А сложные этапы будут — обещаю. И когда станет тяжело, удержит вас именно она, а не бизнес-план.</p>
+          <p class="pull">«Я хочу, чтобы в моём городе появилось место, где можно почувствовать себя как дома».</p>
+          <p class="eyebrow">Мечта</p>
+          <h3 class="sec-head">С чего всё начинается</h3>
+          <p>Мечта — это ответ на вопрос «зачем?». У каждого он свой, и это нормально. Вот как звучат мечты у разных людей:</p>
+          <div class="reasons">
+            <div class="reason"><div class="reason-body"><div class="reason-title">«Место как дома»</div><p>Хочу, чтобы в моём городе появилось место, где можно почувствовать себя как дома — тепло, по-своему, по-человечески.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">«Изменить привычку»</div><p>Хочу создать ресторан, который поменяет то, как люди вокруг едят, общаются и проводят время.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">«Семейное дело»</div><p>Хочу построить бизнес, который объединит семью и останется детям.</p></div></div>
+          </div>
+          <p>А вот три ошибки, на которых спотыкаются на самом старте: придумывать «правильную» мечту, которая понравится всем; привязывать её только к деньгам («хочу, потому что прибыльно»); или стесняться мечты, считая её чем-то несерьёзным. Не надо. Мечта — это фундамент, а не лозунг для соцсетей. И когда вы её честно сформулировали, она превращается в идею — конкретный формат.</p>
+
+          <p class="eyebrow">Форматы</p>
+          <h3 class="sec-head">Восемь форматов на выбор</h3>
+          <p>Когда мечта понятна, она превращается в идею — конкретный формат. Их, по сути, восемь, и выбор сразу задаёт и бюджет, и аудиторию, и сложность запуска.</p>
+          <div class="res-list">
+            <div class="res-item"><span class="res-n">1</span><div><strong>Fine dining</strong><span>высокая кухня, высокий чек, большие издержки</span></div></div>
+            <div class="res-item"><span class="res-n">2</span><div><strong>Chef's Table</strong><span>ужин у плиты, камерно, за эмоцию</span></div></div>
+            <div class="res-item"><span class="res-n">3</span><div><strong>Casual dining</strong><span>ресторан для жизни, нормальные цены</span></div></div>
+            <div class="res-item"><span class="res-n">4</span><div><strong>Fast casual</strong><span>быстро, вкусно, концептуально</span></div></div>
+            <div class="res-item"><span class="res-n">5</span><div><strong>Bistro</strong><span>уютное кафе, 10–15 блюд, локальная аудитория</span></div></div>
+            <div class="res-item"><span class="res-n">6</span><div><strong>Coffee bar</strong><span>кофейня — самый понятный старт</span></div></div>
+            <div class="res-item"><span class="res-n">7</span><div><strong>Pop-up</strong><span>временный концепт, чтобы протестировать идею</span></div></div>
+            <div class="res-item"><span class="res-n">8</span><div><strong>Food hall</strong><span>несколько концептов в одном пространстве</span></div></div>
+          </div>
+
+          <p class="eyebrow">Кухня</p>
+          <h3 class="sec-head">Какую кухню выбрать</h3>
+          <p>Кухня — это риск, которым можно управлять. Я делю направления на три группы.</p>
+          <div class="reasons">
+            <div class="reason"><div class="reason-body"><div class="reason-title">Рабочая классика</div><p>Стабильно работает: русская, грузинская (наш Shavi bistro), итальянская (Dito Italiano), паназиатская, среднеазиатская, японская, американская.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">Растущие направления</div><p>Турецкая и ближневосточная, корейская, вьетнамская и тайская. Спрос растёт — можно заходить, но внимательно смотреть на свой город.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">Рискованные форматы</div><p>Перуанская, мексиканская авторская, марокканская, скандинавская новая волна. Красиво, но аудитория узкая — для смелых и опытных.</p></div></div>
+          </div>
+
+          <p class="eyebrow">Метод</p>
+          <h3 class="sec-head">Пять шагов к концепции</h3>
+          <p>Концепция — это не вспышка вдохновения, а последовательность. Вот мой порядок:</p>
+          <ol class="paths">
+            <li><span class="path-n">1</span><div><strong>Исследование рынка</strong> — какие форматы и кухни уже есть в вашем городе.</div></li>
+            <li><span class="path-n">2</span><div><strong>Культурный код региона</strong> — привычки, вкусы и традиции местных.</div></li>
+            <li><span class="path-n">3</span><div><strong>Анализ аудитории</strong> — кто ваш гость, как живёт, сколько готов тратить.</div></li>
+            <li><span class="path-n">4</span><div><strong>Тренды</strong> — глобальные, государственные, отраслевые.</div></li>
+            <li><span class="path-n">5</span><div><strong>Аудит ресурсов</strong> — финансы, компетенции, связи, время и энергия.</div></li>
+          </ol>
+          <div class="nastya-note">
+            <span class="note-label">От Насти</span>
+            <p>И не ждите выводов через неделю. Смотрите минимум три месяца: первый — эффект новизны, второй — первые закономерности, третий — реальная картина. Мы в Shavi и Dito тестировали концепцию месяцами, прежде чем масштабировать. Кто торопится — платит за это потом.</p>
+          </div>
+
+          <p class="eyebrow">Развилка</p>
+          <h3 class="sec-head">Франшиза или своё</h3>
+          <div class="reasons">
+            <div class="reason"><div class="reason-body"><div class="reason-title">Авторский проект</div><p>Свобода, идентичность, гибкость, потенциал бренда. Но выше риски, больше ошибок, дороже запуск и нужно больше экспертизы.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">Франшиза</div><p>Проверенная концепция, обучение, маркетинг, скорость и поддержка. Взамен — меньше свободы и плата за бренд.</p></div></div>
+          </div>
+
+          <div class="closing">
+            <p>Time to Market — от идеи до запуска <strong>не больше 6 месяцев.</strong> Дольше — и идея рискует так и остаться идеей.</p>
+            <p class="closing-go">Дальше — собираем команду.</p>
+          </div>
+        </div>`
+      },
+      {
+        id: 3,
+        title: 'Персонал и команда',
+        duration: '31 мин',
+        free: false,
+        description: 'Строим команду мечты: структура, философия, найм ключевых позиций и 7 ошибок, которых нужно избежать.',
+        conspect: `<p class="con-intro">Главное из урока — как собрать команду, которая держит ресторан.</p>
+          <ol class="con-points">
+            <li><b>В ресторане 450+ процессов одновременно.</b> Команда — это то, что каждый день превращает концепцию в атмосферу, а техкарты — в блюда.</li>
+            <li><b>Философия — «масштабированная любовь»:</b> упаковать свою любовь к делу в систему, которую воспроизведут другие. Ядро (управляющий, шеф, администратор, ключевые официанты) нельзя отдавать на аутсорс.</li>
+            <li><b>На 80 мест нужно ~27 человек.</b> Нанимать по очереди: за 3–4 месяца — управляющего и шефа, остальных ближе к открытию.</li>
+            <li><b>90% команды ЭПЛ работает 7+ лет.</b> Держит не зарплата, а культура, понятный менеджмент и перспективы роста.</li>
+            <li><b>Семь ошибок найма</b> — от «слишком поздно» (потери 2–3 млн) до «я сам буду управляющим» (самая дорогая из всех).</li>
+          </ol>
+          <p class="con-tag">Запомнить: нанимайте людей «по любви», а не «за деньги» — гость всегда чувствует разницу.</p>`,
+        article: `<div class="lesson-article">
+          <div class="lesson-intro">
+            <div class="intro-meta">
+              <span class="intro-chip"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ~7 мин чтения</span>
+              <span class="intro-chip intro-chip-soft">Урок 3 из 5</span>
+            </div>
+            <p class="intro-sum"><strong>В этом уроке:</strong> философия команды, кто входит в ядро, сколько людей нужно, в каком порядке нанимать и семь ошибок, которые стоят миллионы.</p>
+          </div>
+          <p class="lead">Без правильной команды даже идеальная концепция и просчитанная экономика не работают.</p>
+          <p>Именно люди каждый день превращают концепцию в атмосферу, техкарты — в блюда, а цифры — в прибыль. В ресторане одновременно происходит больше 450 процессов, и каждый из них — точка контакта между вашей идеей и реальностью.</p>
+
+          <div class="stat-grid">
+            <div class="stat-box"><span class="stat-num">450+</span><span class="stat-cap">процессов в ресторане одновременно</span></div>
+            <div class="stat-box"><span class="stat-num">~27</span><span class="stat-cap">человек в команде на 80 мест</span></div>
+            <div class="stat-box"><span class="stat-num">90%</span><span class="stat-cap">команды ЭПЛ работает 7+ лет</span></div>
+            <div class="stat-box"><span class="stat-num">+45%</span><span class="stat-cap">выручки дали коллаборации в 2024</span></div>
+          </div>
+
+          <p class="eyebrow">Философия</p>
+          <h3 class="sec-head">Масштабированная любовь</h3>
+          <p>Задача основателя — упаковать свою любовь к проекту в систему, которую смогут воспроизводить другие люди. Это и есть масштабированная любовь. Без неё вы навсегда останетесь заложником собственного ресторана.</p>
+
+          <p class="eyebrow">Структура</p>
+          <h3 class="sec-head">Ядро и периферия</h3>
+          <div class="reasons">
+            <div class="reason"><div class="reason-body"><div class="reason-title">Операционное ядро</div><p>Нельзя отдавать на аутсорс: управляющий, шеф-повар, администратор зала, ключевые официанты. Это люди, которые держат продукт.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">Периферия</div><p>Можно делегировать: бухгалтерия, клининг, IT-поддержка, SMM (с контролем), юристы. Важно, но не определяет лицо ресторана.</p></div></div>
+          </div>
+          <p>Для ресторана на 80 мест в зале работает управляющий, 2–3 администратора, 2–3 хостес, 10–12 официантов и 2–3 бармена. На кухне — шеф, су-шеф, 4–6 линейных поваров, 2–3 помощника и 2–3 мойщика. Итого около 27 человек.</p>
+
+          <p class="eyebrow">Найм</p>
+          <h3 class="sec-head">Когда кого нанимать</h3>
+          <ol class="paths">
+            <li><span class="path-n">1</span><div><strong>За 3–4 месяца до открытия</strong> — управляющий и шеф. Это фундамент, их ищут дольше всех.</div></li>
+            <li><span class="path-n">2</span><div><strong>За 2 месяца</strong> — су-шеф и старший администратор.</div></li>
+            <li><span class="path-n">3</span><div><strong>За 1 месяц</strong> — линейные повара, старшие официанты, бармен.</div></li>
+            <li><span class="path-n">4</span><div><strong>За 2–3 недели</strong> — остальные плюс тестовые смены.</div></li>
+          </ol>
+          <div class="nastya-note">
+            <span class="note-label">От Насти</span>
+            <p>У нас 90% команды работает с момента открытия первого ресторана — больше семи лет. Держит не зарплата, а три вещи: культура и прозрачность, понятный менеджмент с чек-листами и KPI, и реальные перспективы роста. У нас человек прошёл путь от помощника мойщика до управляющей четырьмя ресторанами.</p>
+          </div>
+
+          <p class="eyebrow">Ошибки</p>
+          <h3 class="sec-head">Семь ошибок найма</h3>
+          <div class="res-list">
+            <div class="res-item"><span class="res-n">1</span><div><strong>Слишком поздно</strong><span>хаос на старте, потери 2–3 млн</span></div></div>
+            <div class="res-item"><span class="res-n">2</span><div><strong>Слишком рано</strong><span>хорошие специалисты не ждут и уходят</span></div></div>
+            <div class="res-item"><span class="res-n">3</span><div><strong>«Звёздный» шеф</strong><span>нужен системный: 80% управляет, 20% творит</span></div></div>
+            <div class="res-item"><span class="res-n">4</span><div><strong>«Я сам управляющий»</strong><span>экономия 100 тыс → потеря 0,8–1,7 млн/мес</span></div></div>
+            <div class="res-item"><span class="res-n">5</span><div><strong>Шеф-творец без системы</strong><span>food cost 38% вместо 27%</span></div></div>
+            <div class="res-item"><span class="res-n">6</span><div><strong>Нанимать «за деньги»</strong><span>гость чувствует фальшь</span></div></div>
+            <div class="res-item"><span class="res-n">7</span><div><strong>Несовместимые ключевые люди</strong><span>управляющий и шеф должны совпадать</span></div></div>
+          </div>
+
+          <p class="eyebrow">Принципы</p>
+          <h3 class="sec-head">Кого и где искать</h3>
+          <p>Опыт важен, но не решающий. Я смотрю на другое: мотивацию и включённость, готовность развиваться, чувство эстетики и стиля и — главное — совпадение ценностей. Человека с горящими глазами я научу. Человека без них — нет.</p>
+          <p>И отдельно про ценности: мы не поддерживаем установку «гость всегда прав». Мы за уважительное, человеческое общение с обеих сторон — справедливость в основе. Это фильтр уже на собеседовании.</p>
+          <div class="res-list">
+            <div class="res-item"><span class="res-n">·</span><div><strong>HeadHunter</strong><span>для топ-менеджмента</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Avito</strong><span>для линейного персонала</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Telegram и городские паблики</strong><span>живая аудитория</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Нетворк и рекомендации</strong><span>лучший источник ключевых людей</span></div></div>
+          </div>
+
+          <p class="eyebrow">Удержание</p>
+          <h3 class="sec-head">Что держит людей годами</h3>
+          <p>Те самые 90% за 7+ лет — это не случайность, а три опоры, которые работают вместе:</p>
+          <div class="reasons">
+            <div class="reason"><div class="reason-body"><div class="reason-title">Принципы и культура</div><p>Прозрачность процессов, чёткие должностные инструкции, понятная система оплаты, своевременная зарплата, атмосфера уважения и обратная связь.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">Эффективный менеджмент</div><p>Инструкции по открытию и закрытию смены, скрипты общения с гостями, чек-листы по кухне и уборке, понятные KPI: выручка, средний чек, food cost, NPS.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">Перспективы роста</div><p>Внутреннее обучение (шеф ведёт тренинги), внешнее обучение для менеджеров, реальный карьерный рост — у нас человек прошёл путь от помощника мойщика до управляющей четырьмя ресторанами.</p></div></div>
+          </div>
+
+          <p class="eyebrow">Партнёрство</p>
+          <h3 class="sec-head">Партнёры, а не покупатели</h3>
+          <p>Команда — это не только наёмные сотрудники. Это ещё и те, с кем вы растёте вместе.</p>
+          <div class="reasons">
+            <div class="reason"><div class="reason-body"><div class="reason-title">Сооснователи</div><p>Разделение рисков и ответственности, дополнительная экспертиза (smart-партнёр). Всё фиксируется юридически ещё до старта — это спасает дружбу и бизнес.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">Коллаборации</div><p>Новая аудитория и усиление бренда. Мы делали коллаборации с книжными ярмарками, галереями, брендами одежды — в 2024 году они дали нам +45% выручки.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">Франчайзинг</div><p>Франчайзи для нас — партнёры, а не покупатели. Критерии отбора: ценности, открытость, готовность работать системно. Готовый бизнес по франшизе — это не кнопка, работать всё равно нужно.</p></div></div>
+          </div>
+
+          <div class="closing">
+            <p>Соберите ядро по ценностям, дайте людям культуру и рост — и команда станет вашим главным активом. Но даже идеальная команда не спасёт, если <strong>не сходится экономика.</strong></p>
+            <p class="closing-go">Дальше — считаем деньги.</p>
+          </div>
+        </div>`
+      },
+      {
+        id: 4,
+        title: 'Финансы и экономика',
+        duration: '28 мин',
+        free: false,
+        description: 'Цифры, которые решают: стартовые вложения, операционные расходы, food cost и подушка безопасности.',
+        conspect: `<p class="con-intro">Главное из урока — экономика, которая не даёт уйти в минус.</p>
+          <ol class="con-points">
+            <li><b>Рынок жёсткий.</b> ~35–40% ресторанов закрываются в первые два года, половина работает в ноль. Три причины провала: концепт, экономика, реализация.</li>
+            <li><b>Целевая рентабельность — 17%</b> (средняя по ЭПЛ за 6 лет). Ресторан на 60 мест приносит ~425 тыс/мес и окупает 10 млн вложений примерно за 2 года.</li>
+            <li><b>Стартовые вложения:</b> кофейня 3–5 млн, кафе 5–20 млн, ресторан 15–100 млн. К любой смете закладывайте +20% резерва.</li>
+            <li><b>Нормативы расходов:</b> food cost 25–30%, ФОТ 22–35%, аренда 8–15%. Аренда выше 15% — модель не сойдётся.</li>
+            <li><b>Подушка безопасности — минимум 3 месяца расходов:</b> ровно столько ресторан разгоняется до точки безубыточности.</li>
+          </ol>
+          <p class="con-tag">Запомнить: food cost +5% — это минус ~1,5 млн в год. В экономике ресторана мелочей не бывает.</p>`,
+        article: `<div class="lesson-article">
+          <div class="lesson-intro">
+            <div class="intro-meta">
+              <span class="intro-chip"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ~7 мин чтения</span>
+              <span class="intro-chip intro-chip-soft">Урок 4 из 5</span>
+            </div>
+            <p class="intro-sum"><strong>В этом уроке:</strong> почему рестораны закрываются, что такое рентабельность 17%, сколько нужно на старт, нормативы расходов и какая подушка спасает на разгоне.</p>
+          </div>
+          <p class="lead">Скажу честно и сразу: около 35–40% ресторанов закрываются в первые два года. Ещё примерно половина работает плюс-минус в ноль.</p>
+          <p>Звучит страшно, но за этими цифрами всего три причины провала: ошибка с концептом, плохо просчитанная экономика и ошибки на этапе реализации. Концепцию мы разобрали. Сегодня — про деньги, чтобы вы оказались не в тех 40%, а в тех, кто зарабатывает.</p>
+
+          <div class="stat-grid">
+            <div class="stat-box"><span class="stat-num">35–40%</span><span class="stat-cap">закрываются в первые 2 года</span></div>
+            <div class="stat-box"><span class="stat-num">17%</span><span class="stat-cap">целевая рентабельность (норма ЭПЛ)</span></div>
+            <div class="stat-box"><span class="stat-num">~2 года</span><span class="stat-cap">окупаемость при вложениях 10 млн</span></div>
+            <div class="stat-box"><span class="stat-num">+20%</span><span class="stat-cap">резерв к любой смете</span></div>
+          </div>
+
+          <p class="eyebrow">Метрика</p>
+          <h3 class="sec-head">Рентабельность — главное число</h3>
+          <p>Рентабельность — это процент прибыли от выручки. Наш ориентир — <strong>17%</strong>: столько в среднем дают рестораны ЭПЛ на дистанции шести лет.</p>
+          <div class="nastya-note">
+            <span class="note-label">Пример на цифрах</span>
+            <p>Ресторан на 60 мест, casual dining. Оборачиваемость 1,3 раза в день, загрузка 55%, средний чек 1 900 руб. — это выручка около 2,5 млн в месяц. При рентабельности 17% прибыль — 425 тыс/мес, или 5,1 млн в год. Вложили 10 млн — окупитесь примерно за 23 месяца. А как актив такой ресторан стоит уже 10–25 млн.</p>
+          </div>
+
+          <p class="eyebrow">Вложения</p>
+          <h3 class="sec-head">Сколько нужно на старт</h3>
+          <div class="res-list">
+            <div class="res-item"><span class="res-n">·</span><div><strong>Кофейня / корнер</strong><span>3–5 млн рублей</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Кафе, фудкорт</strong><span>5–20 млн рублей</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Ресторан полного цикла</strong><span>15–100 млн рублей</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Правило резерва</strong><span>+20% к любой смете</span></div></div>
+          </div>
+          <p class="eyebrow">Локация</p>
+          <h3 class="sec-head">Место решает почти всё</h3>
+          <p>Локация определяет трафик, выручку, средний чек, скорость разгона и даже размер маркетинга. Ошибиться здесь — дорого, потому что переехать ресторан почти невозможно. Что смотреть:</p>
+          <div class="res-list">
+            <div class="res-item"><span class="res-n">·</span><div><strong>Тип трафика</strong><span>жители, офисы, туристы</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Время активности</strong><span>утро, день или вечер</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Удобство захода</strong><span>вход, витрина, парковка</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Аренда vs трафик</strong><span>сходится ли экономика</span></div></div>
+          </div>
+          <p>Главная ошибка — оценивать локацию по ощущениям и смотреть поток один раз. Считайте по фактам, в разное время, и не путайте «мимо ходят люди» с «мимо ходит мой гость».</p>
+
+          <p class="eyebrow">Расходы</p>
+          <h3 class="sec-head">Куда уходят деньги</h3>
+          <p>Здоровая модель укладывается в эти нормативы — отсюда и берутся заветные 17% прибыли:</p>
+          <div class="res-list">
+            <div class="res-item"><span class="res-n">·</span><div><strong>Food cost</strong><span>25–30% от выручки</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>ФОТ</strong><span>22–35%</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Аренда</strong><span>8–15%</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Коммуналка</strong><span>3–6%</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Операционка</strong><span>2–4%</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Маркетинг</strong><span>3–7%</span></div></div>
+          </div>
+          <p>Три самые тяжёлые статьи — food cost, ФОТ и аренда — держат всю экономику. Разберём, как ими управлять:</p>
+          <div class="reasons">
+            <div class="reason"><div class="reason-body"><div class="reason-title">Food cost</div><p>Себестоимость продуктов делим на цену блюда и умножаем на 100%. Складывается из закупочных цен, потерь при хранении и обрезке, ошибок кухни и списаний. Контроль: техкарты как закон, ABC-анализ меню раз в квартал, 2–3 поставщика на каждую группу и выборочная взвеска порций.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">ФОТ</div><p>Норма — 22–35% в зависимости от формата. Главные ошибки: нанимать «под настроение», а не под загрузку, не считать ФОТ в процентах от выручки и экономить на обучении.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">Аренда</div><p>На старте безопаснее процент от выручки, а не фикс. Риски в договоре: индексация без потолка, срок меньше 5 лет, отсутствие арендных каникул. Правило жёсткое: <strong>больше 15% от реальной выручки — и модель не сойдётся.</strong></p></div></div>
+          </div>
+
+          <p class="eyebrow">Риск</p>
+          <h3 class="sec-head">Что если расходы уплывут</h3>
+          <p>Чтобы вы прочувствовали цену процента — три реальных сценария потерь за год:</p>
+          <ol class="paths">
+            <li><span class="path-n">·</span><div><strong>Food cost +5%</strong> (с 28 до 33%) — минус 1,5 млн в год.</div></li>
+            <li><span class="path-n">·</span><div><strong>ФОТ +5%</strong> (с 30 до 35%) — минус 1,5 млн в год.</div></li>
+            <li><span class="path-n">·</span><div><strong>Аренда +6%</strong> (с 12 до 18%) — минус 1,8 млн в год.</div></li>
+          </ol>
+
+          <div class="closing">
+            <p>И последнее — <strong>подушка безопасности минимум на 3 месяца расходов.</strong> Ровно столько ресторан разгоняется: месяц учится команда, на втором приходят постоянники, на третьем выходим к точке безубыточности.</p>
+            <p class="closing-go">Дальше — маркетинг.</p>
+          </div>
+        </div>`
+      },
+      {
+        id: 5,
+        title: 'Маркетинг и гости',
+        duration: '26 мин',
+        free: false,
+        description: 'Маркетинг начинается с мечты: дизайн гостевого опыта, айдентика, каналы продвижения и метрики.',
+        conspect: `<p class="con-intro">Главное из урока — как сделать, чтобы про вас говорили, приходили и возвращались.</p>
+          <ol class="con-points">
+            <li><b>Маркетинг — это не реклама,</b> а всё, что гость видит, слышит и чувствует. И начинается он на этапе мечты, а не после открытия.</li>
+            <li><b>Дизайн гостевого опыта:</b> айдентика, интерьер, музыка, запахи, тон общения. «Тест 360°» — хочется ли фотографировать каждый угол?</li>
+            <li><b>Открытие — это инвестиция в первое впечатление,</b> а не источник дохода. Не путайте эти вещи.</li>
+            <li><b>Гость возвращается не потому что вкусно,</b> а потому что ему было хорошо. Удержание держится на CRM, лояльности и внимании.</li>
+            <li><b>Каналы зависят от аудитории, а не от трендов.</b> Главный канал ЭПЛ с 2019 года — личный бренд Насти.</li>
+          </ol>
+          <p class="con-tag">Запомнить: нет идеального времени. Выигрывает не тот, кто выжидает, а тот, кто действует.</p>`,
+        article: `<div class="lesson-article">
+          <div class="lesson-intro">
+            <div class="intro-meta">
+              <span class="intro-chip"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ~6 мин чтения</span>
+              <span class="intro-chip intro-chip-soft">Урок 5 из 5</span>
+            </div>
+            <p class="intro-sum"><strong>В этом уроке:</strong> почему маркетинг начинается с мечты, как спроектировать гостевой опыт, что такое retention и как выбирать каналы и блогеров.</p>
+          </div>
+          <p class="lead">Маркетинг ресторана — это не реклама. Это всё, что гость видит, слышит и чувствует ещё до того, как сделает первый глоток кофе.</p>
+          <p>И начинается он не после открытия, а на этапе мечты — до ремонта, до команды, до меню. Главный вопрос, на который вы должны ответить честно: почему гость должен выбрать именно нас? Если ответа нет — никакая реклама не спасёт.</p>
+
+          <p class="eyebrow">Аналитика</p>
+          <h3 class="sec-head">Что сделать до старта</h3>
+          <p>Прежде чем рисовать логотип, проходим базу: анализ рынка (конкуренты, форматы, ниши), анализ целевой аудитории, SWOT, проверка реального спроса и формулировка гипотезы позиционирования. Всё это — чтобы ответить на тот самый вопрос: почему выберут нас, а не соседей.</p>
+
+          <p class="eyebrow">Опыт</p>
+          <h3 class="sec-head">Всё — это маркетинг</h3>
+          <p>Как официант здоровается, какие на ощупь меню, какая играет музыка, чем пахнет на входе, как выглядит ваш профиль в соцсетях — всё это маркетинг. Лучшая книга на эту тему — «Точки контакта» Игоря Манна, очень рекомендую.</p>
+          <div class="reasons">
+            <div class="reason"><div class="reason-body"><div class="reason-title">Айдентика</div><p>Логотип, цветовая палитра, шрифты, дизайн меню и упаковки, форма персонала, тон общения.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">Интерьер</div><p>Визуальные якоря, зонирование под разные сценарии и «тест 360°»: сядьте за любой стол — хочется фотографировать каждый угол?</p></div></div>
+          </div>
+
+          <p class="eyebrow">Удержание</p>
+          <h3 class="sec-head">Почему гость возвращается</h3>
+          <p>Гость возвращается не просто потому, что вкусно, а потому, что ему было хорошо. Важно понять, зачем он приходит на самом деле: мужчина 50 лет в баре — не за пивом, а за паузой между работой и домом. Молодая женщина — за эстетикой и хорошими людьми.</p>
+          <div class="nastya-note">
+            <span class="note-label">Пример из ЭПЛ</span>
+            <p>Однажды мы накосячили перед гостем — и вместо сухого извинения отправили ему сообщение: «Вчера мы накосячили. Сегодня вся команда опустила головы в бульон и сильно плачет. Лови бонусные баллы и прости нас». Человек не просто вернулся — он рассказал об этом друзьям. Вот это и есть retention.</p>
+          </div>
+
+          <p class="eyebrow">Каналы</p>
+          <h3 class="sec-head">Каналы зависят от аудитории</h3>
+          <p>Не от трендов, а именно от того, кто ваш гость. Простое правило:</p>
+          <div class="res-list">
+            <div class="res-item"><span class="res-n">·</span><div><strong>Пивной для мужчин 50+</strong><span>радио, бизнес-радио</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Молодёжное кафе</strong><span>TikTok, Instagram</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Кофейня в спальнике</strong><span>паблики района, ВКонтакте</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Блогеры</strong><span>микро — для смысла, крупные — для охвата</span></div></div>
+          </div>
+          <p>Наш главный канал с 2019 года — личный бренд. И держите принцип многоканальности: минимум два устойчивых канала, чтобы не зависеть от одного.</p>
+
+          <p class="eyebrow">Открытие</p>
+          <h3 class="sec-head">Открытие — это не про деньги</h3>
+          <p>Запомните: открытие — это инвестиция в первое впечатление, а не источник дохода. Не пытайтесь отбить его в первый день. Вместо банального праздника мы делали форматы, которые работают на бренд:</p>
+          <div class="res-list">
+            <div class="res-item"><span class="res-n">·</span><div><strong>Фильм + закрытый показ</strong><span>промо-ролик как кино</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Арт-перформанс</strong><span>в день открытия</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Гастро-ужины</strong><span>в Dito кормили бесплатно</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Благотворительный фестиваль</strong><span>бренд + польza городу</span></div></div>
+          </div>
+          <p>И не зовите селебрити на открытие семейной кофейни — это не совпадает с концепцией, гость считывает фальшь.</p>
+
+          <p class="eyebrow">Блогеры</p>
+          <h3 class="sec-head">Как работать с блогерами</h3>
+          <div class="reasons">
+            <div class="reason"><div class="reason-body"><div class="reason-title">Микроинфлюенсеры</div><p>Более нативно и выше доверие. Подходят смысловым брендам. Бартер отлично работает в городах до миллиона.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">Крупные блогеры</div><p>Когда нужен охват и широкая аудитория, для коммерческих проектов с амбициями. Форматы: коллаборации и платные размещения.</p></div></div>
+          </div>
+          <p>Что интеграция сработала, видно по всплеску трафика в дни выхода, росту просмотров своего контента и по гостям, которые заказывают «тот самый десерт с фото у блогера».</p>
+
+          <p class="eyebrow">Метрики</p>
+          <h3 class="sec-head">Что считать</h3>
+          <p>Чтобы маркетинг был управляемым, а не «давайте попробуем», смотрите на цифры: <strong>CAC</strong> (стоимость привлечения гостя), <strong>ROI</strong>, конверсию из охвата в визит, долю повторных визитов, охваты в соцсетях и рейтинг в картах и агрегаторах.</p>
+          <p>И не забывайте про HR-маркетинг: сильный бренд работодателя в соцсетях и профильных Telegram-каналах. Без него не будет сильной команды — а значит, и сервиса, за которым возвращаются.</p>
+
+          <div class="closing">
+            <p>Вы прошли все пять уроков — от мечты до запуска. И главное, что я хочу оставить вам на прощание: <strong>нет идеального времени.</strong> Выигрывает не тот, кто выжидает, а тот, кто действует.</p>
+            <p class="closing-go">А теперь — узнайте свой путь.</p>
+          </div>
+        </div>`
+      }
+    ];
+
+    // ===== STATE =====
+    let currentLesson = 0;
+    let completed = new Set();
+    let activeTab = null; // ничего не развёрнуто, пока не выберут формат
+
+    // ===== DOM REFS =====
+    const lessonNav = document.getElementById('lessonNav');
+    const lessonContainer = document.getElementById('lessonContainer');
+    const headerTitle = document.getElementById('headerTitle');
+    const headerCounter = document.getElementById('headerCounter');
+    const headerProgress = document.getElementById('headerProgress');
+    const headerPercent = document.getElementById('headerPercent');
+    const sidebarProgress = document.getElementById('sidebarProgress');
+    const sidebarPercent = document.getElementById('sidebarPercent');
+    const sidebarCounter = document.getElementById('sidebarCounter');
+
+    // ===== RENDER SIDEBAR NAV =====
+    function renderNav() {
+      // Пункт 0: квиз как первая часть курса
+      const quizItem = `
+        <button onclick="showQuiz()"
+          class="lesson-btn w-full text-left p-3 rounded-lg border-2 transition-all duration-200 hover:bg-gray-50 ${onQuiz ? 'active border-primary bg-white' : 'border-transparent'} ${quizPassed ? 'completed' : ''}">
+          <div class="flex items-start gap-3">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold mt-0.5 ${quizPassed ? 'bg-green-500 text-white' : onQuiz ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'}">
+              ${quizPassed ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : '★'}
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold text-gray-800 leading-snug">С чего начать</p>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-xs text-gray-400">30 сек</span>
+                <span class="text-[10px] font-bold text-primary bg-orange-100 px-1.5 py-0.5 rounded">Первая часть</span>
+              </div>
+            </div>
+            <div class="flex-shrink-0 mt-1">
+              ${quizPassed
+                ? '<svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                : '<svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>'}
+            </div>
+          </div>
+        </button>`;
+      lessonNav.innerHTML = quizItem + lessons.map((l, i) => {
+        const gateLock = (i === 0 && !quizPassed);
+        const isActive = i === currentLesson && !gateLock && !onQuiz;
+        const isCompleted = completed.has(i);
+        return `
+          <button onclick="goToLesson(${i})"
+            class="lesson-btn w-full text-left p-3 rounded-lg border-2 transition-all duration-200 hover:bg-gray-50 ${isActive ? 'active border-primary bg-white' : 'border-transparent'} ${isCompleted ? 'completed' : ''}">
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold mt-0.5 ${isCompleted ? 'bg-green-500 text-white' : isActive ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'}">
+                ${isCompleted ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : i + 1}
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold ${!l.free && !courseUnlocked && !isActive && !isCompleted ? 'text-gray-400' : 'text-gray-800'} leading-snug">${l.title}</p>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="text-xs text-gray-400">${l.duration}</span>
+                  ${l.free ? '<span class="text-[10px] font-bold text-green-600 bg-green-100 px-1.5 py-0.5 rounded">Открытый доступ</span>' : ''}
+                </div>
+              </div>
+              <!-- Lock / Play icon -->
+              <div class="flex-shrink-0 mt-1">
+                ${gateLock
+                  ? '<svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>'
+                  : isCompleted
+                  ? '<svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+                  : isActive
+                    ? '<svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>'
+                    : (l.free || courseUnlocked)
+                      ? '<svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>'
+                      : '<svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>'
+                }
+              </div>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    // ===== RENDER LESSON CONTENT =====
+    function renderLesson() {
+      // квиз = первая часть курса
+      if (onQuiz) {
+        lessonContainer.innerHTML = renderQuizGate();
+        headerTitle.textContent = 'С чего начать';
+        headerCounter.textContent = 'Первая часть курса';
+        return;
+      }
+      const l = lessons[currentLesson];
+      const i = currentLesson;
+      const isCompleted = completed.has(i);
+      const isFirst = i === 0;
+      const isLast = i === lessons.length - 1;
+
+      const fmt = {
+        article: { t: 'Статья', min: l.readMin || '29 мин' },
+        video:   { t: 'Видео',  min: l.videoMin || l.duration },
+        conspect:{ t: 'Конспект', min: l.conMin || '3 мин' },
+      };
+      const tabBtn = (key, icon) => `
+            <button onclick="switchTab('${key}')" class="fmt-btn ${activeTab === key ? 'on' : ''}">
+              <span class="fmt-ico">${icon}</span>
+              <span class="fmt-txt"><b>${fmt[key].t}</b><i>${fmt[key].min}</i></span>
+              <svg class="fmt-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>`;
+
+      lessonContainer.innerHTML = `
+        <!-- Video hero -->
+        <div class="aspect-video bg-epl-dark rounded-2xl overflow-hidden relative group mb-7 shadow-lg cursor-pointer max-w-[660px] mx-auto">
+          <img src="https://biz-course-journey.lovable.app/assets/speaker-anastasia-CnKjk4OH.jpg"
+               alt="Анастасия Анциферова ведёт урок ${l.id}"
+               class="w-full h-full object-cover object-center">
+          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.18) 32%, rgba(0,0,0,0) 58%);"></div>
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-200"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-16 h-16 rounded-full bg-white/95 group-hover:bg-white flex items-center justify-center shadow-2xl transition-transform duration-200 group-hover:scale-110">
+              <svg class="w-7 h-7 ml-1" fill="#E8724A" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 px-5 py-4 flex items-end justify-between">
+            <div>
+              <p class="text-white font-bold text-base leading-tight">Анастасия Анциферова</p>
+              <p class="text-white/70 text-xs mt-0.5">Founder · «Это по любви»</p>
+            </div>
+            <span class="text-white/90 text-sm font-semibold">Урок ${l.id} · ${fmt.video.min}</span>
+          </div>
+        </div>
+
+        <!-- Lesson header -->
+        <div class="mb-6 max-w-[660px] mx-auto">
+          <p class="text-sm font-medium text-gray-400 mb-1.5">Урок ${l.id}</p>
+          <h1 class="text-2xl md:text-3xl font-bold text-gray-900 leading-tight">${l.title}</h1>
+          <p class="text-gray-500 mt-3 leading-relaxed">${l.description}</p>
+        </div>
+
+        <!-- Formats -->
+        <div class="max-w-[660px] mx-auto mb-9">
+          <p class="fmt-label">Больше нравится читать, чем смотреть? Тот же материал в тексте</p>
+          <div class="fmt-row">
+            ${tabBtn('article', '<svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h11" stroke-linecap="round"/></svg>')}
+            ${tabBtn('conspect', '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
+          </div>
+        </div>
+        <!-- Tab content -->
+        <div class="mb-12">
+          ${!activeTab ? '' : activeTab === 'conspect'
+            ? '<div class="lesson-conspect">' + l.conspect + '</div>'
+            : '<div>' + l.article + '</div>'}
+        </div>
+        </div>
+
+        ${isLast ? `
+        <!-- Quiz CTA (последний урок, виден в любой вкладке) -->
+        <div class="max-w-[660px] mx-auto mb-10">
+          <div class="quiz-cta">
+            <span class="quiz-badge">Финальный шаг · 2 минуты</span>
+            <h3 class="quiz-title">Какой путь в ресторанном бизнесе именно ваш?</h3>
+            <p class="quiz-sub">Теория — это здорово, но дальше нужно действие. Короткий квиз из 6 вопросов соберёт всё, что вы узнали, и подберёт ваш персональный сценарий — без общих советов.</p>
+            <div class="quiz-gets">
+              <div class="quiz-get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Ваш маршрут: франшиза, консалтинг, аудит концепции или свой проект</span></div>
+              <div class="quiz-get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Честная оценка — к чему вы готовы прямо сейчас, а что стоит добрать</span></div>
+              <div class="quiz-get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Конкретный следующий шаг и предложение под вашу ситуацию</span></div>
+            </div>
+            <a href="quiz/quiz_navigator_v8_final.html" class="quiz-btn">Пройти квиз и узнать свой путь →</a>
+            <p class="quiz-note">6 вопросов · ~2 минуты</p>
+          </div>
+        </div>` : ''}
+
+        <!-- Complete button -->
+        <div class="max-w-[660px] mx-auto mb-8 flex justify-center">
+          <button onclick="toggleComplete(${i})" id="completeBtn"
+            class="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-colors border ${isCompleted
+              ? 'bg-green-50 text-green-700 border-green-300'
+              : isLast
+                ? 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50 hover:text-gray-800'
+                : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50 hover:text-gray-900'}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1117 3.335"/><path d="m9 11 3 3L22 4"/></svg>
+            ${isCompleted ? 'Урок пройден' : 'Отметить урок пройденным'}
+          </button>
+        </div>
+
+        <!-- Navigation -->
+        <div class="max-w-[660px] mx-auto flex items-center justify-between pt-6 border-t border-gray-200">
+          <button onclick="${isFirst ? '' : 'goToLesson(' + (i - 1) + ')'}" class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-gray-200 bg-white text-sm font-medium transition-colors ${isFirst ? 'opacity-50 cursor-not-allowed text-gray-400' : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'}" ${isFirst ? 'disabled' : ''}>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            Предыдущий урок
+          </button>
+          ${isLast ? '<span></span>' : `
+            <button onclick="goToLesson(${i + 1})" class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors">
+              Следующий урок
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>`}
+        </div>
+      `;
+    }
+
+    // ===== UPDATE PROGRESS =====
+    function updateProgress() {
+      const count = completed.size;
+      const pct = Math.round((count / lessons.length) * 100);
+
+      headerProgress.style.width = pct + '%';
+      headerPercent.textContent = pct + '%';
+      sidebarProgress.style.width = pct + '%';
+      sidebarPercent.textContent = pct + '%';
+      sidebarCounter.textContent = count + ' из 5 уроков завершено';
+    }
+
+    // ===== UPDATE HEADER =====
+    function updateHeader() {
+      const l = lessons[currentLesson];
+      headerTitle.textContent = l.title;
+      headerCounter.textContent = 'Урок ' + l.id + ' из 5';
+    }
+
+    // после отрисовки урока обновляем плавающее оглавление
+    const _renderLesson = renderLesson;
+    renderLesson = function(){ _renderLesson.apply(this, arguments); try { buildToc(); markCurrent(); } catch(e){} };
+
+    // ===== ACTIONS =====
+    function goToLesson(index) {
+      // первый урок заперт квизом: пока не пройден — отправляем на квиз
+      if (index === 0 && !quizPassed) {
+        showQuiz();
+        return;
+      }
+      const lesson = lessons[index];
+      if (!lesson.free && !courseUnlocked) {
+        showPayModal();
+        return;
+      }
+      onQuiz = false;
+      currentLesson = index;
+      renderNav();
+      renderLesson();
+      updateHeader();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.innerWidth < 1024) {
+        closeSidebar();
+      }
+    }
+
+    function toggleComplete(index) {
+      if (completed.has(index)) {
+        completed.delete(index);
+      } else {
+        completed.add(index);
+      }
+      renderNav();
+      renderLesson();
+      updateProgress();
+    }
+
+    function switchTab(tab) {
+      activeTab = (activeTab === tab) ? null : tab;
+      renderLesson();
+      buildToc(); markCurrent();
+    }
+
+    // ===== SIDEBAR TOGGLE =====
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const menuToggle = document.getElementById('menuToggle');
+
+    function toggleSidebar() {
+      const isOpen = sidebar.classList.contains('sidebar-open');
+      if (isOpen) {
+        closeSidebar();
+      } else {
+        openSidebar();
+      }
+    }
+
+    function openSidebar() {
+      sidebar.classList.remove('sidebar-closed');
+      sidebar.classList.add('sidebar-open');
+      sidebarOverlay.classList.remove('hidden');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('sidebar-open');
+      sidebar.classList.add('sidebar-closed');
+      sidebarOverlay.classList.add('hidden');
+    }
+
+    menuToggle.addEventListener('click', toggleSidebar);
+
+    // ===== PAYMENT MODAL =====
+    let courseUnlocked = false; // уроки 2-5 под замком (оплата); первый бесплатный после квиза
+    const payModal = document.getElementById('payModal');
+
+    function showPayModal() {
+      payModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePayModal() {
+      payModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function unlockCourse() {
+      courseUnlocked = true;
+      closePayModal();
+      renderNav();
+      renderLesson();
+    }
+
+    // ===== КВИЗ = ПЕРВАЯ ЧАСТЬ КУРСА (пункт в программе; уроки под замком до прохождения) =====
+    let quizPassed = false;
+    try { quizPassed = !!localStorage.getItem('eplGate'); } catch(e){}
+    // профи вернулся со страницы экспертизы (?from=pro) → сразу к уроку, не показываем квиз заново
+    try { if (new URLSearchParams(location.search).get('from') === 'pro') { localStorage.setItem('eplGate','pro'); quizPassed = true; } } catch(e){}
+    // ===== РЕЖИМ АДМИНА: ?admin=1 открывает все уроки без квиза и оплаты (запоминается), ?admin=0 выключает =====
+    let isAdmin = false;
+    try {
+      const ap = new URLSearchParams(location.search).get('admin');
+      if (ap === '1') localStorage.setItem('eplAdmin','1');
+      if (ap === '0') localStorage.removeItem('eplAdmin');
+      isAdmin = localStorage.getItem('eplAdmin') === '1';
+    } catch(e){}
+    if (isAdmin) {
+      quizPassed = true; courseUnlocked = true;
+      document.addEventListener('DOMContentLoaded', () => {
+        const b = document.createElement('a');
+        b.href = '?admin=0'; b.textContent = 'Режим админа · выключить';
+        b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:9999;background:#1a1a1a;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:8px;text-decoration:none;opacity:.85';
+        document.body.appendChild(b);
+      });
+    }
+    let onQuiz = !quizPassed; // при заходе показываем квиз, если ещё не пройден
+
+    function showQuiz() {
+      onQuiz = true;
+      renderNav();
+      renderLesson();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.innerWidth < 1024) closeSidebar();
+    }
+
+    function renderQuizGate() {
+      const arrow = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      const sprout = '<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M12 12c0-3-2.2-5.2-5.2-5.2C6.8 9.8 8.8 12 12 12z"/><path d="M12 12c0-3.5 2.4-5.7 5.4-5.7C17.4 9.9 15 12 12 12z"/></svg>';
+      const chef = '<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 15h10v3a2 2 0 01-2 2H9a2 2 0 01-2-2v-3z"/><path d="M7 15a3.6 3.6 0 01-1-7 3.8 3.8 0 016-2.6A3.8 3.8 0 0118 8a3.6 3.6 0 01-1 7"/><path d="M9.5 15v3.5M14.5 15v3.5"/></svg>';
+      const pf = "font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.01em";
+      const sr = "font-family:'Source Serif 4',Georgia,serif";
+      return `
+      <div class="max-w-2xl mx-auto text-center py-4">
+        <span class="inline-flex items-center gap-2 bg-orange-50 text-primary font-bold text-[11px] uppercase tracking-[0.15em] px-4 py-2 rounded-full mb-7 border border-orange-100">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1a5 5 0 00-5 5v3H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2h-1V6a5 5 0 00-5-5zm3 8H9V6a3 3 0 016 0v3z"/></svg>
+          Первая часть · 2 минуты
+        </span>
+        <p class="text-gray-400 text-sm font-bold uppercase tracking-[0.14em] mb-4">Вопрос 1</p>
+        <h1 class="text-3xl sm:text-4xl mb-10 text-gray-900 max-w-xl mx-auto leading-tight" style="${pf}">У вас уже есть заведение или опыт в общепите?</h1>
+        <div class="flex flex-col gap-4 max-w-md mx-auto text-left">
+          <button onclick="gatePick('novice')"
+            class="group flex items-center gap-4 bg-white rounded-2xl p-5 border-2 border-gray-100 hover:border-primary hover:bg-orange-50/40 transition-all duration-200">
+            <span class="w-11 h-11 rounded-xl bg-orange-50 text-primary flex items-center justify-center flex-shrink-0">${sprout}</span>
+            <span class="flex-1">
+              <span class="block font-semibold text-lg text-gray-900">Нет, только присматриваюсь</span>
+              <span class="block text-sm text-gray-500">Заведения и опыта пока нет</span>
+            </span>
+            <span class="text-gray-300 group-hover:text-primary group-hover:translate-x-1 transition-all">${arrow}</span>
+          </button>
+          <button onclick="gatePick('pro')"
+            class="group flex items-center gap-4 bg-white rounded-2xl p-5 border-2 border-gray-100 hover:border-epl-dark hover:bg-gray-50 transition-all duration-200">
+            <span class="w-11 h-11 rounded-xl bg-epl-dark text-epl-gold flex items-center justify-center flex-shrink-0">${chef}</span>
+            <span class="flex-1">
+              <span class="block font-semibold text-lg text-gray-900">Да, есть заведение или опыт</span>
+              <span class="block text-sm text-gray-500">Уже работаю в индустрии</span>
+            </span>
+            <span class="text-gray-300 group-hover:text-epl-dark group-hover:translate-x-1 transition-all">${arrow}</span>
+          </button>
+        </div>
+      </div>`;
+    }
+
+    function gatePick(who) {
+      try { localStorage.setItem('eplGate', who); } catch(e){}
+      if (who === 'pro') {
+        // профи → страница экспертизы ЭПЛ (листает, греется), в конце квиз про его модель → Zoom
+        window.location.href = 'consulting.html';
+      } else {
+        // новичок → свой квиз (навигатор); в конце вернёт в курс и откроет первый урок
+        window.location.href = 'quiz/quiz_navigator_v8_final.html';
+      }
+    }
+
+    // ===== ПЛАВАЮЩЕЕ ОГЛАВЛЕНИЕ =====
+    function buildToc(){
+      const src = document.querySelector('.art-toc');
+      const panel = document.getElementById('tocPanel');
+      const fab = document.getElementById('tocFab');
+      if(!panel || !fab) return;
+      if(!src){ panel.innerHTML = ''; panel.classList.remove('open'); fab.classList.add('hide'); return; }
+      panel.innerHTML = src.innerHTML;
+      fab.classList.remove('hide');
+      panel.querySelectorAll('a').forEach(a=>{
+        a.addEventListener('click', ()=> panel.classList.remove('open'));
+      });
+    }
+    function toggleToc(e){
+      e.stopPropagation();
+      document.getElementById('tocPanel').classList.toggle('open');
+    }
+    document.addEventListener('click', (e)=>{
+      const p = document.getElementById('tocPanel');
+      const f = document.getElementById('tocFab');
+      if(p && p.classList.contains('open') && !p.contains(e.target) && !f.contains(e.target)) p.classList.remove('open');
+    });
+    function markCurrent(){
+      const panel = document.getElementById('tocPanel');
+      if(!panel) return;
+      const heads = [...document.querySelectorAll('.lesson-article h2[id]')];
+      if(!heads.length) return;
+      let cur = heads[0].id, idx = 1;
+      heads.forEach((h,k)=>{ if(h.getBoundingClientRect().top < 160){ cur = h.id; idx = k+1; } });
+      panel.querySelectorAll('a').forEach(a=>{
+        a.classList.toggle('cur', a.getAttribute('href') === '#' + cur);
+      });
+      const lbl = document.querySelector('#tocFab span');
+      if(lbl){
+        const name = (panel.querySelector('a.cur') || {}).textContent || '';
+        const short = name.length > 22 ? name.slice(0,22).trim() + '…' : name;
+        lbl.textContent = short ? String(idx).padStart(2,'0') + ' · ' + short : 'Разделы';
+      }
+    }
+    window.addEventListener('scroll', markCurrent, {passive:true});
+
+    // ===== ПРОГРЕСС ЧТЕНИЯ =====
+    (function(){
+      const bar = document.getElementById('readBar');
+      if(!bar) return;
+      function upd(){
+        const art = document.querySelector('.lesson-article');
+        if(!art){ bar.style.width = '0'; return; }
+        const rect = art.getBoundingClientRect();
+        const total = rect.height - window.innerHeight;
+        if(total <= 0){ bar.style.width = '0'; return; }
+        const passed = Math.min(Math.max(-rect.top, 0), total);
+        bar.style.width = (passed / total * 100) + '%';
+      }
+      window.addEventListener('scroll', upd, {passive:true});
+      window.addEventListener('resize', upd);
+      setInterval(upd, 400);
+      upd();
+    })();
+
+    // ===== INIT =====
+    renderNav();
+    renderLesson();
+    buildToc();
+    updateProgress();
+    updateHeader();
+  </script>
+</body>
+</html>
