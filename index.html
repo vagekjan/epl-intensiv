@@ -313,6 +313,28 @@ nav a{white-space:nowrap}@media (max-width:1180px){nav{gap:22px;font-size:16px}n
 @media (max-width:1180px){nav .btn{padding:14px 18px}}
 @media (max-width:600px){header nav .btn{font-size:13px;padding:12px 12px;white-space:nowrap}header .logo svg{width:120px}}
 @media (max-width:600px){.s6b .btn{font-size:17px;padding:20px 14px;white-space:nowrap}}@media (max-width:360px){header nav .btn{font-size:12px;padding:11px 10px}header .logo svg{width:104px}}
+
+.burger{display:none}
+@media (max-width:1000px){
+ header .w{height:64px}
+ html{scroll-padding-top:76px}
+ header nav{display:none}
+ .burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+ .burger span,.burger span::before,.burger span::after{display:block;width:24px;height:2px;background:currentColor;border-radius:1px;transition:transform .2s,background .2s}
+ .burger span{position:relative}
+ .burger span::before,.burger span::after{content:"";position:absolute;left:0}
+ .burger span::before{top:-7px}.burger span::after{top:7px}
+ header.open .burger span{background:transparent}
+ header.open .burger span::before{transform:translateY(7px) rotate(45deg)}
+ header.open .burger span::after{transform:translateY(-7px) rotate(-45deg)}
+ .burger:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+ .mnav{position:fixed;top:64px;left:0;right:0;bottom:0;z-index:19;background:#fff;padding:8px var(--pad) 32px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;border-top:1px solid var(--hair)}
+ .mnav[hidden]{display:none}
+ .mnav a:not(.btn){display:block;font-size:24px;font-weight:600;letter-spacing:-.015em;color:var(--ink);padding:18px 0;border-bottom:1px solid var(--hair)}
+ .mnav a:not(.btn):active{color:var(--red)}
+ .mnav .btn{margin-top:28px;width:100%;text-align:center;font-size:18px;padding:20px 14px;white-space:nowrap}
+}
+@media (max-width:360px){.mnav a:not(.btn){font-size:21px;padding:15px 0}.mnav .btn{font-size:16px}.vb .tx>.btn,.s6b .btn,.s8b .btn{font-size:16px;padding:18px 8px}.num.nm2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nm2 b{font-size:22px}.nm2>div:nth-child(even){padding-left:14px}.nm2 strong{font-size:16px}.nm2 span{font-size:14px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&text=0123&display=swap">
 </head>
@@ -323,7 +345,9 @@ nav a{white-space:nowrap}@media (max-width:1180px){nav{gap:22px;font-size:16px}n
 <header><div class="w">
 <a class="logo" href="#top" aria-label="Это по любви, ресторанная группа"><svg><use href="#logo"/></svg></a>
 <nav><a href="#intensiv">Об интенсиве</a><a href="#avtor">Об авторе</a><a href="#programma">Программа</a><a data-go="expert" data-from="nav" href="consulting.html">Консалтинг</a><a class="btn" data-go="free" data-from="header" href="вводный-урок.html">Продегустировать интенсив</a></nav>
+<button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span></button>
 </div></header>
+<div id="mnav" class="mnav" hidden><a href="#intensiv">Об интенсиве</a><a href="#avtor">Об авторе</a><a href="#programma">Программа</a><a data-go="expert" data-from="mnav" href="consulting.html">Консалтинг</a><a class="btn" data-go="free" data-from="mnav" href="course.html">Продегустировать интенсив</a></div>
 
 <main id="top">
 
@@ -341,6 +365,14 @@ nav a{white-space:nowrap}@media (max-width:1180px){nav{gap:22px;font-size:16px}n
 </div>
 <p class="cap"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>Анастасия Анциферова</b>Основатель ресторанной группы «Это по любви»</span></p>
 </div></section>
+<script>(function(){
+const h=document.querySelector('header'),b=h&&h.querySelector('.burger'),m=document.getElementById('mnav');if(!b||!m)return;
+function set(o){m.hidden=!o;h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню')}
+b.addEventListener('click',()=>set(m.hidden));
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+addEventListener('resize',()=>{if(innerWidth>1000&&!m.hidden)set(false)});
+})();</script>
 <script>
 (function(){
  const s=document.querySelector('.s1.vb'),ph=s.querySelector('.ph'),im=ph.querySelector('img'),h=s.querySelector('h1'),t=s.querySelector('.tx');
