@@ -244,9 +244,42 @@
     .video-hero .rounded-full.bg-white\/95 { width: 72px; height: 72px; }
     button.bg-primary, a.bg-primary { border-radius: 4px !important; }
     .tab-btn { border-radius: 4px !important; }
-    #headerProgress, .bg-primary.rounded-full { background: #ED1C24; }
+    .bg-primary.rounded-full { background: #ED1C24; }
     ::selection { background: rgba(237,28,36,.15); }
     @media (max-width:640px){ .brand-logo svg{width:118px;height:27px} .brand-sub{display:none} .video-hero p.text-xs{display:none} .video-hero .w-16{width:56px;height:56px} }
+
+    /* ===== ТЗ2 композиция ===== */
+    .nav-cap { font-family: Onest, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #6E6B69; margin: 0 0 .6rem; padding: 0 .75rem; }
+    .lnav { display: flex; flex-direction: column; gap: 2px; }
+    .ln { position: relative; display: flex; align-items: flex-start; gap: .75rem; width: 100%; text-align: left; padding: .7rem .75rem; border-radius: 4px; background: transparent; border: 0; cursor: pointer; font-family: Onest, sans-serif; transition: background .15s; }
+    .ln:hover { background: #F7F5F4; }
+    .ln.active { background: #F7F5F4; }
+    .ln.active::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: #ED1C24; border-radius: 2px; }
+    .ln-num { flex-shrink: 0; width: 1.4rem; font-size: 13px; font-weight: 600; color: #6E6B69; line-height: 1.35; font-variant-numeric: tabular-nums; }
+    .ln.active .ln-num { color: #ED1C24; }
+    .ln-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .ln-title { font-size: 14px; font-weight: 500; line-height: 1.35; color: #1A1A1A; }
+    .ln.active .ln-title { font-weight: 600; }
+    .ln-free { font-size: 12px; font-weight: 500; color: #ED1C24; line-height: 1.3; }
+    .ln-lock, .ln-done { flex-shrink: 0; width: 14px; height: 14px; margin-top: 2px; fill: none; stroke: #8A8682; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .ln-done { stroke: #1A1A1A; stroke-width: 2.2; }
+    .prog-row { display: flex; justify-content: space-between; align-items: baseline; font-family: Onest, sans-serif; font-size: 12px; color: #6E6B69; margin-bottom: .45rem; }
+    .prog-row span:first-child { font-weight: 600; color: #1A1A1A; }
+    .prog-bar { height: 3px; background: #EBE8E6; border-radius: 2px; overflow: hidden; }
+    .prog-bar > div { height: 100%; background: #ED1C24; border-radius: 2px; transition: width .4s; }
+    .lhead { margin-bottom: 1.4rem; }
+    .lhead-eyebrow { font-family: Onest, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #ED1C24; margin: 0 0 .5rem; }
+    #lessonContainer .lhead h1 { font-size: clamp(1.6rem, 2.6vw, 2.15rem); line-height: 1.15; color: #1A1A1A; margin: 0; }
+    .fmt-wrap { margin-top: -.4rem; }
+    .fmt-wrap .fmt-label { font-size: .85rem; font-weight: 500; color: #5F5C5A; margin-bottom: .6rem; }
+    .fmt-wrap .fmt-row { grid-template-columns: repeat(2, minmax(0, 220px)); gap: .5rem; }
+    .fmt-wrap .fmt-btn { padding: .55rem .75rem; gap: .55rem; }
+    .fmt-wrap .fmt-btn:hover { transform: none; box-shadow: none; }
+    .fmt-wrap .fmt-ico { width: 26px; height: 26px; border-radius: 4px; }
+    .fmt-wrap .fmt-ico svg { width: 14px; height: 14px; }
+    .fmt-wrap .fmt-txt b { font-size: .86rem; }
+    .fmt-wrap .fmt-txt i { font-size: .74rem; }
+    @media (max-width: 560px) { .fmt-wrap .fmt-row { grid-template-columns: 1fr 1fr; } .fmt-wrap .fmt-chev { display: none; } }
   </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -276,19 +309,6 @@
         <a href="index.html" class="brand-logo flex items-center gap-3" aria-label="Это по любви, ресторанная группа"><svg><use href="#logo"/></svg><span class="brand-sub">Интенсив</span></a>
       </div>
 
-      <!-- Center: Current lesson info -->
-      <div class="flex-1 text-center px-4 hidden sm:block">
-        <p id="headerTitle" class="text-sm font-semibold text-gray-800 truncate">Ресторанный бизнес: ваша ли это история?</p>
-        <p id="headerCounter" class="text-xs text-gray-400">Вводный урок</p>
-      </div>
-
-      <!-- Right: Progress bar -->
-      <div class="hidden sm:flex items-center gap-3 min-w-[160px]">
-        <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
-          <div id="headerProgress" class="h-full bg-primary rounded-full transition-all duration-500" style="width: 0%"></div>
-        </div>
-        <span id="headerPercent" class="text-xs font-semibold text-gray-500 whitespace-nowrap">0%</span>
-      </div>
     </div>
   </header>
 
@@ -344,22 +364,16 @@
     <!-- ===== SIDEBAR ===== -->
     <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-40 w-72 h-[calc(100vh-4rem)] bg-white border-r border-gray-200 flex flex-col transition-transform duration-300 sidebar-closed lg:transform-none overflow-hidden flex-shrink-0">
 
-      <!-- Progress section -->
-      <div class="p-5 border-b border-gray-100">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-sm font-semibold text-gray-700">Прогресс обучения</span>
-          <span id="sidebarPercent" class="text-sm font-bold text-gray-900">0%</span>
-        </div>
-        <div class="h-2 bg-gray-200 rounded-full overflow-hidden mb-2">
-          <div id="sidebarProgress" class="h-full bg-primary rounded-full transition-all duration-500" style="width: 0%"></div>
-        </div>
-        <p id="sidebarCounter" class="text-xs text-gray-400">0 из 5 уроков завершено</p>
+      <!-- Progress section (видно только после покупки) -->
+      <div id="progressBox" class="px-5 pt-5 pb-1" hidden>
+        <div class="prog-row"><span>Прогресс обучения</span><span id="sidebarCounter">0 из 5</span></div>
+        <div class="prog-bar"><div id="sidebarProgress" style="width:0%"></div></div>
       </div>
 
       <!-- Lesson list -->
-      <div class="flex-1 p-4 overflow-y-auto min-h-0">
-        <p class="text-[10px] font-bold text-gray-400 tracking-widest uppercase mb-3 px-1">Программа интенсива</p>
-        <nav id="lessonNav" class="space-y-1.5">
+      <div class="flex-1 px-3 pt-6 pb-4 overflow-y-auto min-h-0">
+        <p class="nav-cap">Программа интенсива</p>
+        <nav id="lessonNav" class="lnav">
           <!-- Lesson buttons injected by JS -->
         </nav>
       </div>
@@ -1309,45 +1323,26 @@
     // ===== DOM REFS =====
     const lessonNav = document.getElementById('lessonNav');
     const lessonContainer = document.getElementById('lessonContainer');
-    const headerTitle = document.getElementById('headerTitle');
-    const headerCounter = document.getElementById('headerCounter');
-    const headerProgress = document.getElementById('headerProgress');
-    const headerPercent = document.getElementById('headerPercent');
     const sidebarProgress = document.getElementById('sidebarProgress');
-    const sidebarPercent = document.getElementById('sidebarPercent');
     const sidebarCounter = document.getElementById('sidebarCounter');
+    const progressBox = document.getElementById('progressBox');
 
     // ===== RENDER SIDEBAR NAV =====
     function renderNav() {
+      const lockSvg = '<svg class="ln-lock" viewBox="0 0 24 24" aria-label="Закрыт"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+      const doneSvg = '<svg class="ln-done" viewBox="0 0 24 24" aria-label="Пройден"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
       lessonNav.innerHTML = lessons.map((l, i) => {
         const isActive = i === currentLesson;
         const isCompleted = completed.has(i);
+        const locked = !l.free && !courseUnlocked;
         return `
-          <button onclick="goToLesson(${i})"
-            class="lesson-btn w-full text-left p-3 rounded-lg border-2 transition-all duration-200 hover:bg-gray-50 ${isActive ? 'active border-primary bg-white' : 'border-transparent'} ${isCompleted ? 'completed' : ''}">
-            <div class="flex items-start gap-3">
-              <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold mt-0.5 ${isCompleted ? 'bg-epl-dark text-white' : isActive ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'}">
-                ${isCompleted ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : l.num}
-              </div>
-              <div class="flex-1 min-w-0">
-                <p class="text-sm font-semibold ${!l.free && !courseUnlocked && !isActive && !isCompleted ? 'text-gray-400' : 'text-gray-800'} leading-snug">${l.title}</p>
-                <div class="flex items-center gap-2 mt-1">
-                  <span class="text-xs text-gray-400">${l.duration}</span>
-                  ${l.free ? '<span class="text-[10px] font-bold text-primary border border-primary/40 px-1.5 py-0.5 rounded whitespace-nowrap">Открытый доступ</span>' : ''}
-                </div>
-              </div>
-              <!-- Lock / Play icon -->
-              <div class="flex-shrink-0 mt-1">
-                ${isCompleted
-                  ? '<svg class="w-5 h-5 text-epl-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
-                  : isActive
-                    ? '<svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>'
-                    : (l.free || courseUnlocked)
-                      ? '<svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>'
-                      : '<svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>'
-                }
-              </div>
-            </div>
+          <button onclick="goToLesson(${i})" class="ln ${isActive ? 'active' : ''}" ${isActive ? 'aria-current="true"' : ''}>
+            <span class="ln-num">${l.num}</span>
+            <span class="ln-body">
+              <span class="ln-title">${l.title}</span>
+              ${l.free ? '<span class="ln-free">Открытый доступ</span>' : ''}
+            </span>
+            ${isCompleted ? doneSvg : locked ? lockSvg : ''}
           </button>`;
       }).join('');
     }
@@ -1361,9 +1356,9 @@
       const isLast = i === lessons.length - 1;
 
       const fmt = {
-        article: { t: 'Статья', min: l.readMin || '29 мин' },
+        article: { t: 'Читать урок', min: l.readMin || '29 мин' },
         video:   { t: 'Видео',  min: l.videoMin || l.duration },
-        conspect:{ t: 'Конспект', min: l.conMin || '3 мин' },
+        conspect:{ t: 'Краткий конспект', min: l.conMin || '3 мин' },
       };
       const tabBtn = (key, icon) => `
             <button onclick="switchTab('${key}')" class="fmt-btn ${activeTab === key ? 'on' : ''}">
@@ -1373,6 +1368,12 @@
             </button>`;
 
       lessonContainer.innerHTML = `
+        <!-- Lesson head -->
+        <div class="lhead max-w-[860px] mx-auto">
+          <p class="lhead-eyebrow">${l.label}</p>
+          <h1>${l.title}</h1>
+        </div>
+
         <!-- Video hero -->
         <div class="aspect-video bg-epl-dark rounded-lg overflow-hidden relative group mb-7 shadow-lg cursor-pointer max-w-[860px] mx-auto video-hero">
           <img src="https://biz-course-journey.lovable.app/assets/speaker-anastasia-CnKjk4OH.jpg"
@@ -1390,20 +1391,12 @@
               <p class="text-white font-bold text-base leading-tight">Анастасия Анциферова</p>
               <p class="text-white/70 text-xs mt-0.5">Основатель ресторанной группы «Это по любви»</p>
             </div>
-            <span class="text-white/90 text-sm font-semibold whitespace-nowrap">${l.label} · ${fmt.video.min}</span>
           </div>
         </div>
 
-        <!-- Lesson header -->
-        <div class="mb-6 max-w-[660px] mx-auto">
-          <p class="text-sm font-medium text-gray-400 mb-1.5">${l.label}</p>
-          <h1 class="text-2xl md:text-3xl font-bold text-gray-900 leading-tight">${l.title}</h1>
-          <p class="text-gray-500 mt-3 leading-relaxed">${l.description}</p>
-        </div>
-
         <!-- Formats -->
-        <div class="max-w-[660px] mx-auto mb-9">
-          <p class="fmt-label">Больше нравится читать, чем смотреть? Тот же материал в тексте</p>
+        <div class="max-w-[860px] mx-auto mb-9 fmt-wrap">
+          <p class="fmt-label">Предпочитаете текстовый формат?</p>
           <div class="fmt-row">
             ${tabBtn('article', '<svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h11" stroke-linecap="round"/></svg>')}
             ${tabBtn('conspect', '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
@@ -1467,18 +1460,15 @@
       const count = completed.size;
       const pct = Math.round((count / lessons.length) * 100);
 
-      headerProgress.style.width = pct + '%';
-      headerPercent.textContent = pct + '%';
+      progressBox.hidden = !courseUnlocked;
       sidebarProgress.style.width = pct + '%';
-      sidebarPercent.textContent = pct + '%';
-      sidebarCounter.textContent = count + ' из ' + lessons.length + ' уроков пройдено';
+      sidebarCounter.textContent = count + ' из ' + lessons.length;
     }
 
     // ===== UPDATE HEADER =====
     function updateHeader() {
       const l = lessons[currentLesson];
-      headerTitle.textContent = l.title;
-      headerCounter.textContent = l.num === '00' ? 'Вводный урок · открытый доступ' : l.label + ' из 04';
+      document.title = l.title + ' · Интенсив «Это по любви»';
     }
 
     // после отрисовки урока обновляем плавающее оглавление
@@ -1566,6 +1556,7 @@
       closePayModal();
       renderNav();
       renderLesson();
+      updateProgress();
     }
 
     // Вход: сразу вводный урок, без квиза (исходник входного квиза: архив/course-до-ТЗ2-вход-и-навигация-2026-12-13.html)
