@@ -278,8 +278,8 @@
 
       <!-- Center: Current lesson info -->
       <div class="flex-1 text-center px-4 hidden sm:block">
-        <p id="headerTitle" class="text-sm font-semibold text-gray-800 truncate">Введение: Что такое успешный ресторан</p>
-        <p id="headerCounter" class="text-xs text-gray-400">Урок 1 из 5</p>
+        <p id="headerTitle" class="text-sm font-semibold text-gray-800 truncate">Ресторанный бизнес: ваша ли это история?</p>
+        <p id="headerCounter" class="text-xs text-gray-400">Вводный урок</p>
       </div>
 
       <!-- Right: Progress bar -->
@@ -347,7 +347,7 @@
       <!-- Progress section -->
       <div class="p-5 border-b border-gray-100">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-sm font-semibold text-gray-700">Прогресс курса</span>
+          <span class="text-sm font-semibold text-gray-700">Прогресс обучения</span>
           <span id="sidebarPercent" class="text-sm font-bold text-gray-900">0%</span>
         </div>
         <div class="h-2 bg-gray-200 rounded-full overflow-hidden mb-2">
@@ -358,7 +358,7 @@
 
       <!-- Lesson list -->
       <div class="flex-1 p-4 overflow-y-auto min-h-0">
-        <p class="text-[10px] font-bold text-gray-400 tracking-widest uppercase mb-3 px-1">Программа курса</p>
+        <p class="text-[10px] font-bold text-gray-400 tracking-widest uppercase mb-3 px-1">Программа интенсива</p>
         <nav id="lessonNav" class="space-y-1.5">
           <!-- Lesson buttons injected by JS -->
         </nav>
@@ -390,8 +390,8 @@
     // ===== DATA =====
     const lessons = [
       {
-        id: 1,
-        title: 'Вводный урок: формула прибыльного ресторана',
+        id: 1, num: '00', label: 'Вводный урок',
+        title: 'Ресторанный бизнес: ваша ли это история?',
         duration: '40 мин', readMin: '29 мин', videoMin: '40 мин', conMin: '3 мин',
         free: true,
         description: 'Разбираем мотивацию, цифры рынка, ресурсы для старта и определяем ваш путь в ресторанном бизнесе.',
@@ -928,8 +928,8 @@
         `
       },
       {
-        id: 2,
-        title: 'Концепция и меню',
+        id: 2, num: '01', label: 'Урок 01',
+        title: 'От мечты до концепции',
         duration: '24 мин',
         free: false,
         description: 'От мечты к работающей концепции: форматы, кухни, 5 шагов разработки и выбор между франшизой и авторским проектом.',
@@ -946,7 +946,7 @@
           <div class="lesson-intro">
             <div class="intro-meta">
               <span class="intro-chip"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ~6 мин чтения</span>
-              <span class="intro-chip intro-chip-soft">Урок 2 из 5</span>
+              <span class="intro-chip intro-chip-soft">Урок 01 из 04</span>
             </div>
             <p class="intro-sum"><strong>В этом уроке:</strong> как из мечты рождается концепция, какие есть форматы и кухни, пять шагов к работающей идее и чем франшиза отличается от авторского проекта.</p>
           </div>
@@ -1015,8 +1015,101 @@
         </div>`
       },
       {
-        id: 3,
-        title: 'Персонал и команда',
+        id: 3, num: '02', label: 'Урок 02',
+        title: 'Экономика прибыльного ресторана',
+        duration: '28 мин',
+        free: false,
+        description: 'Цифры, которые решают: стартовые вложения, операционные расходы, food cost и подушка безопасности.',
+        conspect: `<p class="con-intro">Главное из урока — экономика, которая не даёт уйти в минус.</p>
+          <ol class="con-points">
+            <li><b>Рынок жёсткий.</b> ~35–40% ресторанов закрываются в первые два года, половина работает в ноль. Три причины провала: концепт, экономика, реализация.</li>
+            <li><b>Целевая рентабельность — 17%</b> (средняя по ЭПЛ за 6 лет). Ресторан на 60 мест приносит ~425 тыс/мес и окупает 10 млн вложений примерно за 2 года.</li>
+            <li><b>Стартовые вложения:</b> кофейня 3–5 млн, кафе 5–20 млн, ресторан 15–100 млн. К любой смете закладывайте +20% резерва.</li>
+            <li><b>Нормативы расходов:</b> food cost 25–30%, ФОТ 22–35%, аренда 8–15%. Аренда выше 15% — модель не сойдётся.</li>
+            <li><b>Подушка безопасности — минимум 3 месяца расходов:</b> ровно столько ресторан разгоняется до точки безубыточности.</li>
+          </ol>
+          <p class="con-tag">Запомнить: food cost +5% — это минус ~1,5 млн в год. В экономике ресторана мелочей не бывает.</p>`,
+        article: `<div class="lesson-article">
+          <div class="lesson-intro">
+            <div class="intro-meta">
+              <span class="intro-chip"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ~7 мин чтения</span>
+              <span class="intro-chip intro-chip-soft">Урок 02 из 04</span>
+            </div>
+            <p class="intro-sum"><strong>В этом уроке:</strong> почему рестораны закрываются, что такое рентабельность 17%, сколько нужно на старт, нормативы расходов и какая подушка спасает на разгоне.</p>
+          </div>
+          <p class="lead">Скажу честно и сразу: около 35–40% ресторанов закрываются в первые два года. Ещё примерно половина работает плюс-минус в ноль.</p>
+          <p>Звучит страшно, но за этими цифрами всего три причины провала: ошибка с концептом, плохо просчитанная экономика и ошибки на этапе реализации. Концепцию мы разобрали. Сегодня — про деньги, чтобы вы оказались не в тех 40%, а в тех, кто зарабатывает.</p>
+
+          <div class="stat-grid">
+            <div class="stat-box"><span class="stat-num">35–40%</span><span class="stat-cap">закрываются в первые 2 года</span></div>
+            <div class="stat-box"><span class="stat-num">17%</span><span class="stat-cap">целевая рентабельность (норма ЭПЛ)</span></div>
+            <div class="stat-box"><span class="stat-num">~2 года</span><span class="stat-cap">окупаемость при вложениях 10 млн</span></div>
+            <div class="stat-box"><span class="stat-num">+20%</span><span class="stat-cap">резерв к любой смете</span></div>
+          </div>
+
+          <p class="eyebrow">Метрика</p>
+          <h3 class="sec-head">Рентабельность — главное число</h3>
+          <p>Рентабельность — это процент прибыли от выручки. Наш ориентир — <strong>17%</strong>: столько в среднем дают рестораны ЭПЛ на дистанции шести лет.</p>
+          <div class="nastya-note">
+            <span class="note-label">Пример на цифрах</span>
+            <p>Ресторан на 60 мест, casual dining. Оборачиваемость 1,3 раза в день, загрузка 55%, средний чек 1 900 руб. — это выручка около 2,5 млн в месяц. При рентабельности 17% прибыль — 425 тыс/мес, или 5,1 млн в год. Вложили 10 млн — окупитесь примерно за 23 месяца. А как актив такой ресторан стоит уже 10–25 млн.</p>
+          </div>
+
+          <p class="eyebrow">Вложения</p>
+          <h3 class="sec-head">Сколько нужно на старт</h3>
+          <div class="res-list">
+            <div class="res-item"><span class="res-n">·</span><div><strong>Кофейня / корнер</strong><span>3–5 млн рублей</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Кафе, фудкорт</strong><span>5–20 млн рублей</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Ресторан полного цикла</strong><span>15–100 млн рублей</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Правило резерва</strong><span>+20% к любой смете</span></div></div>
+          </div>
+          <p class="eyebrow">Локация</p>
+          <h3 class="sec-head">Место решает почти всё</h3>
+          <p>Локация определяет трафик, выручку, средний чек, скорость разгона и даже размер маркетинга. Ошибиться здесь — дорого, потому что переехать ресторан почти невозможно. Что смотреть:</p>
+          <div class="res-list">
+            <div class="res-item"><span class="res-n">·</span><div><strong>Тип трафика</strong><span>жители, офисы, туристы</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Время активности</strong><span>утро, день или вечер</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Удобство захода</strong><span>вход, витрина, парковка</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Аренда vs трафик</strong><span>сходится ли экономика</span></div></div>
+          </div>
+          <p>Главная ошибка — оценивать локацию по ощущениям и смотреть поток один раз. Считайте по фактам, в разное время, и не путайте «мимо ходят люди» с «мимо ходит мой гость».</p>
+
+          <p class="eyebrow">Расходы</p>
+          <h3 class="sec-head">Куда уходят деньги</h3>
+          <p>Здоровая модель укладывается в эти нормативы — отсюда и берутся заветные 17% прибыли:</p>
+          <div class="res-list">
+            <div class="res-item"><span class="res-n">·</span><div><strong>Food cost</strong><span>25–30% от выручки</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>ФОТ</strong><span>22–35%</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Аренда</strong><span>8–15%</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Коммуналка</strong><span>3–6%</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Операционка</strong><span>2–4%</span></div></div>
+            <div class="res-item"><span class="res-n">·</span><div><strong>Маркетинг</strong><span>3–7%</span></div></div>
+          </div>
+          <p>Три самые тяжёлые статьи — food cost, ФОТ и аренда — держат всю экономику. Разберём, как ими управлять:</p>
+          <div class="reasons">
+            <div class="reason"><div class="reason-body"><div class="reason-title">Food cost</div><p>Себестоимость продуктов делим на цену блюда и умножаем на 100%. Складывается из закупочных цен, потерь при хранении и обрезке, ошибок кухни и списаний. Контроль: техкарты как закон, ABC-анализ меню раз в квартал, 2–3 поставщика на каждую группу и выборочная взвеска порций.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">ФОТ</div><p>Норма — 22–35% в зависимости от формата. Главные ошибки: нанимать «под настроение», а не под загрузку, не считать ФОТ в процентах от выручки и экономить на обучении.</p></div></div>
+            <div class="reason"><div class="reason-body"><div class="reason-title">Аренда</div><p>На старте безопаснее процент от выручки, а не фикс. Риски в договоре: индексация без потолка, срок меньше 5 лет, отсутствие арендных каникул. Правило жёсткое: <strong>больше 15% от реальной выручки — и модель не сойдётся.</strong></p></div></div>
+          </div>
+
+          <p class="eyebrow">Риск</p>
+          <h3 class="sec-head">Что если расходы уплывут</h3>
+          <p>Чтобы вы прочувствовали цену процента — три реальных сценария потерь за год:</p>
+          <ol class="paths">
+            <li><span class="path-n">·</span><div><strong>Food cost +5%</strong> (с 28 до 33%) — минус 1,5 млн в год.</div></li>
+            <li><span class="path-n">·</span><div><strong>ФОТ +5%</strong> (с 30 до 35%) — минус 1,5 млн в год.</div></li>
+            <li><span class="path-n">·</span><div><strong>Аренда +6%</strong> (с 12 до 18%) — минус 1,8 млн в год.</div></li>
+          </ol>
+
+          <div class="closing">
+            <p>И последнее — <strong>подушка безопасности минимум на 3 месяца расходов.</strong> Ровно столько ресторан разгоняется: месяц учится команда, на втором приходят постоянники, на третьем выходим к точке безубыточности.</p>
+            <p class="closing-go">Дальше — маркетинг.</p>
+          </div>
+        </div>`
+      },
+      {
+        id: 4, num: '03', label: 'Урок 03',
+        title: 'Команда: ДНК ресторана',
         duration: '31 мин',
         free: false,
         description: 'Строим команду мечты: структура, философия, найм ключевых позиций и 7 ошибок, которых нужно избежать.',
@@ -1033,7 +1126,7 @@
           <div class="lesson-intro">
             <div class="intro-meta">
               <span class="intro-chip"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ~7 мин чтения</span>
-              <span class="intro-chip intro-chip-soft">Урок 3 из 5</span>
+              <span class="intro-chip intro-chip-soft">Урок 03 из 04</span>
             </div>
             <p class="intro-sum"><strong>В этом уроке:</strong> философия команды, кто входит в ядро, сколько людей нужно, в каком порядке нанимать и семь ошибок, которые стоят миллионы.</p>
           </div>
@@ -1120,101 +1213,8 @@
         </div>`
       },
       {
-        id: 4,
-        title: 'Финансы и экономика',
-        duration: '28 мин',
-        free: false,
-        description: 'Цифры, которые решают: стартовые вложения, операционные расходы, food cost и подушка безопасности.',
-        conspect: `<p class="con-intro">Главное из урока — экономика, которая не даёт уйти в минус.</p>
-          <ol class="con-points">
-            <li><b>Рынок жёсткий.</b> ~35–40% ресторанов закрываются в первые два года, половина работает в ноль. Три причины провала: концепт, экономика, реализация.</li>
-            <li><b>Целевая рентабельность — 17%</b> (средняя по ЭПЛ за 6 лет). Ресторан на 60 мест приносит ~425 тыс/мес и окупает 10 млн вложений примерно за 2 года.</li>
-            <li><b>Стартовые вложения:</b> кофейня 3–5 млн, кафе 5–20 млн, ресторан 15–100 млн. К любой смете закладывайте +20% резерва.</li>
-            <li><b>Нормативы расходов:</b> food cost 25–30%, ФОТ 22–35%, аренда 8–15%. Аренда выше 15% — модель не сойдётся.</li>
-            <li><b>Подушка безопасности — минимум 3 месяца расходов:</b> ровно столько ресторан разгоняется до точки безубыточности.</li>
-          </ol>
-          <p class="con-tag">Запомнить: food cost +5% — это минус ~1,5 млн в год. В экономике ресторана мелочей не бывает.</p>`,
-        article: `<div class="lesson-article">
-          <div class="lesson-intro">
-            <div class="intro-meta">
-              <span class="intro-chip"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ~7 мин чтения</span>
-              <span class="intro-chip intro-chip-soft">Урок 4 из 5</span>
-            </div>
-            <p class="intro-sum"><strong>В этом уроке:</strong> почему рестораны закрываются, что такое рентабельность 17%, сколько нужно на старт, нормативы расходов и какая подушка спасает на разгоне.</p>
-          </div>
-          <p class="lead">Скажу честно и сразу: около 35–40% ресторанов закрываются в первые два года. Ещё примерно половина работает плюс-минус в ноль.</p>
-          <p>Звучит страшно, но за этими цифрами всего три причины провала: ошибка с концептом, плохо просчитанная экономика и ошибки на этапе реализации. Концепцию мы разобрали. Сегодня — про деньги, чтобы вы оказались не в тех 40%, а в тех, кто зарабатывает.</p>
-
-          <div class="stat-grid">
-            <div class="stat-box"><span class="stat-num">35–40%</span><span class="stat-cap">закрываются в первые 2 года</span></div>
-            <div class="stat-box"><span class="stat-num">17%</span><span class="stat-cap">целевая рентабельность (норма ЭПЛ)</span></div>
-            <div class="stat-box"><span class="stat-num">~2 года</span><span class="stat-cap">окупаемость при вложениях 10 млн</span></div>
-            <div class="stat-box"><span class="stat-num">+20%</span><span class="stat-cap">резерв к любой смете</span></div>
-          </div>
-
-          <p class="eyebrow">Метрика</p>
-          <h3 class="sec-head">Рентабельность — главное число</h3>
-          <p>Рентабельность — это процент прибыли от выручки. Наш ориентир — <strong>17%</strong>: столько в среднем дают рестораны ЭПЛ на дистанции шести лет.</p>
-          <div class="nastya-note">
-            <span class="note-label">Пример на цифрах</span>
-            <p>Ресторан на 60 мест, casual dining. Оборачиваемость 1,3 раза в день, загрузка 55%, средний чек 1 900 руб. — это выручка около 2,5 млн в месяц. При рентабельности 17% прибыль — 425 тыс/мес, или 5,1 млн в год. Вложили 10 млн — окупитесь примерно за 23 месяца. А как актив такой ресторан стоит уже 10–25 млн.</p>
-          </div>
-
-          <p class="eyebrow">Вложения</p>
-          <h3 class="sec-head">Сколько нужно на старт</h3>
-          <div class="res-list">
-            <div class="res-item"><span class="res-n">·</span><div><strong>Кофейня / корнер</strong><span>3–5 млн рублей</span></div></div>
-            <div class="res-item"><span class="res-n">·</span><div><strong>Кафе, фудкорт</strong><span>5–20 млн рублей</span></div></div>
-            <div class="res-item"><span class="res-n">·</span><div><strong>Ресторан полного цикла</strong><span>15–100 млн рублей</span></div></div>
-            <div class="res-item"><span class="res-n">·</span><div><strong>Правило резерва</strong><span>+20% к любой смете</span></div></div>
-          </div>
-          <p class="eyebrow">Локация</p>
-          <h3 class="sec-head">Место решает почти всё</h3>
-          <p>Локация определяет трафик, выручку, средний чек, скорость разгона и даже размер маркетинга. Ошибиться здесь — дорого, потому что переехать ресторан почти невозможно. Что смотреть:</p>
-          <div class="res-list">
-            <div class="res-item"><span class="res-n">·</span><div><strong>Тип трафика</strong><span>жители, офисы, туристы</span></div></div>
-            <div class="res-item"><span class="res-n">·</span><div><strong>Время активности</strong><span>утро, день или вечер</span></div></div>
-            <div class="res-item"><span class="res-n">·</span><div><strong>Удобство захода</strong><span>вход, витрина, парковка</span></div></div>
-            <div class="res-item"><span class="res-n">·</span><div><strong>Аренда vs трафик</strong><span>сходится ли экономика</span></div></div>
-          </div>
-          <p>Главная ошибка — оценивать локацию по ощущениям и смотреть поток один раз. Считайте по фактам, в разное время, и не путайте «мимо ходят люди» с «мимо ходит мой гость».</p>
-
-          <p class="eyebrow">Расходы</p>
-          <h3 class="sec-head">Куда уходят деньги</h3>
-          <p>Здоровая модель укладывается в эти нормативы — отсюда и берутся заветные 17% прибыли:</p>
-          <div class="res-list">
-            <div class="res-item"><span class="res-n">·</span><div><strong>Food cost</strong><span>25–30% от выручки</span></div></div>
-            <div class="res-item"><span class="res-n">·</span><div><strong>ФОТ</strong><span>22–35%</span></div></div>
-            <div class="res-item"><span class="res-n">·</span><div><strong>Аренда</strong><span>8–15%</span></div></div>
-            <div class="res-item"><span class="res-n">·</span><div><strong>Коммуналка</strong><span>3–6%</span></div></div>
-            <div class="res-item"><span class="res-n">·</span><div><strong>Операционка</strong><span>2–4%</span></div></div>
-            <div class="res-item"><span class="res-n">·</span><div><strong>Маркетинг</strong><span>3–7%</span></div></div>
-          </div>
-          <p>Три самые тяжёлые статьи — food cost, ФОТ и аренда — держат всю экономику. Разберём, как ими управлять:</p>
-          <div class="reasons">
-            <div class="reason"><div class="reason-body"><div class="reason-title">Food cost</div><p>Себестоимость продуктов делим на цену блюда и умножаем на 100%. Складывается из закупочных цен, потерь при хранении и обрезке, ошибок кухни и списаний. Контроль: техкарты как закон, ABC-анализ меню раз в квартал, 2–3 поставщика на каждую группу и выборочная взвеска порций.</p></div></div>
-            <div class="reason"><div class="reason-body"><div class="reason-title">ФОТ</div><p>Норма — 22–35% в зависимости от формата. Главные ошибки: нанимать «под настроение», а не под загрузку, не считать ФОТ в процентах от выручки и экономить на обучении.</p></div></div>
-            <div class="reason"><div class="reason-body"><div class="reason-title">Аренда</div><p>На старте безопаснее процент от выручки, а не фикс. Риски в договоре: индексация без потолка, срок меньше 5 лет, отсутствие арендных каникул. Правило жёсткое: <strong>больше 15% от реальной выручки — и модель не сойдётся.</strong></p></div></div>
-          </div>
-
-          <p class="eyebrow">Риск</p>
-          <h3 class="sec-head">Что если расходы уплывут</h3>
-          <p>Чтобы вы прочувствовали цену процента — три реальных сценария потерь за год:</p>
-          <ol class="paths">
-            <li><span class="path-n">·</span><div><strong>Food cost +5%</strong> (с 28 до 33%) — минус 1,5 млн в год.</div></li>
-            <li><span class="path-n">·</span><div><strong>ФОТ +5%</strong> (с 30 до 35%) — минус 1,5 млн в год.</div></li>
-            <li><span class="path-n">·</span><div><strong>Аренда +6%</strong> (с 12 до 18%) — минус 1,8 млн в год.</div></li>
-          </ol>
-
-          <div class="closing">
-            <p>И последнее — <strong>подушка безопасности минимум на 3 месяца расходов.</strong> Ровно столько ресторан разгоняется: месяц учится команда, на втором приходят постоянники, на третьем выходим к точке безубыточности.</p>
-            <p class="closing-go">Дальше — маркетинг.</p>
-          </div>
-        </div>`
-      },
-      {
-        id: 5,
-        title: 'Маркетинг и гости',
+        id: 5, num: '04', label: 'Урок 04',
+        title: 'Маркетинг: как сделать так, чтобы о вас говорили, к вам приходили и возвращались',
         duration: '26 мин',
         free: false,
         description: 'Маркетинг начинается с мечты: дизайн гостевого опыта, айдентика, каналы продвижения и метрики.',
@@ -1231,7 +1231,7 @@
           <div class="lesson-intro">
             <div class="intro-meta">
               <span class="intro-chip"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ~6 мин чтения</span>
-              <span class="intro-chip intro-chip-soft">Урок 5 из 5</span>
+              <span class="intro-chip intro-chip-soft">Урок 04 из 04</span>
             </div>
             <p class="intro-sum"><strong>В этом уроке:</strong> почему маркетинг начинается с мечты, как спроектировать гостевой опыт, что такое retention и как выбирать каналы и блогеров.</p>
           </div>
@@ -1319,38 +1319,15 @@
 
     // ===== RENDER SIDEBAR NAV =====
     function renderNav() {
-      // Пункт 0: квиз как первая часть курса
-      const quizItem = `
-        <button onclick="showQuiz()"
-          class="lesson-btn w-full text-left p-3 rounded-lg border-2 transition-all duration-200 hover:bg-gray-50 ${onQuiz ? 'active border-primary bg-white' : 'border-transparent'} ${quizPassed ? 'completed' : ''}">
-          <div class="flex items-start gap-3">
-            <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold mt-0.5 ${quizPassed ? 'bg-epl-dark text-white' : onQuiz ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'}">
-              ${quizPassed ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : '★'}
-            </div>
-            <div class="flex-1 min-w-0">
-              <p class="text-sm font-semibold text-gray-800 leading-snug">С чего начать</p>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-xs text-gray-400">30 сек</span>
-                <span class="text-[10px] font-bold text-primary border border-primary/40 px-1.5 py-0.5 rounded">Первая часть</span>
-              </div>
-            </div>
-            <div class="flex-shrink-0 mt-1">
-              ${quizPassed
-                ? '<svg class="w-5 h-5 text-epl-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
-                : '<svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>'}
-            </div>
-          </div>
-        </button>`;
-      lessonNav.innerHTML = quizItem + lessons.map((l, i) => {
-        const gateLock = (i === 0 && !quizPassed);
-        const isActive = i === currentLesson && !gateLock && !onQuiz;
+      lessonNav.innerHTML = lessons.map((l, i) => {
+        const isActive = i === currentLesson;
         const isCompleted = completed.has(i);
         return `
           <button onclick="goToLesson(${i})"
             class="lesson-btn w-full text-left p-3 rounded-lg border-2 transition-all duration-200 hover:bg-gray-50 ${isActive ? 'active border-primary bg-white' : 'border-transparent'} ${isCompleted ? 'completed' : ''}">
             <div class="flex items-start gap-3">
               <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold mt-0.5 ${isCompleted ? 'bg-epl-dark text-white' : isActive ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'}">
-                ${isCompleted ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : i + 1}
+                ${isCompleted ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : l.num}
               </div>
               <div class="flex-1 min-w-0">
                 <p class="text-sm font-semibold ${!l.free && !courseUnlocked && !isActive && !isCompleted ? 'text-gray-400' : 'text-gray-800'} leading-snug">${l.title}</p>
@@ -1361,9 +1338,7 @@
               </div>
               <!-- Lock / Play icon -->
               <div class="flex-shrink-0 mt-1">
-                ${gateLock
-                  ? '<svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>'
-                  : isCompleted
+                ${isCompleted
                   ? '<svg class="w-5 h-5 text-epl-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
                   : isActive
                     ? '<svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>'
@@ -1379,13 +1354,6 @@
 
     // ===== RENDER LESSON CONTENT =====
     function renderLesson() {
-      // квиз = первая часть курса
-      if (onQuiz) {
-        lessonContainer.innerHTML = renderQuizGate();
-        headerTitle.textContent = 'С чего начать';
-        headerCounter.textContent = 'Первая часть курса';
-        return;
-      }
       const l = lessons[currentLesson];
       const i = currentLesson;
       const isCompleted = completed.has(i);
@@ -1408,7 +1376,7 @@
         <!-- Video hero -->
         <div class="aspect-video bg-epl-dark rounded-lg overflow-hidden relative group mb-7 shadow-lg cursor-pointer max-w-[860px] mx-auto video-hero">
           <img src="https://biz-course-journey.lovable.app/assets/speaker-anastasia-CnKjk4OH.jpg"
-               alt="Анастасия Анциферова ведёт урок ${l.id}"
+               alt="Анастасия Анциферова, ${l.label}"
                class="w-full h-full object-cover object-center">
           <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.18) 32%, rgba(0,0,0,0) 58%);"></div>
           <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-200"></div>
@@ -1422,13 +1390,13 @@
               <p class="text-white font-bold text-base leading-tight">Анастасия Анциферова</p>
               <p class="text-white/70 text-xs mt-0.5">Основатель ресторанной группы «Это по любви»</p>
             </div>
-            <span class="text-white/90 text-sm font-semibold whitespace-nowrap">Урок ${l.id} · ${fmt.video.min}</span>
+            <span class="text-white/90 text-sm font-semibold whitespace-nowrap">${l.label} · ${fmt.video.min}</span>
           </div>
         </div>
 
         <!-- Lesson header -->
         <div class="mb-6 max-w-[660px] mx-auto">
-          <p class="text-sm font-medium text-gray-400 mb-1.5">Урок ${l.id}</p>
+          <p class="text-sm font-medium text-gray-400 mb-1.5">${l.label}</p>
           <h1 class="text-2xl md:text-3xl font-bold text-gray-900 leading-tight">${l.title}</h1>
           <p class="text-gray-500 mt-3 leading-relaxed">${l.description}</p>
         </div>
@@ -1503,14 +1471,14 @@
       headerPercent.textContent = pct + '%';
       sidebarProgress.style.width = pct + '%';
       sidebarPercent.textContent = pct + '%';
-      sidebarCounter.textContent = count + ' из 5 уроков завершено';
+      sidebarCounter.textContent = count + ' из ' + lessons.length + ' уроков пройдено';
     }
 
     // ===== UPDATE HEADER =====
     function updateHeader() {
       const l = lessons[currentLesson];
       headerTitle.textContent = l.title;
-      headerCounter.textContent = 'Урок ' + l.id + ' из 5';
+      headerCounter.textContent = l.num === '00' ? 'Вводный урок · открытый доступ' : l.label + ' из 04';
     }
 
     // после отрисовки урока обновляем плавающее оглавление
@@ -1519,17 +1487,11 @@
 
     // ===== ACTIONS =====
     function goToLesson(index) {
-      // первый урок заперт квизом: пока не пройден — отправляем на квиз
-      if (index === 0 && !quizPassed) {
-        showQuiz();
-        return;
-      }
       const lesson = lessons[index];
       if (!lesson.free && !courseUnlocked) {
         showPayModal();
         return;
       }
-      onQuiz = false;
       currentLesson = index;
       renderNav();
       renderLesson();
@@ -1606,11 +1568,7 @@
       renderLesson();
     }
 
-    // ===== КВИЗ = ПЕРВАЯ ЧАСТЬ КУРСА (пункт в программе; уроки под замком до прохождения) =====
-    let quizPassed = false;
-    try { quizPassed = !!localStorage.getItem('eplGate'); } catch(e){}
-    // профи вернулся со страницы экспертизы (?from=pro) → сразу к уроку, не показываем квиз заново
-    try { if (new URLSearchParams(location.search).get('from') === 'pro') { localStorage.setItem('eplGate','pro'); quizPassed = true; } } catch(e){}
+    // Вход: сразу вводный урок, без квиза (исходник входного квиза: архив/course-до-ТЗ2-вход-и-навигация-2026-12-13.html)
     // ===== РЕЖИМ АДМИНА: ?admin=1 открывает все уроки без квиза и оплаты (запоминается), ?admin=0 выключает =====
     let isAdmin = false;
     try {
@@ -1620,7 +1578,7 @@
       isAdmin = localStorage.getItem('eplAdmin') === '1';
     } catch(e){}
     if (isAdmin) {
-      quizPassed = true; courseUnlocked = true;
+      courseUnlocked = true;
       document.addEventListener('DOMContentLoaded', () => {
         const b = document.createElement('a');
         b.href = '?admin=0'; b.textContent = 'Режим админа · выключить';
@@ -1628,64 +1586,6 @@
         document.body.appendChild(b);
       });
     }
-    let onQuiz = !quizPassed; // при заходе показываем квиз, если ещё не пройден
-
-    function showQuiz() {
-      onQuiz = true;
-      renderNav();
-      renderLesson();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (window.innerWidth < 1024) closeSidebar();
-    }
-
-    function renderQuizGate() {
-      const arrow = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-      const sprout = '<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M12 12c0-3-2.2-5.2-5.2-5.2C6.8 9.8 8.8 12 12 12z"/><path d="M12 12c0-3.5 2.4-5.7 5.4-5.7C17.4 9.9 15 12 12 12z"/></svg>';
-      const chef = '<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 15h10v3a2 2 0 01-2 2H9a2 2 0 01-2-2v-3z"/><path d="M7 15a3.6 3.6 0 01-1-7 3.8 3.8 0 016-2.6A3.8 3.8 0 0118 8a3.6 3.6 0 01-1 7"/><path d="M9.5 15v3.5M14.5 15v3.5"/></svg>';
-      const pf = "font-family:Onest,sans-serif;font-weight:700;letter-spacing:-.01em";
-      const sr = "font-family:'Source Serif 4',Georgia,serif";
-      return `
-      <div class="max-w-2xl mx-auto text-center py-4">
-        <span class="inline-flex items-center gap-2 bg-white text-primary font-bold text-[11px] uppercase tracking-[0.15em] px-4 py-2 rounded-full mb-7 border border-primary/30">
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1a5 5 0 00-5 5v3H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2h-1V6a5 5 0 00-5-5zm3 8H9V6a3 3 0 016 0v3z"/></svg>
-          Первая часть · 2 минуты
-        </span>
-        <p class="text-gray-400 text-sm font-bold uppercase tracking-[0.14em] mb-4">Вопрос 1</p>
-        <h1 class="text-3xl sm:text-4xl mb-10 text-gray-900 max-w-xl mx-auto leading-tight" style="${pf}">У вас уже есть заведение или опыт в общепите?</h1>
-        <div class="flex flex-col gap-4 max-w-md mx-auto text-left">
-          <button onclick="gatePick('novice')"
-            class="group flex items-center gap-4 bg-white rounded-lg p-5 border-2 border-gray-100 hover:border-primary hover:bg-[#F7F5F4] transition-all duration-200">
-            <span class="w-11 h-11 rounded bg-[#F7F5F4] text-primary flex items-center justify-center flex-shrink-0">${sprout}</span>
-            <span class="flex-1">
-              <span class="block font-semibold text-lg text-gray-900">Нет, только присматриваюсь</span>
-              <span class="block text-sm text-gray-500">Заведения и опыта пока нет</span>
-            </span>
-            <span class="text-gray-300 group-hover:text-primary group-hover:translate-x-1 transition-all">${arrow}</span>
-          </button>
-          <button onclick="gatePick('pro')"
-            class="group flex items-center gap-4 bg-white rounded-lg p-5 border-2 border-gray-100 hover:border-epl-dark hover:bg-gray-50 transition-all duration-200">
-            <span class="w-11 h-11 rounded bg-epl-dark text-epl-gold flex items-center justify-center flex-shrink-0">${chef}</span>
-            <span class="flex-1">
-              <span class="block font-semibold text-lg text-gray-900">Да, есть заведение или опыт</span>
-              <span class="block text-sm text-gray-500">Уже работаю в индустрии</span>
-            </span>
-            <span class="text-gray-300 group-hover:text-epl-dark group-hover:translate-x-1 transition-all">${arrow}</span>
-          </button>
-        </div>
-      </div>`;
-    }
-
-    function gatePick(who) {
-      try { localStorage.setItem('eplGate', who); } catch(e){}
-      if (who === 'pro') {
-        // профи → страница экспертизы ЭПЛ (листает, греется), в конце квиз про его модель → Zoom
-        window.location.href = 'consulting.html';
-      } else {
-        // новичок → свой квиз (навигатор); в конце вернёт в курс и откроет первый урок
-        window.location.href = 'quiz/quiz_navigator_v8_final.html';
-      }
-    }
-
     // ===== ПЛАВАЮЩЕЕ ОГЛАВЛЕНИЕ =====
     function buildToc(){
       const src = document.querySelector('.art-toc');
