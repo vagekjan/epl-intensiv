@@ -304,6 +304,29 @@
     .offers-main .off-title { font-size: 17px; }
     .offers-main .off-price { font-size: 28px; }
     .offers-main .off-btn { padding: .85rem .5rem; font-size: 15px; }
+
+    /* ===== ТЗ4: следующий шаг после вводного урока ===== */
+    .nstep { font-family: Onest, sans-serif; background: #fff; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid #DEDBD9; }
+    .ns-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #ED1C24; margin: 0 0 .7rem; }
+    .ns-title { font-size: clamp(1.55rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; color: #1A1A1A; margin: 0 0 .9rem; max-width: 22ch; }
+    .ns-text { font-size: 1.02rem; line-height: 1.6; color: #3C3C43; margin: 0 0 1.6rem; max-width: 60ch; }
+    .ns-list { list-style: none; margin: 0 0 1.8rem; padding: 0; border-top: 1px solid #EBE8E6; }
+    .ns-list li { display: flex; align-items: baseline; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid #EBE8E6; font-size: 1rem; font-weight: 500; color: #1A1A1A; line-height: 1.4; }
+    .ns-n { flex-shrink: 0; width: 1.6rem; font-size: .9rem; font-weight: 700; color: #ED1C24; font-variant-numeric: tabular-nums; }
+    .ns-buy { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .ns-price { font-size: 2rem; font-weight: 700; letter-spacing: -.02em; color: #1A1A1A; margin: 0; line-height: 1; }
+    .ns-btn { background: #ED1C24; color: #fff; border: 0; border-radius: 4px; padding: 1rem 2rem; font: 600 1rem/1.2 Onest, sans-serif; cursor: pointer; transition: background .15s; white-space: nowrap; }
+    .ns-btn:hover { background: #C4141B; }
+    .ns-btn:focus-visible, .nc-link:focus-visible { outline: 2px solid #ED1C24; outline-offset: 3px; }
+    .ncons { font-family: Onest, sans-serif; margin-top: 3.5rem; padding: 2.2rem 0 1rem; border-top: 1px solid #EBE8E6; }
+    .nc-title { font-size: 1.15rem; font-weight: 600; color: #1A1A1A; margin: 0 0 .5rem; line-height: 1.3; }
+    .nc-text { font-size: .95rem; line-height: 1.6; color: #5F5C5A; margin: 0 0 .9rem; max-width: 62ch; }
+    .nc-link { font-size: .95rem; font-weight: 600; color: #1A1A1A; text-decoration: none; border-bottom: 1px solid #DEDBD9; padding-bottom: 2px; transition: color .15s, border-color .15s; }
+    .nc-link:hover { color: #ED1C24; border-color: #ED1C24; }
+    @media (max-width: 560px) {
+      .ns-buy { flex-direction: column; align-items: stretch; gap: .9rem; }
+      .ns-btn { width: 100%; }
+    }
   </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -1443,6 +1466,7 @@
           </div>
         </div>` : ''}
 
+        ${(l.free && !courseUnlocked) ? renderNextStep() : `
         <!-- Complete button -->
         <div class="max-w-[660px] mx-auto mb-8 flex justify-center">
           <button onclick="toggleComplete(${i})" id="completeBtn"
@@ -1468,7 +1492,31 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>`}
         </div>
+        `}
       `;
+    }
+
+    // ===== ТЗ4: следующий шаг после вводного урока (до покупки) =====
+    function renderNextStep() {
+      const items = lessons.filter(x => !x.free).map(x => `
+            <li><span class="ns-n">${x.num}</span><span>${x.navTitle || x.title}</span></li>`).join('');
+      return `
+        <section class="nstep max-w-[860px] mx-auto" aria-labelledby="nsTitle">
+          <p class="ns-eyebrow">Ваш следующий шаг</p>
+          <h2 id="nsTitle" class="ns-title">От общего понимания к конкретным решениям</h2>
+          <p class="ns-text">Теперь, когда вы познакомились с устройством ресторанного бизнеса, предлагаю разобраться глубже в каждой из его составляющих.</p>
+          <ol class="ns-list">${items}
+          </ol>
+          <div class="ns-buy">
+            <p class="ns-price">9&nbsp;900&nbsp;₽</p>
+            <button type="button" class="ns-btn" onclick="showPayModal()">Получить полный доступ</button>
+          </div>
+        </section>
+        <section class="ncons max-w-[860px] mx-auto">
+          <h3 class="nc-title">Уже готовы к реализации своего проекта?</h3>
+          <p class="nc-text">Если вы планируете открытие ресторана или хотите вывести действующий бизнес на новый уровень, познакомьтесь с возможностями профессиональной поддержки нашей ресторанной команды.</p>
+          <a class="nc-link" href="consulting.html">Подробнее о консалтинге →</a>
+        </section>`;
     }
 
     // ===== КОММЕРЧЕСКИЕ БЛОКИ (боковое меню + основная область на мобильных) =====
@@ -1488,7 +1536,8 @@
           <p class="off-sub">Профессиональная поддержка в открытии и развитии ресторана.</p>
           <span class="off-link">Подробнее →</span>
         </a>`;
-      document.querySelectorAll('[data-offers]').forEach(el => { el.innerHTML = full + cons; });
+      document.querySelectorAll('.offers-side').forEach(el => { el.innerHTML = full + cons; });
+      document.querySelectorAll('.offers-main').forEach(el => { el.innerHTML = courseUnlocked ? cons : ''; el.hidden = !courseUnlocked; });
     }
 
     // ===== UPDATE PROGRESS =====
