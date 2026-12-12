@@ -327,6 +327,29 @@
       .ns-buy { flex-direction: column; align-items: stretch; gap: .9rem; }
       .ns-btn { width: 100%; }
     }
+
+    /* ===== ТЗ5: два сценария после вводного урока ===== */
+    .paths { font-family: Onest, sans-serif; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid #DEDBD9; }
+    .paths-title { font-size: clamp(1.45rem, 2.4vw, 1.9rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: #1A1A1A; margin: 0 0 1.4rem; }
+    .paths-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .path { display: flex; flex-direction: column; border-radius: 8px; padding: 1.5rem 1.5rem 1.5rem; }
+    .path-learn { background: #fff; border: 1px solid #DEDBD9; }
+    .path-cons { background: #F7F5F4; border: 1px solid #F7F5F4; }
+    .path-h { font-size: 1.12rem; font-weight: 600; line-height: 1.3; color: #1A1A1A; margin: 0 0 .5rem; }
+    .path-p { font-size: .95rem; line-height: 1.55; color: #5F5C5A; margin: 0; }
+    .path-price { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; color: #1A1A1A; margin: 1.1rem 0 0; line-height: 1; }
+    .path-btn { margin-top: auto; display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 1.2rem; border-radius: 4px; font: 600 .98rem/1 Onest, sans-serif; text-decoration: none; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+    .path .path-p + .path-btn, .path .path-price + .path-btn { }
+    .path-learn .path-price { margin-bottom: 1.25rem; }
+    .path-cons .path-p { margin-bottom: 1.25rem; }
+    .path-btn-red { background: #ED1C24; color: #fff; border: 1px solid #ED1C24; }
+    .path-btn-red:hover { background: #C4141B; border-color: #C4141B; }
+    .path-btn-line { background: #fff; color: #1A1A1A; border: 1px solid #1A1A1A; }
+    .path-btn-line:hover { background: #1A1A1A; color: #fff; }
+    .path-btn:focus-visible { outline: 2px solid #ED1C24; outline-offset: 3px; }
+    .off-full .off-title { margin-bottom: 0; }
+    .off-full .off-price { margin-top: .5rem; }
+    @media (max-width: 640px) { .paths-grid { grid-template-columns: 1fr; } .path-btn { margin-top: 1.25rem; } .path-learn .path-price, .path-cons .path-p { margin-bottom: 0; } }
   </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -1498,46 +1521,35 @@
 
     // ===== ТЗ4: следующий шаг после вводного урока (до покупки) =====
     function renderNextStep() {
-      const items = lessons.filter(x => !x.free).map(x => `
-            <li><span class="ns-n">${x.num}</span><span>${x.navTitle || x.title}</span></li>`).join('');
       return `
-        <section class="nstep max-w-[860px] mx-auto" aria-labelledby="nsTitle">
-          <p class="ns-eyebrow">Ваш следующий шаг</p>
-          <h2 id="nsTitle" class="ns-title">От общего понимания к конкретным решениям</h2>
-          <p class="ns-text">Теперь, когда вы познакомились с устройством ресторанного бизнеса, предлагаю разобраться глубже в каждой из его составляющих.</p>
-          <ol class="ns-list">${items}
-          </ol>
-          <div class="ns-buy">
-            <p class="ns-price">9&nbsp;900&nbsp;₽</p>
-            <button type="button" class="ns-btn" onclick="showPayModal()">Получить полный доступ</button>
+        <section class="paths max-w-[860px] mx-auto" aria-labelledby="pathsTitle">
+          <h2 id="pathsTitle" class="paths-title">У каждого свой путь в ресторанный бизнес</h2>
+          <div class="paths-grid">
+            <div class="path path-learn">
+              <h3 class="path-h">Хочу глубже разобраться в ресторанном бизнесе</h3>
+              <p class="path-p">Продолжите обучение на четырёх основных уроках интенсива.</p>
+              <p class="path-price">9&nbsp;900&nbsp;₽</p>
+              <button type="button" class="path-btn path-btn-red" onclick="showPayModal()">Продолжить обучение</button>
+            </div>
+            <div class="path path-cons">
+              <h3 class="path-h">Хочу обсудить свой ресторанный проект</h3>
+              <p class="path-p">Познакомьтесь с возможностями нашей команды в открытии и развитии ресторанов.</p>
+              <a class="path-btn path-btn-line" href="consulting.html">Подробнее о консалтинге</a>
+            </div>
           </div>
-        </section>
-        <section class="ncons max-w-[860px] mx-auto">
-          <h3 class="nc-title">Уже готовы к реализации своего проекта?</h3>
-          <p class="nc-text">Если вы планируете открытие ресторана или хотите вывести действующий бизнес на новый уровень, познакомьтесь с возможностями профессиональной поддержки нашей ресторанной команды.</p>
-          <a class="nc-link" href="consulting.html">Подробнее о консалтинге →</a>
         </section>`;
     }
 
-    // ===== КОММЕРЧЕСКИЕ БЛОКИ (боковое меню + основная область на мобильных) =====
+    // ===== КОММЕРЧЕСКИЙ БЛОК В БОКОВОМ МЕНЮ (только до покупки) =====
     function renderOffers() {
       const full = courseUnlocked ? '' : `
         <div class="off-full">
-          <p class="off-eyebrow">Полный интенсив</p>
-          <p class="off-title">Продолжите обучение</p>
-          <p class="off-sub">Доступ ко всем урокам интенсива</p>
+          <p class="off-title">Полный интенсив</p>
           <p class="off-price">9&nbsp;900&nbsp;₽</p>
           <button type="button" class="off-btn" onclick="showPayModal()">Получить полный доступ</button>
         </div>`;
-      const cons = `
-        <a class="off-cons" href="consulting.html">
-          <p class="off-eyebrow">Ваш ресторанный проект</p>
-          <p class="off-title">Ресторанный консалтинг</p>
-          <p class="off-sub">Профессиональная поддержка в открытии и развитии ресторана.</p>
-          <span class="off-link">Подробнее →</span>
-        </a>`;
-      document.querySelectorAll('.offers-side').forEach(el => { el.innerHTML = full + cons; });
-      document.querySelectorAll('.offers-main').forEach(el => { el.innerHTML = courseUnlocked ? cons : ''; el.hidden = !courseUnlocked; });
+      document.querySelectorAll('.offers-side').forEach(el => { el.innerHTML = full; el.hidden = courseUnlocked; });
+      document.querySelectorAll('.offers-main').forEach(el => { el.innerHTML = ''; el.hidden = true; });
     }
 
     // ===== UPDATE PROGRESS =====
