@@ -1548,7 +1548,13 @@
           <p class="off-price">9&nbsp;900&nbsp;₽</p>
           <button type="button" class="off-btn" onclick="showPayModal()">Получить полный доступ</button>
         </div>`;
-      document.querySelectorAll('.offers-side').forEach(el => { el.innerHTML = full; el.hidden = courseUnlocked; });
+      const cons = `
+    <a class="off-cons" href="consulting.html">
+      <p class="off-title">Хотите сразу применить наш опыт в своём бизнесе?</p>
+      <p class="off-sub">Подключите нашу команду к открытию или развитию вашего ресторана.</p>
+      <span class="off-link">Подробнее о консалтинге →</span>
+    </a>`;
+      document.querySelectorAll('.offers-side').forEach(el => { el.innerHTML = full + cons; el.hidden = false; });
       document.querySelectorAll('.offers-main').forEach(el => { el.innerHTML = ''; el.hidden = true; });
     }
 
