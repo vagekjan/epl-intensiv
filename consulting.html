@@ -274,6 +274,23 @@ footer{background:var(--ink)}
 .prt-logo img{width:auto;max-width:100%;display:block}
 .prt-i p{font-size:16px;line-height:1.55;color:#5F5C5A;margin:0;max-width:22em}
 @media(max-width:700px){.prt{padding-top:48px}.prt-g{grid-template-columns:1fr}.prt-i,.prt-i:nth-child(n){padding:20px 0;border-left:0;border-top:1px solid #EBE8E6}.prt-i:first-child{border-top:0;padding-top:0}.prt-logo{height:36px;margin-bottom:12px}}
+#vmeste{padding-top:104px}
+.fm-h{margin:0 0 40px}
+@media(max-width:1000px){#vmeste{padding-top:72px}}
+.fmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;gap:0 20px}
+.fm{grid-row:span 4;display:grid;grid-template-rows:subgrid;border:1px solid #DEDBD9;background:#fff;padding:32px 28px 28px}
+.fm h3{font-size:24px;line-height:1.2;font-weight:700;color:#1A1A1A;margin:0;padding-bottom:16px;border-bottom:1px solid #EBE8E6}
+.fm-f{font-size:17px;line-height:1.4;font-weight:500;color:#1A1A1A;margin:16px 0 10px}
+.fm-d{font-size:16px;line-height:1.55;color:#5F5C5A;margin:0 0 24px}
+.fm-btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:50px;padding:0 24px;border:1px solid #1A1A1A;background:#fff;color:#1A1A1A;font-size:16px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.fm-btn:hover,.fm-btn:focus-visible{background:#ED1C24;color:#fff;border-color:#ED1C24}
+.fm .fm-btn{width:100%}
+.b2b{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:20px;background:#F7F5F4;padding:28px 32px}
+.b2b h3{font-size:20px;line-height:1.25;font-weight:700;color:#1A1A1A;margin:0 0 6px}
+.b2b p{font-size:16px;line-height:1.55;color:#5F5C5A;margin:0;max-width:40em}
+.b2b .fm-btn{flex:0 0 260px}
+@media(max-width:900px){.fmg{grid-template-columns:1fr;grid-template-rows:none;gap:16px}.fm{grid-row:auto;display:flex;flex-direction:column}.fm-d{margin-bottom:20px}.b2b{flex-direction:column;align-items:stretch;gap:20px;margin-top:16px}.b2b .fm-btn{flex:none;width:100%}}
+@media(max-width:600px){.fm{padding:24px 20px}.fm h3{font-size:22px}.b2b{padding:24px 20px}}
 </style>
 </head>
 <body>
@@ -299,12 +316,7 @@ footer{background:var(--ink)}
 
 <section class="man"><div class="w"><p class="q">«Для нас еда это язык культуры. Мы верим, что вкус способен соединять города, регионы и людей»</p><p class="by">Философия «Это по любви групп»</p></div><div class="strip"><img src="assets/epl/web/p05_4.jpg" alt="Блюдо ЭПЛ" loading="lazy"><img src="assets/epl/web/p08_0.jpg" alt="Блюдо ЭПЛ" loading="lazy"><img src="assets/epl/web/p08_2.jpg" alt="Блюдо ЭПЛ" loading="lazy"><img src="assets/epl/web/p05_2.jpg" alt="Блюдо ЭПЛ" loading="lazy"><img src="assets/epl/web/p05_3.jpg" alt="Блюдо ЭПЛ" loading="lazy"><img src="assets/epl/web/p05_12.jpg" alt="Блюдо ЭПЛ" loading="lazy"></div></section>
 
-<section id="vmeste"><div class="w"><p class="k">Взаимодействие</p><h2>Как с нами работать</h2><div class="vz">
-<a href="#temy"><h3>Консалтинг</h3><p>Для действующих и новых заведений. Аудит концепции, отдельные консультации или сопровождение запуска.</p><span>Темы консалтинга</span></a>
-<a href="https://love.eplgroup.ru/franchise" target="_blank" rel="noopener"><h3>Франшиза</h3><p>Для тех, кто хочет открыть ресторан по готовой модели. Форматы Shavi и Dito.</p><span>Подробнее о франшизе</span></a>
-<a href="#razbor"><h3>Готовая еда для бизнеса</h3><p>Для ритейла, агрегаторов и сетей. Брендированные линейки и решения под ключ.</p><span>Обсудить поставки</span></a>
-<a href="#razbor"><h3>Партнёрство и инвестиции</h3><p>Для инвесторов и партнёров. Экспертиза и операционное управление с нашей стороны.</p><span>Обсудить партнёрство</span></a>
-</div></div></section>
+<section id="vmeste"><div class="w"><h2 class="fm-h">Выберите свой формат сотрудничества</h2><div class="fmg"><div class="fm"><h3>Консалтинг</h3><p class="fm-f">Ваш бизнес. Наша экспертиза.</p><p class="fm-d">Поможем открыть ресторан с&nbsp;нуля, повысить эффективность действующего бизнеса или подготовить его к&nbsp;масштабированию.</p><a class="fm-btn" href="#temy">О консалтинге</a></div><div class="fm"><h3>Франшизы</h3><p class="fm-f">Ваш бизнес. Наша модель.</p><p class="fm-d">Откройте ресторан на&nbsp;основе одной из&nbsp;наших действующих концепций: Shavi bistro или Dito Italiano.</p><a class="fm-btn" href="https://love.eplgroup.ru/franchise" target="_blank" rel="noopener">О франшизах</a></div><div class="fm"><h3>Партнёрство и инвестиции</h3><p class="fm-f">Ваши инвестиции. Наше управление.</p><p class="fm-d">Рассматриваем совместные ресторанные проекты с&nbsp;инвесторами, в&nbsp;которых наша команда может взять на&nbsp;себя операционное управление.</p><a class="fm-btn" href="#razbor" data-topic="Партнёрство и инвестиции">Обсудить партнёрство</a></div></div><div class="b2b"><div><h3>Готовая еда для бизнеса</h3><p>Производство готовой еды и&nbsp;разработка ассортиментных линеек для ритейла, агрегаторов и&nbsp;сетевых заказчиков.</p></div><a class="fm-btn" href="#razbor" data-topic="Готовая еда для бизнеса">Обсудить поставки</a></div></div></section>
 
 <section id="temy"><div class="w"><p class="k">Консалтинг</p><h2>8 тем, с которыми мы помогаем</h2><p class="lead2">Можно начать с одной темы или рассмотреть бизнес целиком.</p>
 <div class="tz"><div class="tl"><a href="#razbor" data-topic="Юнит-экономика"><i>01</i><b>Юнит-экономика</b><span class="d">рентабельность, фудкост, нормативы расходов, контроль затрат</span></a><a href="#razbor" data-topic="Бизнес-модель"><i>02</i><b>Бизнес-модель</b><span class="d">полный цикл, фабрика, бар, доставка, потенциал роста формата</span></a><a href="#razbor" data-topic="Концепция и меню"><i>03</i><b>Концепция и меню</b><span class="d">позиционирование, проработка меню, сезонные обновления</span></a><a href="#razbor" data-topic="Команда"><i>04</i><b>Команда</b><span class="d">ядро, порядок найма, мотивация, удержание сотрудников</span></a><a href="#razbor" data-topic="Маркетинг и гости"><i>05</i><b>Маркетинг и гости</b><span class="d">привлечение, возвращаемость, гостевой опыт, работа с блогерами</span></a><a href="#razbor" data-topic="Операционка"><i>06</i><b>Операционка</b><span class="d">процессы, контроль качества, автоматизация, закупки</span></a><a href="#razbor" data-topic="Масштабирование"><i>07</i><b>Масштабирование</b><span class="d">вторая точка, франшиза, производство, выход в другие города</span></a><a href="#razbor" data-topic="Антикризис"><i>08</i><b>Антикризис</b><span class="d">падение выручки, сложный запуск, приоритеты и порядок действий</span></a></div>
