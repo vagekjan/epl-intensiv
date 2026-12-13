@@ -323,6 +323,33 @@ footer{background:var(--ink)}
 .cf-s{font-size:18px;line-height:1.6;color:#5F5C5A;margin:0;max-width:44em}
 .cf-btn{display:inline-block;margin-top:24px;white-space:nowrap}
 @media(max-width:800px){.cf{padding:64px 0}.cf-l li{grid-template-columns:72px 1fr;column-gap:12px;padding:15px 0}.cf-bar{gap:3px}.cf-bar b{width:10px;height:5px}.cf-l i{font-size:17px}.cf-l h3{font-size:18px}.cf-end{margin-top:28px;padding:24px 20px}.cf-t{font-size:19px}.cf-s{font-size:16px}.cf-btn{display:block;text-align:center}}
+.lead-s{background:#fff;padding:96px 0}
+.lead-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}
+.lead-tx h2{margin:0 0 16px}.lead-tx p:not(.k){font-size:18px;line-height:1.6;color:#5F5C5A;margin:0;max-width:26em}
+.lf{display:flex;flex-direction:column;gap:20px}
+.lf-f{display:flex;flex-direction:column;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.lf-l{font-size:16px;font-weight:600;color:#1A1A1A;padding:0}
+.lf-opts{display:flex;flex-wrap:wrap;gap:8px}
+.lf-opt{cursor:pointer}.lf-opt input{position:absolute;opacity:0;pointer-events:none}
+.lf-opt span{display:block;padding:10px 14px;border:1px solid #DEDBD9;font-size:15px;line-height:1.2;color:#1A1A1A;transition:border-color .15s,color .15s,background-color .15s}
+.lf-opt:hover span{border-color:#1A1A1A}
+.lf-opt input:checked+span{border-color:#ED1C24;color:#ED1C24;background:#FFF5F5}
+.lf-opt input:focus-visible+span{outline:2px solid #ED1C24;outline-offset:2px}
+.lf input[type=text],.lf textarea{font:inherit;font-size:16px;color:#1A1A1A;border:1px solid #DEDBD9;background:#fff;padding:12px 14px;border-radius:0;width:100%;box-sizing:border-box;transition:border-color .15s}
+.lf textarea{resize:vertical;min-height:84px}
+.lf input[type=text]:focus,.lf textarea:focus{outline:0;border-color:#1A1A1A}
+.lf ::placeholder{color:#8A8683}
+.lf-err{display:none;font-size:14px;color:#ED1C24;margin:0}
+.lf-f.bad input{border-color:#ED1C24}.lf-f.bad .lf-err{display:block}
+.lf-ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:#5F5C5A;cursor:pointer}
+.lf-ck input{width:18px;height:18px;margin:1px 0 0;accent-color:#ED1C24;flex:0 0 auto}
+.lf-ck a{color:#1A1A1A;text-decoration:underline;text-underline-offset:2px}
+.lf-err-ck{margin-top:-12px}.lf-err-ck.show{display:block}
+.lf-btn{height:54px;width:100%;border:0;background:#ED1C24;color:#fff;font:inherit;font-size:17px;font-weight:600;cursor:pointer;transition:background-color .2s}
+.lf-btn:hover{background:#C4141B}
+.lf-note{font-size:14px;line-height:1.5;color:#5F5C5A;margin:-8px 0 0;text-align:center}
+.lf-proto{font-size:14px;line-height:1.5;color:#1A1A1A;background:#F5F4F2;padding:12px 14px;margin:0}
+@media(max-width:900px){.lead-s{padding:64px 0}.lead-g{grid-template-columns:1fr;gap:32px}}
 </style>
 </head>
 <body>
@@ -346,123 +373,20 @@ footer{background:var(--ink)}
 
 <section id="proekty"><div class="w"><p class="k">Портфель</p><h2>От одного кафе до ресторанной группы</h2><p class="lead2">В 2018 году мы открыли первое кафе в&nbsp;Йошкар-Оле. С&nbsp;тех пор выросли в&nbsp;ресторанную группу с&nbsp;собственным производством и&nbsp;присутствием в&nbsp;других регионах.</p><div class="tline"><div class="st"><img src="assets/epl/web/p15_1.jpg" alt="Интерьер кафе «Вася из Гуанчжоу»" loading="lazy" style="object-position:50% 45%"><span class="st-m" aria-hidden="true"></span><p class="st-y">2018</p><h3>Первый ресторан</h3><ul><li>Вася из Гуанчжоу</li></ul></div><div class="st"><img src="assets/epl/web/p05_7.jpg" alt="Авторские хинкали Shavi bistro" loading="lazy" style="object-position:50% 50%"><span class="st-m" aria-hidden="true"></span><p class="st-y">2020–2022</p><h3>Развитие концепций</h3><ul><li>Shavi bistro</li><li>Мука и Фартук</li><li>Dito Italiano</li></ul></div><div class="st"><img src="assets/epl/web/p20_11.jpg" alt="Собственное производство ресторанной группы" loading="lazy" style="object-position:50% 50%"><span class="st-m" aria-hidden="true"></span><p class="st-y">2023–2025</p><h3>Масштабирование</h3><ul><li>Фабрика-кухня</li><li>Кофейня «Мечта»</li><li>Бар ReLab</li><li>Dark kitchen</li></ul></div></div><p class="tl-out">За каждым из этих проектов стоят годы работы, экспериментов, ошибок и&nbsp;поиска решений. Сегодня мы готовы делиться этим опытом с&nbsp;другими предпринимателями.</p></div></section>
 
-<section id="vmeste"><svg class="fm-curve" viewBox="0 0 320 140" fill="none" aria-hidden="true"><path d="M318 32C250 62 150 120 92 124C40 128 30 96 60 62C82 38 104 20 120 6" stroke="#ED1C24" stroke-width="2" stroke-linecap="round"/></svg><div class="w"><h2 class="fm-h">Выберите свой формат сотрудничества</h2><div class="fmg"><div class="fm"><h3>Консалтинг</h3><p class="fm-f">Ваш бизнес.<br>Наша экспертиза.</p><p class="fm-d">Поможем открыть ресторан с&nbsp;нуля, повысить эффективность действующего бизнеса или подготовить его к&nbsp;масштабированию.</p><a class="fm-btn" href="#temy">О консалтинге</a></div><div class="fm"><h3>Франшизы</h3><p class="fm-f">Ваш бизнес.<br>Наша модель.</p><p class="fm-d">Откройте ресторан на&nbsp;основе одной из&nbsp;наших действующих концепций: Shavi bistro или Dito Italiano.</p><a class="fm-btn" href="https://love.eplgroup.ru/franchise" target="_blank" rel="noopener">О франшизах</a></div><div class="fm"><h3>Партнёрство и инвестиции</h3><p class="fm-f">Ваши инвестиции.<br>Наше управление.</p><p class="fm-d">Рассматриваем совместные ресторанные проекты с&nbsp;инвесторами, в&nbsp;которых наша команда может взять на&nbsp;себя операционное управление.</p><a class="fm-btn" href="#razbor" data-topic="Партнёрство и инвестиции">Обсудить партнёрство</a></div></div><div class="b2b"><div><h3>Готовая еда для бизнеса</h3><p>Производство готовой еды и&nbsp;разработка ассортиментных линеек для ритейла, агрегаторов и&nbsp;сетевых заказчиков.</p></div><a class="fm-btn" href="#razbor" data-topic="Готовая еда для бизнеса">Обсудить поставки</a></div></div></section>
+<section id="vmeste"><svg class="fm-curve" viewBox="0 0 320 140" fill="none" aria-hidden="true"><path d="M318 32C250 62 150 120 92 124C40 128 30 96 60 62C82 38 104 20 120 6" stroke="#ED1C24" stroke-width="2" stroke-linecap="round"/></svg><div class="w"><h2 class="fm-h">Выберите свой формат сотрудничества</h2><div class="fmg"><div class="fm"><h3>Консалтинг</h3><p class="fm-f">Ваш бизнес.<br>Наша экспертиза.</p><p class="fm-d">Поможем открыть ресторан с&nbsp;нуля, повысить эффективность действующего бизнеса или подготовить его к&nbsp;масштабированию.</p><a class="fm-btn" href="#temy">О консалтинге</a></div><div class="fm"><h3>Франшизы</h3><p class="fm-f">Ваш бизнес.<br>Наша модель.</p><p class="fm-d">Откройте ресторан на&nbsp;основе одной из&nbsp;наших действующих концепций: Shavi bistro или Dito Italiano.</p><a class="fm-btn" href="https://love.eplgroup.ru/franchise" target="_blank" rel="noopener">О франшизах</a></div><div class="fm"><h3>Партнёрство и инвестиции</h3><p class="fm-f">Ваши инвестиции.<br>Наше управление.</p><p class="fm-d">Рассматриваем совместные ресторанные проекты с&nbsp;инвесторами, в&nbsp;которых наша команда может взять на&nbsp;себя операционное управление.</p><a class="fm-btn" href="#razbor" data-dir="Партнёрство и инвестиции">Обсудить партнёрство</a></div></div><div class="b2b"><div><h3>Готовая еда для бизнеса</h3><p>Производство готовой еды и&nbsp;разработка ассортиментных линеек для ритейла, агрегаторов и&nbsp;сетевых заказчиков.</p></div><a class="fm-btn" href="#razbor" data-dir="Производство готовой еды">Обсудить поставки</a></div></div></section>
 
 <section id="temy"><div class="w"><p class="k">Консалтинг</p><h2>8 тем, с которыми мы помогаем</h2><p class="lead2">Можно начать с одной темы или рассмотреть бизнес целиком.</p>
-<div class="tz"><div class="tl"><a href="#razbor" data-topic="Юнит-экономика"><i>01</i><b>Юнит-экономика</b><span class="d">рентабельность, фудкост, нормативы расходов, контроль затрат</span></a><a href="#razbor" data-topic="Бизнес-модель"><i>02</i><b>Бизнес-модель</b><span class="d">полный цикл, фабрика, бар, доставка, потенциал роста формата</span></a><a href="#razbor" data-topic="Концепция и меню"><i>03</i><b>Концепция и меню</b><span class="d">позиционирование, проработка меню, сезонные обновления</span></a><a href="#razbor" data-topic="Команда"><i>04</i><b>Команда</b><span class="d">ядро, порядок найма, мотивация, удержание сотрудников</span></a><a href="#razbor" data-topic="Маркетинг и гости"><i>05</i><b>Маркетинг и гости</b><span class="d">привлечение, возвращаемость, гостевой опыт, работа с блогерами</span></a><a href="#razbor" data-topic="Операционка"><i>06</i><b>Операционка</b><span class="d">процессы, контроль качества, автоматизация, закупки</span></a><a href="#razbor" data-topic="Масштабирование"><i>07</i><b>Масштабирование</b><span class="d">вторая точка, франшиза, производство, выход в другие города</span></a><a href="#razbor" data-topic="Антикризис"><i>08</i><b>Антикризис</b><span class="d">падение выручки, сложный запуск, приоритеты и порядок действий</span></a></div>
-<aside class="tc"><img src="assets/landing/nastya_team.jpg" alt="Анастасия Анциферова с командой в ресторане"><div><a class="btn" href="#razbor">Обсудить проект</a><p>30 минут на Zoom с директором ЭПЛ</p></div></aside></div></div></section>
+<div class="tz"><div class="tl"><a href="#razbor" data-dir="Ресторанный консалтинг"><i>01</i><b>Юнит-экономика</b><span class="d">рентабельность, фудкост, нормативы расходов, контроль затрат</span></a><a href="#razbor" data-dir="Ресторанный консалтинг"><i>02</i><b>Бизнес-модель</b><span class="d">полный цикл, фабрика, бар, доставка, потенциал роста формата</span></a><a href="#razbor" data-dir="Ресторанный консалтинг"><i>03</i><b>Концепция и меню</b><span class="d">позиционирование, проработка меню, сезонные обновления</span></a><a href="#razbor" data-dir="Ресторанный консалтинг"><i>04</i><b>Команда</b><span class="d">ядро, порядок найма, мотивация, удержание сотрудников</span></a><a href="#razbor" data-dir="Ресторанный консалтинг"><i>05</i><b>Маркетинг и гости</b><span class="d">привлечение, возвращаемость, гостевой опыт, работа с блогерами</span></a><a href="#razbor" data-dir="Ресторанный консалтинг"><i>06</i><b>Операционка</b><span class="d">процессы, контроль качества, автоматизация, закупки</span></a><a href="#razbor" data-dir="Ресторанный консалтинг"><i>07</i><b>Масштабирование</b><span class="d">вторая точка, франшиза, производство, выход в другие города</span></a><a href="#razbor" data-dir="Ресторанный консалтинг"><i>08</i><b>Антикризис</b><span class="d">падение выручки, сложный запуск, приоритеты и порядок действий</span></a></div>
+<aside class="tc"><img src="assets/landing/nastya_team.jpg" alt="Анастасия Анциферова с командой в ресторане"><div><a class="btn" href="#razbor" data-dir="Ресторанный консалтинг">Обсудить проект</a></div></aside></div></div></section>
 
-<section class="cf" id="formaty"><div class="w"><h2>От экспертной консультации до комплексного сопровождения</h2><p class="lead2">Формат сотрудничества зависит от&nbsp;ваших задач и&nbsp;того, насколько глубоко вы&nbsp;хотите подключить нашу команду к&nbsp;своему бизнесу.</p><ol class="cf-l"><li><i>01</i><span class="cf-bar" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b><b></b></span><h3>Экспертная консультация</h3><p>Профессиональный взгляд на&nbsp;вашу идею или конкретный вопрос.</p></li><li><i>02</i><span class="cf-bar" aria-hidden="true"><b class="on"></b><b class="on"></b><b></b><b></b><b></b></span><h3>Комплексный аудит</h3><p>Анализ бизнеса, выявление слабых мест и&nbsp;возможностей роста.</p></li><li><i>03</i><span class="cf-bar" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b></span><h3>Решение конкретной задачи</h3><p>Подключение специалистов к&nbsp;отдельному направлению работы.</p></li><li><i>04</i><span class="cf-bar" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></span><h3>Сопровождение открытия</h3><p>Совместная работа от&nbsp;идеи до&nbsp;запуска ресторана.</p></li><li><i>05</i><span class="cf-bar" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></span><h3>Сопровождение действующего бизнеса</h3><p>Системная поддержка в&nbsp;управлении и&nbsp;развитии ресторана.</p></li></ol><div class="cf-end"><div><p class="cf-t">Необязательно заранее определяться с&nbsp;форматом сотрудничества</p><p class="cf-s">Расскажите нам о&nbsp;своём проекте, и&nbsp;мы вместе определим, чем наша команда может быть полезна.</p></div><a class="btn cf-btn" href="#razbor">Обсудить проект</a></div></div></section>
+<section class="cf" id="formaty"><div class="w"><h2>От экспертной консультации до комплексного сопровождения</h2><p class="lead2">Формат сотрудничества зависит от&nbsp;ваших задач и&nbsp;того, насколько глубоко вы&nbsp;хотите подключить нашу команду к&nbsp;своему бизнесу.</p><ol class="cf-l"><li><i>01</i><span class="cf-bar" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b><b></b></span><h3>Экспертная консультация</h3><p>Профессиональный взгляд на&nbsp;вашу идею или конкретный вопрос.</p></li><li><i>02</i><span class="cf-bar" aria-hidden="true"><b class="on"></b><b class="on"></b><b></b><b></b><b></b></span><h3>Комплексный аудит</h3><p>Анализ бизнеса, выявление слабых мест и&nbsp;возможностей роста.</p></li><li><i>03</i><span class="cf-bar" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b></b><b></b></span><h3>Решение конкретной задачи</h3><p>Подключение специалистов к&nbsp;отдельному направлению работы.</p></li><li><i>04</i><span class="cf-bar" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></span><h3>Сопровождение открытия</h3><p>Совместная работа от&nbsp;идеи до&nbsp;запуска ресторана.</p></li><li><i>05</i><span class="cf-bar" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></span><h3>Сопровождение действующего бизнеса</h3><p>Системная поддержка в&nbsp;управлении и&nbsp;развитии ресторана.</p></li></ol><div class="cf-end"><div><p class="cf-t">Необязательно заранее определяться с&nbsp;форматом сотрудничества</p><p class="cf-s">Расскажите нам о&nbsp;своём проекте, и&nbsp;мы вместе определим, чем наша команда может быть полезна.</p></div><a class="btn cf-btn" href="#razbor" data-dir="Ресторанный консалтинг">Обсудить проект</a></div></div></section>
 
 <section class="man"><div class="w"><p class="q">«Для нас еда это язык культуры. Мы верим, что вкус способен соединять города, регионы и людей»</p><p class="by">Философия «Это по любви групп»</p></div><div class="strip"><img src="assets/epl/web/p05_4.jpg" alt="Блюдо ЭПЛ" loading="lazy"><img src="assets/epl/web/p08_0.jpg" alt="Блюдо ЭПЛ" loading="lazy"><img src="assets/epl/web/p08_2.jpg" alt="Блюдо ЭПЛ" loading="lazy"><img src="assets/epl/web/p05_2.jpg" alt="Блюдо ЭПЛ" loading="lazy"><img src="assets/epl/web/p05_3.jpg" alt="Блюдо ЭПЛ" loading="lazy"><img src="assets/epl/web/p05_12.jpg" alt="Блюдо ЭПЛ" loading="lazy"></div></section>
 
-<section class="quiz" id="razbor"><div class="w"><div class="hd"><p class="k">Контакт</p><h2>Обсудим ваш проект</h2><p>Ответьте на четыре вопроса, и мы назначим встречу в Zoom с директором ЭПЛ.</p></div><div id="quizCard"><p id="qTopic" class="qt hidden">Тема: <b></b></p><div class="pr"><span id="qCount">Вопрос 1 из 4</span><div><div id="qFill" style="width:25%"></div></div></div><div id="qBody"></div></div></div></section>
+<section class="lead-s" id="razbor"><div class="w lead-g"><div class="lead-tx"><p class="k">Сотрудничество</p><h2>Обсудим ваш проект</h2><p>Расскажите немного о&nbsp;вашей задаче, чтобы мы могли предметно обсудить возможности сотрудничества.</p></div><form class="lf" id="leadForm" novalidate><fieldset class="lf-f"><legend class="lf-l">Какое направление вас интересует?</legend><div class="lf-opts"><label class="lf-opt"><input type="radio" name="dir" value="Ресторанный консалтинг"><span>Ресторанный консалтинг</span></label><label class="lf-opt"><input type="radio" name="dir" value="Франшиза"><span>Франшиза</span></label><label class="lf-opt"><input type="radio" name="dir" value="Партнёрство и инвестиции"><span>Партнёрство и инвестиции</span></label><label class="lf-opt"><input type="radio" name="dir" value="Производство готовой еды"><span>Производство готовой еды</span></label><label class="lf-opt"><input type="radio" name="dir" value="Пока не определился"><span>Пока не определился</span></label></div></fieldset><label class="lf-f"><span class="lf-l">Расскажите о&nbsp;вашей задаче</span><textarea name="task" rows="3" placeholder="Кратко опишите ваш проект (необязательно)"></textarea></label><label class="lf-f"><span class="lf-l">Ваше имя</span><input type="text" name="name" required autocomplete="name"><span class="lf-err">Укажите имя</span></label><label class="lf-f"><span class="lf-l">Как с вами связаться?</span><input type="text" name="contact" required placeholder="Телефон или Telegram" autocomplete="tel"><span class="lf-err">Укажите телефон или Telegram</span></label><label class="lf-ck"><input type="checkbox" name="agree" required><span>Я согласен на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;<a href="#" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label><p class="lf-err lf-err-ck">Нужно согласие на&nbsp;обработку данных</p><button type="submit" class="lf-btn">Отправить заявку</button><p class="lf-note">Мы свяжемся с&nbsp;вами и&nbsp;согласуем удобное время для разговора.</p><p class="lf-proto" id="lfProto" hidden>Прототип: форма заполнена верно, но&nbsp;отправка заявок пока не&nbsp;подключена.</p></form></div></section>
 </main>
 <footer><div class="w"><div class="f"><div class="br"><svg aria-hidden="true" style="margin-bottom:18px"><use href="#logo"/></svg><b>Это по любви групп</b>EPL Group · Йошкар-Ола</div><div class="ln"><a href="#">Политика конфиденциальности</a><a href="#">Договор оферты</a><a href="mailto:anastasia.ants@eplgroup.ru">anastasia.ants@eplgroup.ru</a></div><div class="ln"><a href="https://t.me/marpha_feeling_good" target="_blank" rel="noopener">Telegram</a><a href="https://vk.com/marpha_feeling_good" target="_blank" rel="noopener">ВКонтакте</a></div></div><p class="c">© 2026 Это по любви групп. Все права защищены.</p></div></footer>
 <script>
-const Q = [
-  { k:'status', q:'Что у вас сейчас?', a:[
-    {v:'own', t:'Действующее заведение', d:'одна точка'},
-    {v:'multi', t:'Несколько точек или группа', d:'думаю про масштабирование и систему'},
-    {v:'closed', t:'Заведение закрыто или на паузе', d:'планирую вернуться'},
-    {v:'hired', t:'Работаю в horeca в найме', d:'управляющий, шеф, менеджер: хочу своё или партнёрство'}] },
-  { k:'model', q:'Какое направление хотите запустить или усилить?', a:[
-    {v:'full', t:'Ресторан полного цикла', d:'классика: зал, кухня, сервис'},
-    {v:'fabrika', t:'Фабрика-кухня и агрегаторы', d:'производство еды, агрегаторы, ритейл'},
-    {v:'bar', t:'Бар', d:'барная модель, вечерний трафик'},
-    {v:'dark', t:'Доставка и dark kitchen', d:'кухня без зала, кейтеринг'},
-    {v:'unsure', t:'Пока не решил, нужен взгляд со стороны', d:'хочу сравнить разные модели'}] },
-  { k:'pain', q:'Какая задача сейчас главная?', a:[
-    {v:'econ', t:'Экономика', d:'food cost, ФОТ, аренда, рентабельность'},
-    {v:'team', t:'Команда и операционка', d:'процессы, найм, система управления'},
-    {v:'scale', t:'Масштабирование', d:'вторая точка, франшиза, новое направление'},
-    {v:'launch', t:'Запуск нового проекта', d:'концепция, локация, бюджет'}] },
-  { k:'ready', q:'Когда хотите начать?', a:[
-    {v:'now', t:'Прямо сейчас', d:'решение нужно в ближайшее время'},
-    {v:'month', t:'В течение месяца', d:'сравниваю варианты'},
-    {v:'later', t:'Пока просто изучаю', d:'собираю информацию'}] },
-];
-const TOTAL = Q.length;
-let step = 0;
-const ans = {};
-const qBody = document.getElementById('qBody');
-const qCount = document.getElementById('qCount');
-const qFill = document.getElementById('qFill');
-
-function renderQ(){
-  const item = Q[step];
-  qCount.textContent = `Вопрос ${step+1} из ${TOTAL}`;
-  qFill.style.width = ((step+1)/TOTAL*100)+'%';
-  qBody.className = 'fade';
-  qBody.innerHTML = `
-    <p class="qq">${item.q}</p>
-    <div class="qopts">
-      ${item.a.map((a,i)=>`
-        <button onclick="pick(${i})" class="opt">
-          <span class="dot"></span>
-          <span><span class="ot">${a.t}</span><span class="od">${a.d}</span></span>
-        </button>`).join('')}
-    </div>
-    ${step>0?`<button onclick="back()" class="lnk">назад</button>`:''}
-  `;
-}
-function pick(i){
-  ans[Q[step].k] = Q[step].a[i].v;
-  const btns = qBody.querySelectorAll('.opt');
-  btns.forEach(b=>b.style.pointerEvents='none');
-  btns[i].classList.add('sel');
-  setTimeout(()=>{ if(step<TOTAL-1){ step++; renderQ(); } else { showResult(); } }, 240);
-}
-function back(){ if(step>0){ step--; renderQ(); } }
-
-function buildInsight(){
-  const {status,model,pain,ready} = ans;
-  const statusMap = {
-    own:'у вас действующее заведение',
-    multi:'у вас уже несколько точек',
-    closed:'у вас уже есть опыт своего заведения',
-    hired:'вы знаете индустрию изнутри, из найма'
-  };
-  const painMap = {
-    econ:'экономика. Разберём food cost, ФОТ и аренду по нормативам',
-    team:'команда и операционка. Посмотрим, как выстроить систему',
-    scale:'масштабирование. Оценим готовность модели к тиражированию',
-    launch:'запуск. Проверим концепцию и цифры'
-  };
-  const modelMap = {
-    full:'ресторану полного цикла', fabrika:'фабрике-кухне и агрегаторам',
-    bar:'барной модели', dark:'доставке и dark kitchen'
-  };
-  let txt = `Судя по ответам, ${statusMap[status]||''}. Главная тема встречи: <strong>${painMap[pain]||'ваша задача'}</strong>`;
-  if(model && model!=='unsure') txt += `, с привязкой к ${modelMap[model]}`;
-  if(model==='unsure') txt += `. Отдельно сравним модели: у нас есть опыт во всех пяти`;
-  txt += '.';
-  if(ready==='later') txt += ' Встреча ни к чему не обязывает.';
-  if(ready==='now') txt += ' Постараемся назначить время в ближайшие дни.';
-  return txt;
-}
-
-function showResult(){
-  qCount.textContent = 'Готово';
-  qFill.style.width = '100%';
-  qBody.className = 'fade';
-  qBody.innerHTML = `
-    <div class="res">
-      <svg class="rm" aria-hidden="true"><use href="#mark"/></svg><h3 class="qq">Готовы обсудить ваш проект</h3>
-      <p class="ins">${buildInsight()}</p>
-      <button onclick="book()" class="btn">
-        Записаться на встречу в Zoom
-      </button>
-      <p id="bookNote" class="note hidden">Заявка уйдёт директору. Мы свяжемся с вами и согласуем время.</p>
-      <button onclick="restart()" class="lnk">пройти заново</button>
-    </div>`;
-}
-function book(){
-  document.getElementById('bookNote').classList.remove('hidden');
-}
-function restart(){ step=0; Object.keys(ans).forEach(k=>delete ans[k]); renderQ(); }
-renderQ();
-
 /* ===== анимированные цифры (count-up при появлении) ===== */
 (function(){
   const els = document.querySelectorAll('.cnt');
@@ -488,9 +412,16 @@ renderQ();
   els.forEach(el => io.observe(el));
 })();
 
-document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{
-  const t=document.getElementById('qTopic');
-  t.querySelector('b').textContent=a.dataset.topic; t.classList.remove('hidden');
-}));
+/* ===== форма заявки: выбор направления и проверка полей (прототип, без отправки) ===== */
+(function(){
+  const f=document.getElementById('leadForm'); if(!f) return;
+  document.querySelectorAll('[data-dir]').forEach(a=>a.addEventListener('click',()=>{
+    const r=f.querySelector('input[name="dir"][value="'+a.dataset.dir+'"]'); if(r) r.checked=true;
+  }));
+  const req=[...f.querySelectorAll('input[required]')];
+  function check(el){ const ok = el.type==='checkbox' ? el.checked : el.value.trim()!==''; el.closest('.lf-f,.lf-ck').classList.toggle('bad',!ok); if(el.type==='checkbox') f.querySelector('.lf-err-ck').classList.toggle('show',!ok); return ok; }
+  req.forEach(el=>el.addEventListener(el.type==='checkbox'?'change':'input',()=>{ if(el.closest('.bad')||el.type==='checkbox') check(el); document.getElementById('lfProto').hidden=true; }));
+  f.addEventListener('submit',e=>{ e.preventDefault(); const bad=req.filter(el=>!check(el)); const p=document.getElementById('lfProto'); if(bad.length){ p.hidden=true; bad[0].focus(); return; } p.hidden=false; });
+})();
 </script>
 </body></html>
